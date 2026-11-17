@@ -1,7 +1,5 @@
 import { useState } from "react";
-import {
-  ArrowRight, Flame, Heart, Shield, Sprout,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { usePageTitle } from "@/site/hooks/usePageTitle";
 import { PageHero } from "@/site/components/PageHero";
 import { Reveal } from "@/site/components/Reveal";
@@ -10,13 +8,19 @@ import { WhatsAppButton } from "@/site/components/WhatsAppButton";
 import { ContentModal } from "@/site/components/ContentModal";
 import { imagens } from "@/site/data/site";
 import { sociedades } from "@/site/data/ministerios";
+import sociedadeUcp from "@/assets/sociedade-ucp.png.asset.json";
+import sociedadeUpa from "@/assets/sociedade-upa.png.asset.json";
+import sociedadeUmp from "@/assets/sociedade-ump.png.asset.json";
+import sociedadeSaf from "@/assets/sociedade-saf.png.asset.json";
+import sociedadeUph from "@/assets/sociedade-uph.png.asset.json";
 
-const icones = {
-  flame: Flame, heart: Heart, shield: Shield, sprout: Sprout,
+const logos = {
+  ucp: sociedadeUcp, upa: sociedadeUpa, ump: sociedadeUmp,
+  saf: sociedadeSaf, uph: sociedadeUph,
 };
 
 const Card = ({ item, onOpen, i }) => {
-  const Icone = icones[item.icone] || Shield;
+  const logo = logos[item.slug];
   return (
     <Reveal delay={(i % 3) * 0.08}>
       <button
@@ -25,8 +29,15 @@ const Card = ({ item, onOpen, i }) => {
         onClick={() => onOpen(item)}
         className="group flex h-full w-full flex-col border border-line bg-elevated p-7 text-left transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_20px_44px_-24px_rgba(27,59,43,0.4)]"
       >
-        <div className="flex items-center justify-between">
-          <Icone size={24} strokeWidth={1.5} className="text-gold" aria-hidden="true" />
+        <div className="flex items-center justify-between gap-4">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center border border-gold/40 p-1 transition-colors group-hover:border-gold">
+            <img
+              src={logo.url}
+              alt={`Símbolo da ${item.nome}`}
+              loading="lazy"
+              className="h-full w-full object-contain"
+            />
+          </span>
           <span className="border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-inkmid">
             Sociedade Interna
           </span>
