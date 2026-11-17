@@ -17,6 +17,11 @@ import { SectionHeading } from "@/site/components/SectionHeading";
 import { site, imagens } from "@/site/data/site";
 import { eventos } from "@/site/data/eventos";
 import { ministerios, sociedades } from "@/site/data/ministerios";
+import sociedadeUcp from "@/assets/sociedade-ucp.png.asset.json";
+import sociedadeUpa from "@/assets/sociedade-upa.png.asset.json";
+import sociedadeUmp from "@/assets/sociedade-ump.png.asset.json";
+import sociedadeSaf from "@/assets/sociedade-saf.png.asset.json";
+import sociedadeUph from "@/assets/sociedade-uph.png.asset.json";
 
 const Hero = () => {
   const ref = useRef(null);
@@ -307,8 +312,13 @@ export default function Home() {
                   onClick={() => setPrevia(m)}
                   className="group flex w-full flex-col items-center gap-3 border border-line bg-elevated px-4 py-8 text-center transition-all duration-300 hover:-translate-y-1 hover:border-gold/60"
                 >
-                  <span className="flex h-12 w-12 items-center justify-center border border-gold/40 text-gold transition-colors group-hover:bg-gold group-hover:text-noite">
-                    <m.icone size={20} strokeWidth={1.5} aria-hidden="true" />
+                  <span className="flex h-16 w-16 items-center justify-center border border-gold/40 p-1 transition-colors group-hover:border-gold">
+                    <img
+                      src={m.img.url}
+                      alt={`Símbolo da ${m.nome}`}
+                      loading="lazy"
+                      className="h-full w-full object-contain"
+                    />
                   </span>
                   <span className="font-display text-base font-semibold text-ink group-hover:text-gold sm:text-lg">
                     {m.nome}
@@ -403,7 +413,7 @@ export default function Home() {
   );
 }
 
-import { Calendar, Camera, Flame, Heart, Music, Radio, Shield, Sprout, Users, Volume2 } from "lucide-react";
+import { Calendar, Camera, Music, Radio, Users, Volume2 } from "lucide-react";
 
 const previaMinisterios = [
   { ...ministerios.find((m) => m.slug === "grupo-de-louvor"), icone: Music },
@@ -415,11 +425,11 @@ const previaMinisterios = [
 ];
 
 const previaSociedades = [
-  { ...sociedades.find((m) => m.slug === "ucp"), icone: Sprout },
-  { ...sociedades.find((m) => m.slug === "upa"), icone: Sprout },
-  { ...sociedades.find((m) => m.slug === "ump"), icone: Flame },
-  { ...sociedades.find((m) => m.slug === "saf"), icone: Heart },
-  { ...sociedades.find((m) => m.slug === "uph"), icone: Shield },
+  { ...sociedades.find((m) => m.slug === "ucp"), img: sociedadeUcp },
+  { ...sociedades.find((m) => m.slug === "upa"), img: sociedadeUpa },
+  { ...sociedades.find((m) => m.slug === "ump"), img: sociedadeUmp },
+  { ...sociedades.find((m) => m.slug === "saf"), img: sociedadeSaf },
+  { ...sociedades.find((m) => m.slug === "uph"), img: sociedadeUph },
 ];
 
 const ParallaxBg = ({ img }) => {
