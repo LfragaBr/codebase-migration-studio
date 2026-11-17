@@ -93,7 +93,6 @@ const Hero = () => {
           <span className="flex items-center gap-2" data-testid="hero-schedule-hint">
             <Clock size={14} className="text-gold" aria-hidden="true" />
             Domingo · 9h Culto Matutino · 10h Escola Bíblica · 18h Vespertino
-            <span className="font-mono text-[10px] uppercase tracking-widest text-gold">(provisório)</span>
           </span>
         </div>
       </motion.div>
