@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Imported church site lives in `src/site/` as JSX (pages, components, data); route files in `src/routes/` only wire head() + page. Why: keeps the original content files editable as-is.
+- `src/site/router.jsx` adapts react-router-style Link/NavLink to TanStack Router. Why: imported components keep their original API.

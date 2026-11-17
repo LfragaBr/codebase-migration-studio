@@ -1,0 +1,7 @@
+[
+ {"capability":"code","source":"CRA React frontend (11 pages)","outcome":"migrate","status":"done","next_action":"none"},
+ {"capability":"content","source":"src/data/*.js static files","outcome":"migrate","status":"done","next_action":"none"},
+ {"capability":"schema/records/auth","source":"FastAPI+MongoDB template (unused status_checks only)","outcome":"not needed","status":"accepted","next_action":"none"},
+ {"capability":"external services","source":"WhatsApp/YouTube/Maps links only","outcome":"preserve","status":"done","next_action":"none"},
+ {"capability":"cutover","source":"hash URLs /#/page","outcome":"redirect to clean URLs","status":"done","next_action":"none"}
+]

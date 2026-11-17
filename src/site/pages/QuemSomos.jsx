@@ -1,0 +1,167 @@
+import { Link } from "@/site/router";
+import { ArrowRight, Landmark, ScrollText } from "lucide-react";
+import { usePageTitle } from "@/site/hooks/usePageTitle";
+import { PageHero } from "@/site/components/PageHero";
+import { Reveal } from "@/site/components/Reveal";
+import { SectionHeading } from "@/site/components/SectionHeading";
+import { ProvisionalBadge } from "@/site/components/ProvisionalBadge";
+import { WhatsAppButton } from "@/site/components/WhatsAppButton";
+import { imagens } from "@/site/data/site";
+import { historiaDenominacao, linhaDoTempo, lideranca, missao } from "@/site/data/historia";
+import { denominacaoInfo } from "@/site/data/fe";
+
+export default function QuemSomos() {
+  usePageTitle(
+    "Quem Somos — IP Central de Vilar dos Teles",
+    "História da IP Central de Vilar dos Teles, a denominação presbiteriana, liderança, missão e valores."
+  );
+
+  return (
+    <>
+      <PageHero
+        img={imagens.interior}
+        eyebrow="Quem Somos"
+        titulo={["Uma comunidade", "presbiteriana na", "Baixada Fluminense."]}
+        desc="Conheça nossa história, a denominação da qual fazemos parte e as pessoas que servem à igreja."
+      />
+
+      {/* História + denominação */}
+      <section className="py-20 sm:py-28" data-testid="quem-somos-historia">
+        <div className="container-x grid grid-cols-1 gap-12 md:grid-cols-12 lg:gap-16">
+          <Reveal className="md:col-span-5">
+            <p className="eyebrow mb-4">Nossa história</p>
+            <h2 className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+              Uma igreja local com raízes profundas.
+            </h2>
+            <span className="mt-6 block h-px w-16 bg-gold" aria-hidden="true" />
+          </Reveal>
+          <div className="space-y-6 md:col-span-7">
+            <Reveal delay={0.1}>
+              <p className="font-sans text-base leading-relaxed text-inkmid sm:text-lg">
+                {historiaDenominacao.texto}
+              </p>
+            </Reveal>
+            <Reveal delay={0.18}>
+              <p className="font-sans text-base leading-relaxed text-inkmid">
+                A história específica da nossa igreja local — fundação, templo, marcos e nomes — está
+                sendo levantada junto à liderança e será publicada em breve, com fidelidade aos fatos.
+              </p>
+            </Reveal>
+            <Reveal delay={0.24}>
+              <div className="border-l-2 border-gold bg-surface p-6" data-testid="denominacao-fatos">
+                <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
+                  <Landmark size={14} aria-hidden="true" /> {denominacaoInfo.titulo}
+                </p>
+                <ul className="mt-4 space-y-3">
+                  {denominacaoInfo.fatos.map((f) => (
+                    <li key={f.titulo} className="font-sans text-sm leading-relaxed text-inkmid">
+                      <span className="font-semibold text-ink">{f.titulo}: </span>
+                      {f.texto}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-xs italic text-inkmute">{denominacaoInfo.nota}</p>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Linha do tempo */}
+      <section className="bg-surface py-20 sm:py-28" data-testid="quem-somos-timeline">
+        <div className="container-x">
+          <SectionHeading eyebrow="Linha do tempo" titulo="Marcos da nossa caminhada." />
+          <div className="mt-14 space-y-0 border-l border-line pl-8 sm:pl-12">
+            {linhaDoTempo.map((m, i) => (
+              <Reveal key={i} delay={i * 0.1}>
+                <div className="relative pb-12 last:pb-0" data-testid={`timeline-item-${i}`}>
+                  <span className="absolute -left-[2.15rem] top-1.5 h-3 w-3 border-2 border-gold bg-paper sm:-left-[3.4rem]" aria-hidden="true" />
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="font-mono text-sm font-semibold text-gold">{m.ano}</span>
+                    {m.provisorio && <ProvisionalBadge />}
+                  </div>
+                  <h3 className="mt-2 font-display text-2xl font-semibold text-ink">{m.titulo}</h3>
+                  <p className="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-inkmid sm:text-base">
+                    {m.texto}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Liderança */}
+      <section className="py-20 sm:py-28" data-testid="quem-somos-lideranca">
+        <div className="container-x">
+          <SectionHeading
+            eyebrow="Liderança"
+            titulo="Servos chamados para cuidar do rebanho."
+            desc={lideranca.nota}
+          />
+          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+            {lideranca.cargos.map((c, i) => (
+              <Reveal key={c.cargo} delay={i * 0.1}>
+                <div className="h-full border border-line bg-elevated p-8" data-testid={`lideranca-card-${i}`}>
+                  <ScrollText size={24} strokeWidth={1.5} className="text-gold" aria-hidden="true" />
+                  <h3 className="mt-6 font-display text-2xl font-semibold text-ink">{c.cargo}</h3>
+                  <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-inkmute">{c.nome}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-inkmid">{c.descricao}</p>
+                  {c.provisorio && (
+                    <div className="mt-5">
+                      <ProvisionalBadge>nomes em confirmação</ProvisionalBadge>
+                    </div>
+                  )}
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Missão e valores */}
+      <section className="bg-surface py-20 sm:py-28" data-testid="quem-somos-missao">
+        <div className="container-x">
+          <div className="mx-auto max-w-4xl text-center">
+            <Reveal>
+              <p className="eyebrow mb-6">Minuta para revisão da liderança</p>
+              <blockquote className="font-display text-3xl italic leading-snug text-ink sm:text-4xl">
+                “{missao.declaracao}”
+              </blockquote>
+            </Reveal>
+          </div>
+          <div className="mt-16 grid grid-cols-1 gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+            {missao.valores.map((v, i) => (
+              <Reveal key={v.titulo} delay={i * 0.08} className="bg-elevated">
+                <div className="h-full p-8" data-testid={`valor-card-${i}`}>
+                  <span className="font-mono text-xs text-gold">0{i + 1}</span>
+                  <h3 className="mt-4 font-display text-xl font-semibold text-ink">{v.titulo}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-inkmid">{v.texto}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-20 sm:py-28">
+        <div className="container-x flex flex-col items-center gap-8 text-center">
+          <Reveal>
+            <h2 className="max-w-2xl font-display text-3xl font-medium text-ink sm:text-4xl">
+              História se faz junto. Venha escrever a próxima página conosco.
+            </h2>
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
+              <Link to="/quero-visitar" data-testid="quem-somos-cta-visite" className="btn-primary">
+                Quero Visitar <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <WhatsAppButton variant="ghost" testid="quem-somos-cta-whatsapp">
+                Fale com a igreja
+              </WhatsAppButton>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -1,0 +1,165 @@
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "@/site/router";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, Search, X } from "lucide-react";
+import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
+import { SearchOverlay } from "./SearchOverlay";
+import { site } from "@/site/data/site";
+
+const links = [
+  { to: "/", label: "Tela Inicial", end: true },
+  { to: "/programacoes", label: "Programações" },
+  { to: "/ministerios", label: "Ministérios" },
+  { to: "/sociedades", label: "Sociedades Internas" },
+  { to: "/acoes-sociais", label: "Ações Sociais" },
+  { to: "/eventos", label: "Eventos" },
+  { to: "/quero-visitar", label: "Quero Visitar" },
+  { to: "/endereco", label: "Endereço" },
+];
+
+export const Header = () => {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 32);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => setMenuOpen(false), [pathname]);
+
+  const solid = scrolled || menuOpen;
+  const tone = solid ? "text-ink" : "text-clara drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)]";
+
+  return (
+    <>
+      <header
+        data-testid="site-header"
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+          solid
+            ? "border-b border-line bg-paper/85 backdrop-blur-md"
+            : "border-b border-transparent bg-transparent"
+        }`}
+      >
+        <div className="container-x flex h-16 items-center justify-between gap-4 sm:h-20">
+          <Link to="/" data-testid="logo-link" aria-label="Ir para a página inicial" className={tone}>
+            <Logo />
+          </Link>
+
+          <nav className="hidden items-center gap-5 xl:gap-6 xl:flex" aria-label="Navegação principal">
+            {links.map((l) => (
+              <NavLink
+                key={l.to}
+                to={l.to}
+                end={l.end}
+                data-testid={`nav-link-${l.to.replace("/", "") || "inicio"}`}
+                className={({ isActive }) =>
+                  `font-sans text-[12px] font-medium tracking-wide transition-colors duration-300 ${
+                    isActive ? "text-gold" : `${tone} hover:text-gold`
+                  }`
+                }
+              >
+                {l.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className={`flex items-center gap-2 sm:gap-3 ${tone}`}>
+            <button
+              type="button"
+              data-testid="search-trigger-button"
+              aria-label="Buscar no portal"
+              onClick={() => setSearchOpen(true)}
+              className="flex h-10 items-center gap-2 rounded-full border border-current px-4 text-[13px] transition-colors duration-300 hover:border-gold hover:text-gold"
+            >
+              <Search size={15} aria-hidden="true" />
+              <span className="hidden font-mono text-[10px] tracking-widest md:inline">CTRL + K</span>
+            </button>
+            <ThemeToggle />
+            <Link
+              to="/quero-visitar"
+              data-testid="header-cta-visite"
+              className="hidden xl:inline-flex btn-primary !px-5 !py-2.5 text-[13px]"
+            >
+              Planeje sua visita
+            </Link>
+            <button
+              type="button"
+              data-testid="mobile-menu-toggle"
+              aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((v) => !v)}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-current transition-colors hover:border-gold hover:text-gold xl:hidden"
+            >
+              {menuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            data-testid="mobile-menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-paper px-6 pb-10 pt-28 lg:hidden"
+          >
+            <nav className="flex flex-col gap-1" aria-label="Menu móvel">
+              {links.map((l, i) => (
+                <motion.div
+                  key={l.to}
+                  initial={{ opacity: 0, x: -24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.06 * i, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <NavLink
+                    to={l.to}
+                    end={l.end}
+                    data-testid={`mobile-nav-link-${l.to.replace("/", "") || "inicio"}`}
+                    className={({ isActive }) =>
+                      `flex items-baseline gap-4 border-b border-linesoft py-4 font-display text-3xl ${
+                        isActive ? "text-gold" : "text-ink"
+                      }`
+                    }
+                  >
+                    <span className="font-mono text-[11px] text-gold">0{i + 1}</span>
+                    {l.label}
+                  </NavLink>
+                </motion.div>
+              ))}
+            </nav>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.5 }}
+              className="font-display text-lg italic text-inkmute"
+            >
+              {site.lema} — {site.localidade}
+            </motion.p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
+    </>
+  );
+};

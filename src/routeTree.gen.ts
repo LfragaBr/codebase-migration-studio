@@ -10,33 +10,193 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AcoesSociaisRouteImport } from './routes/acoes-sociais'
+import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as EnderecoRouteImport } from './routes/endereco'
+import { Route as EventosRouteImport } from './routes/eventos'
+import { Route as MinisteriosRouteImport } from './routes/ministerios'
+import { Route as NossaFeRouteImport } from './routes/nossa-fe'
+import { Route as ProgramacaoRouteImport } from './routes/programacao'
+import { Route as ProgramacoesRouteImport } from './routes/programacoes'
+import { Route as QuemSomosRouteImport } from './routes/quem-somos'
+import { Route as QueroVisitarRouteImport } from './routes/quero-visitar'
+import { Route as SociedadesRouteImport } from './routes/sociedades'
+import { Route as VisiteNosRouteImport } from './routes/visite-nos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AcoesSociaisRoute = AcoesSociaisRouteImport.update({
+  id: '/acoes-sociais',
+  path: '/acoes-sociais',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnderecoRoute = EnderecoRouteImport.update({
+  id: '/endereco',
+  path: '/endereco',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventosRoute = EventosRouteImport.update({
+  id: '/eventos',
+  path: '/eventos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MinisteriosRoute = MinisteriosRouteImport.update({
+  id: '/ministerios',
+  path: '/ministerios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NossaFeRoute = NossaFeRouteImport.update({
+  id: '/nossa-fe',
+  path: '/nossa-fe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgramacaoRoute = ProgramacaoRouteImport.update({
+  id: '/programacao',
+  path: '/programacao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgramacoesRoute = ProgramacoesRouteImport.update({
+  id: '/programacoes',
+  path: '/programacoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuemSomosRoute = QuemSomosRouteImport.update({
+  id: '/quem-somos',
+  path: '/quem-somos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QueroVisitarRoute = QueroVisitarRouteImport.update({
+  id: '/quero-visitar',
+  path: '/quero-visitar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SociedadesRoute = SociedadesRouteImport.update({
+  id: '/sociedades',
+  path: '/sociedades',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisiteNosRoute = VisiteNosRouteImport.update({
+  id: '/visite-nos',
+  path: '/visite-nos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/acoes-sociais': typeof AcoesSociaisRoute
+  '/contato': typeof ContatoRoute
+  '/endereco': typeof EnderecoRoute
+  '/eventos': typeof EventosRoute
+  '/ministerios': typeof MinisteriosRoute
+  '/nossa-fe': typeof NossaFeRoute
+  '/programacao': typeof ProgramacaoRoute
+  '/programacoes': typeof ProgramacoesRoute
+  '/quem-somos': typeof QuemSomosRoute
+  '/quero-visitar': typeof QueroVisitarRoute
+  '/sociedades': typeof SociedadesRoute
+  '/visite-nos': typeof VisiteNosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/acoes-sociais': typeof AcoesSociaisRoute
+  '/contato': typeof ContatoRoute
+  '/endereco': typeof EnderecoRoute
+  '/eventos': typeof EventosRoute
+  '/ministerios': typeof MinisteriosRoute
+  '/nossa-fe': typeof NossaFeRoute
+  '/programacao': typeof ProgramacaoRoute
+  '/programacoes': typeof ProgramacoesRoute
+  '/quem-somos': typeof QuemSomosRoute
+  '/quero-visitar': typeof QueroVisitarRoute
+  '/sociedades': typeof SociedadesRoute
+  '/visite-nos': typeof VisiteNosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/acoes-sociais': typeof AcoesSociaisRoute
+  '/contato': typeof ContatoRoute
+  '/endereco': typeof EnderecoRoute
+  '/eventos': typeof EventosRoute
+  '/ministerios': typeof MinisteriosRoute
+  '/nossa-fe': typeof NossaFeRoute
+  '/programacao': typeof ProgramacaoRoute
+  '/programacoes': typeof ProgramacoesRoute
+  '/quem-somos': typeof QuemSomosRoute
+  '/quero-visitar': typeof QueroVisitarRoute
+  '/sociedades': typeof SociedadesRoute
+  '/visite-nos': typeof VisiteNosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/acoes-sociais'
+    | '/contato'
+    | '/endereco'
+    | '/eventos'
+    | '/ministerios'
+    | '/nossa-fe'
+    | '/programacao'
+    | '/programacoes'
+    | '/quem-somos'
+    | '/quero-visitar'
+    | '/sociedades'
+    | '/visite-nos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/acoes-sociais'
+    | '/contato'
+    | '/endereco'
+    | '/eventos'
+    | '/ministerios'
+    | '/nossa-fe'
+    | '/programacao'
+    | '/programacoes'
+    | '/quem-somos'
+    | '/quero-visitar'
+    | '/sociedades'
+    | '/visite-nos'
+  id:
+    | '__root__'
+    | '/'
+    | '/acoes-sociais'
+    | '/contato'
+    | '/endereco'
+    | '/eventos'
+    | '/ministerios'
+    | '/nossa-fe'
+    | '/programacao'
+    | '/programacoes'
+    | '/quem-somos'
+    | '/quero-visitar'
+    | '/sociedades'
+    | '/visite-nos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AcoesSociaisRoute: typeof AcoesSociaisRoute
+  ContatoRoute: typeof ContatoRoute
+  EnderecoRoute: typeof EnderecoRoute
+  EventosRoute: typeof EventosRoute
+  MinisteriosRoute: typeof MinisteriosRoute
+  NossaFeRoute: typeof NossaFeRoute
+  ProgramacaoRoute: typeof ProgramacaoRoute
+  ProgramacoesRoute: typeof ProgramacoesRoute
+  QuemSomosRoute: typeof QuemSomosRoute
+  QueroVisitarRoute: typeof QueroVisitarRoute
+  SociedadesRoute: typeof SociedadesRoute
+  VisiteNosRoute: typeof VisiteNosRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +208,107 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/acoes-sociais': {
+      id: '/acoes-sociais'
+      path: '/acoes-sociais'
+      fullPath: '/acoes-sociais'
+      preLoaderRoute: typeof AcoesSociaisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/endereco': {
+      id: '/endereco'
+      path: '/endereco'
+      fullPath: '/endereco'
+      preLoaderRoute: typeof EnderecoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/eventos': {
+      id: '/eventos'
+      path: '/eventos'
+      fullPath: '/eventos'
+      preLoaderRoute: typeof EventosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ministerios': {
+      id: '/ministerios'
+      path: '/ministerios'
+      fullPath: '/ministerios'
+      preLoaderRoute: typeof MinisteriosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nossa-fe': {
+      id: '/nossa-fe'
+      path: '/nossa-fe'
+      fullPath: '/nossa-fe'
+      preLoaderRoute: typeof NossaFeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/programacao': {
+      id: '/programacao'
+      path: '/programacao'
+      fullPath: '/programacao'
+      preLoaderRoute: typeof ProgramacaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/programacoes': {
+      id: '/programacoes'
+      path: '/programacoes'
+      fullPath: '/programacoes'
+      preLoaderRoute: typeof ProgramacoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quem-somos': {
+      id: '/quem-somos'
+      path: '/quem-somos'
+      fullPath: '/quem-somos'
+      preLoaderRoute: typeof QuemSomosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quero-visitar': {
+      id: '/quero-visitar'
+      path: '/quero-visitar'
+      fullPath: '/quero-visitar'
+      preLoaderRoute: typeof QueroVisitarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sociedades': {
+      id: '/sociedades'
+      path: '/sociedades'
+      fullPath: '/sociedades'
+      preLoaderRoute: typeof SociedadesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visite-nos': {
+      id: '/visite-nos'
+      path: '/visite-nos'
+      fullPath: '/visite-nos'
+      preLoaderRoute: typeof VisiteNosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AcoesSociaisRoute: AcoesSociaisRoute,
+  ContatoRoute: ContatoRoute,
+  EnderecoRoute: EnderecoRoute,
+  EventosRoute: EventosRoute,
+  MinisteriosRoute: MinisteriosRoute,
+  NossaFeRoute: NossaFeRoute,
+  ProgramacaoRoute: ProgramacaoRoute,
+  ProgramacoesRoute: ProgramacoesRoute,
+  QuemSomosRoute: QuemSomosRoute,
+  QueroVisitarRoute: QueroVisitarRoute,
+  SociedadesRoute: SociedadesRoute,
+  VisiteNosRoute: VisiteNosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
