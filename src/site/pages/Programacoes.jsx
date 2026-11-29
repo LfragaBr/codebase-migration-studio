@@ -21,7 +21,7 @@ export default function Programacoes() {
         img={imagens.cultoVigilia}
         eyebrow="Programações"
         titulo={["Semana a semana,", "reunidos", "na Palavra."]}
-        desc="Os eventos fixos da vida da igreja: cultos de domingo, Escola Bíblica Dominical, Culto da Família e Pequenos Grupos (PGs)."
+        desc="Os eventos fixos da vida da igreja: Café com Deus na feira, cultos de domingo, Escola Bíblica Dominical, Culto da Família e Pequenos Grupos (PGs)."
       />
 
       <section className="py-20 sm:py-28" data-testid="programacoes-semanal">
@@ -100,6 +100,12 @@ export default function Programacoes() {
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-gold">Horário</p>
                 <p className="mt-1 font-mono text-sm font-semibold text-ink">{ativo.hora}</p>
               </div>
+              {ativo.local && (
+                <div className="col-span-2 border-l-2 border-gold bg-surface p-4">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-gold">Local</p>
+                  <p className="mt-1 font-sans text-sm font-semibold text-ink">{ativo.local}</p>
+                </div>
+              )}
             </div>
           </div>
         )}

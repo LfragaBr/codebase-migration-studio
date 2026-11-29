@@ -51,7 +51,18 @@ export const site = {
           { hora: "18h00", nome: "Culto Vespertino", descricao: "Culto de encerramento do domingo, à noite." },
         ],
       },
-      { dia: "Segunda", itens: [] },
+      {
+        dia: "Segunda",
+        itens: [
+          {
+            hora: "05h00",
+            nome: "Café com Deus",
+            descricao:
+              "Encontro de oração e comunhão bem cedo, antes do dia começar. Toda segunda-feira, na feira de Vilar dos Teles, atrás da igreja.",
+            local: "Feira de Vilar dos Teles — atrás da igreja",
+          },
+        ],
+      },
       {
         dia: "Quarta",
         itens: [

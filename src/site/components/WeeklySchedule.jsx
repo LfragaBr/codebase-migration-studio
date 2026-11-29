@@ -1,4 +1,4 @@
-import { Clock } from "lucide-react";
+import { Clock, MapPin } from "lucide-react";
 import { ProvisionalBadge } from "./ProvisionalBadge";
 import { site } from "@/site/data/site";
 
@@ -43,6 +43,12 @@ export const WeeklySchedule = ({ compacto = false, className = "", onItemClick =
                       </p>
                       {!compacto && it.descricao && (
                         <p className="mt-1 text-xs leading-relaxed text-inkmid">{it.descricao}</p>
+                      )}
+                      {it.local && (
+                        <p className="mt-1 flex items-start gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-inkmute">
+                          <MapPin size={12} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
+                          {it.local}
+                        </p>
                       )}
                     </>
                   );
