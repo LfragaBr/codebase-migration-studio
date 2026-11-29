@@ -7,35 +7,22 @@ import { ProvisionalBadge } from "@/site/components/ProvisionalBadge";
 import { ContentModal } from "@/site/components/ContentModal";
 import { imagens } from "@/site/data/site";
 import { sociedades } from "@/site/data/ministerios";
-import sociedadeUcp from "@/assets/sociedade-ucp.png.asset.json";
-import sociedadeUpa from "@/assets/sociedade-upa.png.asset.json";
-import sociedadeUmp from "@/assets/sociedade-ump.png.asset.json";
-import sociedadeSaf from "@/assets/sociedade-saf.png.asset.json";
-import sociedadeUph from "@/assets/sociedade-uph.png.asset.json";
-
-const logos = {
-  ucp: sociedadeUcp, upa: sociedadeUpa, ump: sociedadeUmp,
-  saf: sociedadeSaf, uph: sociedadeUph,
-};
+import { SocietyEmblem } from "@/site/components/SocietyEmblem";
+import { Button } from "@/components/ui/button";
 
 const Card = ({ item, onOpen, i }) => {
-  const logo = logos[item.slug];
   return (
     <Reveal delay={(i % 3) * 0.08}>
-      <button
+      <Button
+        variant="ghost"
         type="button"
         data-testid={`sociedade-card-${item.slug}`}
         onClick={() => onOpen(item)}
-        className="group flex h-full w-full flex-col border border-line bg-elevated p-7 text-left transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_20px_44px_-24px_rgba(27,59,43,0.4)]"
+        className="group flex h-full w-full flex-col items-stretch gap-0 whitespace-normal rounded-none border border-line bg-elevated p-7 text-left transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:bg-elevated [&_svg]:size-full"
       >
         <div className="flex items-center justify-between gap-4">
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center border border-gold/40 p-1 transition-colors group-hover:border-gold">
-            <img
-              src={logo.url}
-              alt={`Símbolo da ${item.nome}`}
-              loading="lazy"
-              className="h-full w-full object-contain"
-            />
+          <span className="flex h-20 w-20 shrink-0 items-center justify-center border border-gold/40 p-1 transition-colors group-hover:border-gold">
+            <SocietyEmblem slug={item.slug} name={item.tituloCompleto} />
           </span>
           <span className="border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-inkmid">
             Sociedade Interna
@@ -54,9 +41,9 @@ const Card = ({ item, onOpen, i }) => {
         )}
         <p className="mt-3 flex-1 text-sm leading-relaxed text-inkmid">{item.descricaoCurta}</p>
         <span className="mt-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
-          Detalhes <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+          Detalhes <ArrowRight size={13} className="!size-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
         </span>
-      </button>
+      </Button>
     </Reveal>
   );
 };

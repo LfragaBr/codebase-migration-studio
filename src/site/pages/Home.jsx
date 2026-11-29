@@ -16,11 +16,8 @@ import { SectionHeading } from "@/site/components/SectionHeading";
 import { site, imagens } from "@/site/data/site";
 import { eventos } from "@/site/data/eventos";
 import { ministerios, sociedades } from "@/site/data/ministerios";
-import sociedadeUcp from "@/assets/sociedade-ucp.png.asset.json";
-import sociedadeUpa from "@/assets/sociedade-upa.png.asset.json";
-import sociedadeUmp from "@/assets/sociedade-ump.png.asset.json";
-import sociedadeSaf from "@/assets/sociedade-saf.png.asset.json";
-import sociedadeUph from "@/assets/sociedade-uph.png.asset.json";
+import { SocietyEmblem } from "@/site/components/SocietyEmblem";
+import { Button } from "@/components/ui/button";
 
 const Hero = () => {
   const ref = useRef(null);
@@ -304,29 +301,26 @@ export default function Home() {
           <div className="mt-14 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5">
             {previaSociedades.map((m, i) => (
               <Reveal key={m.slug} delay={i * 0.06}>
-                <button
+                <Button
+                  variant="ghost"
                   type="button"
                   data-testid={`home-sociedade-${m.slug}`}
                   onClick={() => setPrevia(m)}
-                  className="group flex w-full flex-col items-center gap-3 border border-line bg-elevated px-4 py-8 text-center transition-all duration-300 hover:-translate-y-1 hover:border-gold/60"
+                  className="group flex h-full w-full flex-col items-center justify-start gap-3 whitespace-normal rounded-none border border-line bg-elevated px-4 py-8 text-center transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:bg-elevated [&_svg]:size-full"
                 >
-                  <span className="flex h-16 w-16 items-center justify-center border border-gold/40 p-1 transition-colors group-hover:border-gold">
-                    <img
-                      src={m.img.url}
-                      alt={`Símbolo da ${m.nome}`}
-                      loading="lazy"
-                      className="h-full w-full object-contain"
-                    />
+                  <span className="flex h-20 w-20 shrink-0 items-center justify-center border border-gold/40 p-1 transition-colors group-hover:border-gold">
+                    <SocietyEmblem slug={m.slug} name={m.tituloCompleto} />
                   </span>
                   <span className="font-display text-base font-semibold text-ink group-hover:text-gold sm:text-lg">
                     {m.nome}
                   </span>
+                  <span className="text-xs font-normal leading-relaxed text-inkmid">{m.tituloCompleto}</span>
                   {m.faixaEtaria && (
                     <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-gold">
                       {m.faixaEtaria}
                     </span>
                   )}
-                </button>
+                </Button>
               </Reveal>
             ))}
           </div>
@@ -419,13 +413,7 @@ const previaMinisterios = [
   { ...ministerios.find((m) => m.slug === "coral"), icone: Users },
 ];
 
-const previaSociedades = [
-  { ...sociedades.find((m) => m.slug === "ucp"), img: sociedadeUcp },
-  { ...sociedades.find((m) => m.slug === "upa"), img: sociedadeUpa },
-  { ...sociedades.find((m) => m.slug === "ump"), img: sociedadeUmp },
-  { ...sociedades.find((m) => m.slug === "saf"), img: sociedadeSaf },
-  { ...sociedades.find((m) => m.slug === "uph"), img: sociedadeUph },
-];
+const previaSociedades = sociedades;
 
 const ParallaxBg = ({ img }) => {
   const ref = useRef(null);

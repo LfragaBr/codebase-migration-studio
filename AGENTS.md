@@ -31,3 +31,4 @@ use the editor.
 
 - Imported church site lives in `src/site/` as JSX (pages, components, data); route files in `src/routes/` only wire head() + page. Why: keeps the original content files editable as-is.
 - `src/site/router.jsx` adapts react-router-style Link/NavLink to TanStack Router. Why: imported components keep their original API.
+- Society emblems share `SocietyEmblem.jsx` and inherit the semantic gold token through SVG currentColor. Why: both presentations stay consistent across themes without raster gradients or embedded labels.

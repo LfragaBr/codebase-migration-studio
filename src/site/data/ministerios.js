@@ -69,7 +69,7 @@ export const sociedades = [
   {
     slug: "ucp",
     nome: "UCP",
-    tituloCompleto: "União de Crianças Presbiterianas",
+    tituloCompleto: "União de Crianças Presbiteriana",
     faixaEtaria: "dos 6 aos 11 anos",
     categoria: "Sociedade Interna",
     icone: "sprout",
@@ -117,7 +117,7 @@ export const sociedades = [
   {
     slug: "uph",
     nome: "UPH",
-    tituloCompleto: "União de Homens Presbiterianos",
+    tituloCompleto: "União Presbiteriana de Homens",
     faixaEtaria: "a partir de 18 anos (homens adultos)",
     categoria: "Sociedade Interna",
     icone: "shield",
