@@ -4,7 +4,6 @@ import { usePageTitle } from "@/site/hooks/usePageTitle";
 import { PageHero } from "@/site/components/PageHero";
 import { Reveal } from "@/site/components/Reveal";
 import { SectionHeading } from "@/site/components/SectionHeading";
-import { WhatsAppButton } from "@/site/components/WhatsAppButton";
 import { ContentModal } from "@/site/components/ContentModal";
 import { imagens } from "@/site/data/site";
 import { diaconiaIntro, projetos, comoAjudar } from "@/site/data/acoes";
@@ -97,12 +96,6 @@ export default function AcoesSociais() {
           </div>
           <Reveal delay={0.2}>
             <div className="mt-14 flex flex-wrap items-center gap-4">
-              <WhatsAppButton
-                testid="acoes-cta-whatsapp"
-                msg="Olá! Quero ser voluntário(a) nas ações sociais da IP Central de Vilar dos Teles."
-              >
-                Quero ser voluntário(a) <ArrowRight size={16} aria-hidden="true" />
-              </WhatsAppButton>
               <span className="text-sm text-inkmid">
                 A Junta Diaconal responderá pelo canal oficial da igreja.
               </span>
@@ -130,12 +123,6 @@ export default function AcoesSociais() {
               <p className="mt-1.5 font-sans text-sm text-inkmid">{ativo.comoParticipar}</p>
             </div>
             <div className="mt-7">
-              <WhatsAppButton
-                testid="projeto-modal-whatsapp"
-                msg={`Olá! Quero participar do projeto "${ativo.titulo}" da IP Central de Vilar dos Teles.`}
-              >
-                Quero participar <ArrowRight size={15} aria-hidden="true" />
-              </WhatsAppButton>
             </div>
           </div>
         )}

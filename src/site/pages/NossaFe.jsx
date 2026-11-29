@@ -4,7 +4,6 @@ import { PageHero } from "@/site/components/PageHero";
 import { Reveal } from "@/site/components/Reveal";
 import { SectionHeading } from "@/site/components/SectionHeading";
 import { FAQAccordion } from "@/site/components/FAQAccordion";
-import { WhatsAppButton } from "@/site/components/WhatsAppButton";
 import { imagens } from "@/site/data/site";
 import { solas, padroes, materiais } from "@/site/data/fe";
 
@@ -118,13 +117,6 @@ export default function NossaFe() {
               Tem dúvidas sobre a fé reformada? Converse conosco.
             </h2>
             <div className="mt-8">
-              <WhatsAppButton
-                variant="gold"
-                testid="nossa-fe-cta-whatsapp"
-                msg="Olá! Tenho dúvidas sobre a fé reformada e gostaria de conversar."
-              >
-                Enviar minha pergunta
-              </WhatsAppButton>
             </div>
           </Reveal>
         </div>

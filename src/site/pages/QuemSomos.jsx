@@ -5,7 +5,6 @@ import { PageHero } from "@/site/components/PageHero";
 import { Reveal } from "@/site/components/Reveal";
 import { SectionHeading } from "@/site/components/SectionHeading";
 import { ProvisionalBadge } from "@/site/components/ProvisionalBadge";
-import { WhatsAppButton } from "@/site/components/WhatsAppButton";
 import { imagens } from "@/site/data/site";
 import { historiaDenominacao, linhaDoTempo, lideranca, missao } from "@/site/data/historia";
 import { denominacaoInfo } from "@/site/data/fe";
@@ -155,9 +154,6 @@ export default function QuemSomos() {
               <Link to="/quero-visitar" data-testid="quem-somos-cta-visite" className="btn-primary">
                 Quero Visitar <ArrowRight size={16} aria-hidden="true" />
               </Link>
-              <WhatsAppButton variant="ghost" testid="quem-somos-cta-whatsapp">
-                Fale com a igreja
-              </WhatsAppButton>
             </div>
           </Reveal>
         </div>

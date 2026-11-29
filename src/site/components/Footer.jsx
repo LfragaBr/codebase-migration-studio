@@ -1,7 +1,6 @@
 import { Link } from "@/site/router";
 import { Cross, MapPin } from "lucide-react";
 import { Logo } from "./Logo";
-import { WhatsAppButton } from "./WhatsAppButton";
 import { site } from "@/site/data/site";
 
 const nav = [
@@ -72,9 +71,6 @@ export const Footer = () => (
           Programação provisória — confirmação em breve
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-4">
-          <WhatsAppButton variant="gold" testid="footer-whatsapp-button" className="!px-5 !py-2.5 text-[13px]">
-            Fale com a igreja
-          </WhatsAppButton>
           <span className="flex items-center gap-2 text-xs text-clara/60">
             <MapPin size={13} aria-hidden="true" /> {site.localidade}
           </span>

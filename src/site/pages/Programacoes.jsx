@@ -6,7 +6,6 @@ import { Reveal } from "@/site/components/Reveal";
 import { SectionHeading } from "@/site/components/SectionHeading";
 import { WeeklySchedule } from "@/site/components/WeeklySchedule";
 import { ContentModal } from "@/site/components/ContentModal";
-import { WhatsAppButton } from "@/site/components/WhatsAppButton";
 import { site, imagens } from "@/site/data/site";
 
 export default function Programacoes() {
@@ -77,12 +76,6 @@ export default function Programacoes() {
               </div>
             </div>
             <div className="mt-10">
-              <WhatsAppButton
-                testid="pgs-cta-whatsapp"
-                msg="Olá! Quero participar de um PG (Pequeno Grupo) da IP Central de Vilar dos Teles. Qual fica mais perto de mim?"
-              >
-                Quero participar de um PG
-              </WhatsAppButton>
             </div>
           </Reveal>
         </div>

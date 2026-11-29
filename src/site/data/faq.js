@@ -5,7 +5,7 @@ export const faqs = [
   {
     pergunta: "Preciso me inscrever para visitar um culto?",
     resposta:
-      "Não. Basta chegar com alguns minutos de antecedência. Se quiser, avise nossa equipe pelo WhatsApp para sermos capazes de recebê-lo pelo nome — ficaremos felizes em esperá-lo.",
+      "Não. Basta chegar com alguns minutos de antecedência. Ficaremos felizes em recebê-lo.",
   },
   {
     pergunta: "Como devo me vestir?",

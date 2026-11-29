@@ -6,7 +6,6 @@ import { usePageTitle } from "@/site/hooks/usePageTitle";
 import { PageHero } from "@/site/components/PageHero";
 import { Reveal } from "@/site/components/Reveal";
 import { ProvisionalBadge } from "@/site/components/ProvisionalBadge";
-import { WhatsAppButton } from "@/site/components/WhatsAppButton";
 import { ContentModal } from "@/site/components/ContentModal";
 import { imagens } from "@/site/data/site";
 import { ministerios } from "@/site/data/ministerios";
@@ -107,12 +106,6 @@ export default function Ministerios() {
               <p className="mt-1.5 font-sans text-sm text-inkmid">{ativo.reuniao}</p>
             </div>
             <div className="mt-7 flex flex-wrap items-center gap-4">
-              <WhatsAppButton
-                testid="ministry-modal-whatsapp"
-                msg={`Olá! Tenho interesse em participar do ${ativo.nome} (${ativo.categoria}) da IP Central de Vilar dos Teles.`}
-              >
-                Tenho interesse <ArrowRight size={15} aria-hidden="true" />
-              </WhatsAppButton>
               <ProvisionalBadge>horários em confirmação</ProvisionalBadge>
             </div>
           </div>

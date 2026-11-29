@@ -3,7 +3,6 @@ import { usePageTitle } from "@/site/hooks/usePageTitle";
 import { PageHero } from "@/site/components/PageHero";
 import { Reveal } from "@/site/components/Reveal";
 import { SectionHeading } from "@/site/components/SectionHeading";
-import { WhatsAppButton } from "@/site/components/WhatsAppButton";
 import { ProvisionalBadge } from "@/site/components/ProvisionalBadge";
 import { site, imagens } from "@/site/data/site";
 
@@ -40,9 +39,6 @@ export default function Contato() {
                 </div>
               </div>
               <div className="mt-10">
-                <WhatsAppButton variant="gold" testid="contato-whatsapp-button">
-                  Abrir conversa no WhatsApp
-                </WhatsAppButton>
               </div>
             </div>
           </Reveal>

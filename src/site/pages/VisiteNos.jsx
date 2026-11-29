@@ -5,7 +5,6 @@ import { PageHero } from "@/site/components/PageHero";
 import { Reveal } from "@/site/components/Reveal";
 import { SectionHeading } from "@/site/components/SectionHeading";
 import { FAQAccordion } from "@/site/components/FAQAccordion";
-import { WhatsAppButton } from "@/site/components/WhatsAppButton";
 import { site, imagens } from "@/site/data/site";
 import { faqs } from "@/site/data/faq";
 
@@ -14,7 +13,7 @@ const roteiro = [
     icone: DoorOpen,
     titulo: "Chegando",
     texto:
-      "Nossa equipe de recepção o aguardará na porta, com simpatia e discrição. Se quiser, avise pelo WhatsApp para sermos capazes de recebê-lo pelo nome.",
+      "Nossa equipe de recepção o aguardará na porta, com simpatia e discrição.",
   },
   {
     icone: Sparkles,
@@ -82,14 +81,6 @@ export default function VisiteNos() {
               As dúvidas de quem vem pela primeira vez.
             </h2>
             <span className="mt-6 block h-px w-16 bg-gold" aria-hidden="true" />
-            <WhatsAppButton
-              variant="ghost"
-              testid="visite-faq-whatsapp"
-              className="mt-8"
-              msg="Olá! Vou visitar a igreja pela primeira vez e tenho uma dúvida:"
-            >
-              Pergunte à equipe
-            </WhatsAppButton>
           </Reveal>
           <div className="md:col-span-7">
             <FAQAccordion itens={faqs} />
@@ -131,14 +122,8 @@ export default function VisiteNos() {
                   </div>
                 </div>
                 <div className="mt-10 flex flex-wrap gap-4">
-                  <WhatsAppButton
-                    testid="visite-cta-whatsapp"
-                    msg="Olá! Quero visitar a IP Central de Vilar dos Teles neste domingo. Pode me passar as orientações?"
-                  >
-                    Avise que você vem <ArrowRight size={16} aria-hidden="true" />
-                  </WhatsAppButton>
-                  <Link to="/programacoes" data-testid="visite-link-programacao" className="btn-ghost">
-                    Ver horários
+                  <Link to="/programacoes" data-testid="visite-link-programacao" className="btn-primary">
+                    Ver Horários <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 </div>
               </div>

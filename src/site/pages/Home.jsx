@@ -11,7 +11,6 @@ import { IntentCards } from "@/site/components/IntentCards";
 import { WeeklySchedule } from "@/site/components/WeeklySchedule";
 import { Gallery } from "@/site/components/Gallery";
 import { VideosSection } from "@/site/components/VideosSection";
-import { WhatsAppButton } from "@/site/components/WhatsAppButton";
 import { ProvisionalBadge } from "@/site/components/ProvisionalBadge";
 import { SectionHeading } from "@/site/components/SectionHeading";
 import { site, imagens } from "@/site/data/site";
@@ -382,9 +381,6 @@ export default function Home() {
               <Link to="/quero-visitar" data-testid="final-cta-visite" className="btn-ghost !border-clara/40 !text-clara hover:!border-gold hover:!text-gold">
                 Como funciona sua primeira visita
               </Link>
-              <WhatsAppButton variant="gold" testid="final-cta-whatsapp" msg="Olá! Gostaria de visitar a IP Central de Vilar dos Teles neste domingo.">
-                Avise que você vem
-              </WhatsAppButton>
             </div>
           </Reveal>
         </div>
