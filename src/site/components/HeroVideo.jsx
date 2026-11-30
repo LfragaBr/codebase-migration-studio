@@ -14,7 +14,7 @@ export const HeroVideo = () => {
   return (
     <div
       data-testid="hero-video"
-      className="relative aspect-video max-h-[52vh] w-full max-w-4xl overflow-hidden rounded-xl border border-clara/20 bg-noite/35 shadow-[0_24px_60px_-30px_rgb(0_0_0/0.8)] backdrop-blur-md"
+      className="relative mx-auto aspect-video max-h-[56vh] w-full max-w-5xl overflow-hidden rounded-xl border border-clara/20 bg-noite/35 shadow-[0_24px_60px_-30px_rgb(0_0_0/0.8)] backdrop-blur-md"
     >
       {arquivo ? (
         <video
