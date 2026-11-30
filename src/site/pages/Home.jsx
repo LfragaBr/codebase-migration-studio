@@ -15,9 +15,7 @@ import { ProvisionalBadge } from "@/site/components/ProvisionalBadge";
 import { SectionHeading } from "@/site/components/SectionHeading";
 import { site, imagens } from "@/site/data/site";
 import { eventos } from "@/site/data/eventos";
-import { ministerios, sociedades } from "@/site/data/ministerios";
-import { SocietyEmblem } from "@/site/components/SocietyEmblem";
-import { Button } from "@/components/ui/button";
+import { ministerios } from "@/site/data/ministerios";
 
 const Hero = () => {
   const ref = useRef(null);
@@ -283,50 +281,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Prévia das Sociedades Internas */}
-      <section className="py-20 sm:py-28" data-testid="home-sociedades-section">
-        <div className="container-x">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading
-              eyebrow="Sociedades Internas"
-              titulo="A igreja por gerações."
-              desc="Crianças, adolescentes, jovens, mulheres e homens — cada faixa de vida tem seu lugar."
-            />
-            <Reveal delay={0.15}>
-              <Link to="/sociedades" data-testid="home-ver-sociedades" className="link-sub">
-                ver mais <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-            </Reveal>
-          </div>
-          <div className="mt-14 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5">
-            {previaSociedades.map((m, i) => (
-              <Reveal key={m.slug} delay={i * 0.06}>
-                <Button
-                  variant="ghost"
-                  type="button"
-                  data-testid={`home-sociedade-${m.slug}`}
-                  onClick={() => setPrevia(m)}
-                  className="group flex h-full w-full flex-col items-center justify-start gap-3 whitespace-normal rounded-none border border-line bg-elevated px-4 py-8 text-center transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:bg-elevated [&_svg]:size-full"
-                >
-                  <span className="flex h-20 w-20 shrink-0 items-center justify-center border border-gold/40 p-1 transition-colors group-hover:border-gold">
-                    <SocietyEmblem slug={m.slug} name={m.tituloCompleto} />
-                  </span>
-                  <span className="font-display text-base font-semibold text-ink group-hover:text-gold sm:text-lg">
-                    {m.nome}
-                  </span>
-                  <span className="text-xs font-normal leading-relaxed text-inkmid">{m.tituloCompleto}</span>
-                  {m.faixaEtaria && (
-                    <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-gold">
-                      {m.faixaEtaria}
-                    </span>
-                  )}
-                </Button>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="relative overflow-hidden bg-noite py-24 sm:py-32" data-testid="home-confession-banner">
         <ParallaxBg img={imagens.escritura} />
         <div className="container-x relative z-10 text-center">
@@ -412,8 +366,6 @@ const previaMinisterios = [
   { ...ministerios.find((m) => m.slug === "comissao-de-eventos"), icone: Calendar },
   { ...ministerios.find((m) => m.slug === "coral"), icone: Users },
 ];
-
-const previaSociedades = sociedades;
 
 const ParallaxBg = ({ img }) => {
   const ref = useRef(null);
