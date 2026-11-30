@@ -1,2 +1,2 @@
-- [ ] Recriar os cinco emblemas com dourado fosco e traços uniformes nas duas apresentações.
-- [ ] Corrigir os nomes das sociedades e verificar os cartões no computador e celular.
+- [x] Recriar os cinco emblemas com dourado fosco e traços uniformes nas duas apresentações.
+- [x] Corrigir os nomes das sociedades e verificar os cartões no computador e celular.
