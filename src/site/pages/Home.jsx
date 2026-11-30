@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "@/site/router";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, ChevronDown, Clock, MapPin } from "lucide-react";
+import { ArrowRight, Clock, MapPin } from "lucide-react";
 import { usePageTitle } from "@/site/hooks/usePageTitle";
 import { ContentModal } from "@/site/components/ContentModal";
 import { MaskedLines } from "@/site/components/MaskedLines";
@@ -11,6 +11,7 @@ import { IntentCards } from "@/site/components/IntentCards";
 import { WeeklySchedule } from "@/site/components/WeeklySchedule";
 import { Gallery } from "@/site/components/Gallery";
 import { VideosSection } from "@/site/components/VideosSection";
+import { HeroVideo } from "@/site/components/HeroVideo";
 import { ProvisionalBadge } from "@/site/components/ProvisionalBadge";
 import { SectionHeading } from "@/site/components/SectionHeading";
 import { site, imagens } from "@/site/data/site";
@@ -32,7 +33,7 @@ const Hero = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-noite/80 via-noite/45 to-noite/85" />
       </motion.div>
 
-      <motion.div style={{ opacity: fade }} className="container-x relative z-10 pb-28 pt-32">
+      <motion.div style={{ opacity: fade }} className="container-x relative z-10 pb-24 pt-28">
         <motion.p
           initial={reduce ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -45,25 +46,24 @@ const Hero = () => {
         <MaskedLines
           as="h1"
           lines={["Igreja Presbiteriana Central", "de Vilar dos Teles"]}
-          className="max-w-5xl font-display text-5xl font-medium leading-[1.05] tracking-tight text-clara sm:text-6xl lg:text-7xl"
+          className="max-w-4xl font-display text-4xl font-medium leading-[1.08] tracking-tight text-clara sm:text-5xl lg:text-6xl"
           delay={0.35}
         />
 
-        <motion.p
+        <motion.div
           initial={reduce ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.95 }}
-          className="mt-7 max-w-xl font-sans text-base leading-relaxed text-clara/85 sm:text-lg"
+          className="mt-9"
         >
-          Uma igreja da Palavra, enraizada na graça, aberta a você. Seja para conhecer a fé
-          reformada, visitar um culto ou servir — comece por aqui.
-        </motion.p>
+          <HeroVideo />
+        </motion.div>
 
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.15 }}
-          className="mt-10 flex flex-wrap items-center gap-4"
+          className="mt-9 flex flex-wrap items-center gap-4"
         >
           <Link to="/quero-visitar" data-testid="hero-cta-visite" className="btn-primary !bg-gold !text-noite hover:!bg-gold-deep hover:!border-gold-deep">
             Planeje sua visita <ArrowRight size={16} aria-hidden="true" />
@@ -91,19 +91,6 @@ const Hero = () => {
         </div>
       </motion.div>
 
-      <motion.div
-        style={{ opacity: fade }}
-        className="absolute bottom-20 left-1/2 z-10 hidden -translate-x-1/2 text-gold md:block"
-        aria-hidden="true"
-      >
-        <motion.span
-          animate={reduce ? {} : { y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-          className="block"
-        >
-          <ChevronDown size={22} />
-        </motion.span>
-      </motion.div>
     </section>
   );
 };

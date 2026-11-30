@@ -82,6 +82,16 @@ export const site = {
     // Canal oficial do YouTube da igreja
     canalUrl: "https://www.youtube.com/@IPCVTIgrejaPresbiteriana/featured",
     canalId: "UCTStCoaZBPHcZfp-c_RVqlg",
+
+    // Vídeo de convite da tela inicial. Preencha UM dos campos:
+    //   arquivo   -> URL de um vídeo mp4 (pode ser um arquivo anexado ao projeto)
+    //   youtubeId -> id do vídeo no YouTube (a parte depois de watch?v=)
+    // Enquanto os dois estiverem vazios, a tela inicial mostra o painel reservado.
+    videoConvite: {
+      arquivo: "",
+      youtubeId: "",
+      poster: "",
+    },
   },
 };
 

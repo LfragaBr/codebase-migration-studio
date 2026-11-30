@@ -1,2 +1,5 @@
 - [x] Recriar os cinco emblemas com dourado fosco e traços uniformes nas duas apresentações.
 - [x] Corrigir os nomes das sociedades e verificar os cartões no computador e celular.
+- [x] Primeira seção da tela inicial com espaço de vídeo em destaque (cantos arredondados, fundo desfocado) e os dois botões abaixo.
+- [ ] Definir o vídeo de convite: arquivo mp4 ou link do YouTube (o painel já está pronto para receber).
+- [ ] Decidir se o número de WhatsApp que ainda aparece em Contato e em textos de Ações Sociais deve ser removido.
