@@ -2,10 +2,12 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { ProvisionalBadge } from "./ProvisionalBadge";
+import { useHorizontalScroll } from "@/site/hooks/useHorizontalScroll";
 
 // Galeria com lightbox — strip: faixa horizontal; grid: masonry.
 export const Gallery = ({ fotos, strip = false, comBadge = false }) => {
   const [ativa, setAtiva] = useState(null);
+  const { ref } = useHorizontalScroll(strip);
 
   useEffect(() => {
     if (ativa === null) return undefined;
@@ -32,9 +34,12 @@ export const Gallery = ({ fotos, strip = false, comBadge = false }) => {
         </div>
       )}
       <div
+        ref={ref}
+        role={strip ? "region" : undefined}
+        aria-label={strip ? "Fotos da nossa comunidade" : undefined}
         className={
           strip
-            ? "flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2"
+            ? "scrollbar-hide flex w-full snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:snap-none"
             : "columns-2 gap-4 md:columns-3"
         }
         data-testid={strip ? "gallery-strip" : "gallery-grid"}
@@ -47,7 +52,7 @@ export const Gallery = ({ fotos, strip = false, comBadge = false }) => {
             onClick={() => abrir(i)}
             aria-label={`Ampliar foto: ${f.alt}`}
             className={`group relative overflow-hidden border border-line bg-surface ${
-              strip ? "h-64 w-72 shrink-0 snap-start sm:h-72 sm:w-96" : "mb-4 block w-full"
+              strip ? "h-64 w-72 shrink-0 snap-center sm:h-72 sm:w-96" : "mb-4 block w-full"
             }`}
           >
             <img

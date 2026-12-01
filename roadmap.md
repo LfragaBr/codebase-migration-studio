@@ -4,3 +4,4 @@
 - [ ] Definir o vídeo de convite: arquivo mp4 ou link do YouTube (o painel já está pronto para receber).
 - [ ] Decidir se o número de WhatsApp que ainda aparece em Contato e em textos de Ações Sociais deve ser removido.
 - [x] Adicionar oito prévias provisórias acima do canal oficial, com rolagem horizontal no computador e celular; verificar os limites e a retomada da rolagem da página.
+- [x] Aplicar às fotos de Nossa Comunidade a mesma rolagem horizontal e verificar rodinha, toque, limites e ampliação.
