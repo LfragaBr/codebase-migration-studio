@@ -22,3 +22,17 @@ describe("Programação semanal — Café com Deus", () => {
     expect(cafe?.descricao.toLowerCase()).toContain("feira de vilar dos teles");
   });
 });
+
+const terca = dias.find((d) => d.dia === "Terça");
+const reuniaoSAF = terca?.itens.find((i) => i.nome === "Reunião de Oração da SAF");
+
+describe("Programação semanal — Reunião de Oração da SAF", () => {
+  it("aparece na terça-feira às 08h00", () => {
+    expect(reuniaoSAF).toBeDefined();
+    expect(reuniaoSAF?.hora).toBe("08h00");
+  });
+
+  it("é da Sociedade Auxiliadora Feminina", () => {
+    expect(reuniaoSAF?.descricao.toLowerCase()).toContain("sociedade auxiliadora feminina");
+  });
+});

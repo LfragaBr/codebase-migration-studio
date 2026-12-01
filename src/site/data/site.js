@@ -64,6 +64,17 @@ export const site = {
         ],
       },
       {
+        dia: "Terça",
+        itens: [
+          {
+            hora: "08h00",
+            nome: "Reunião de Oração da SAF",
+            descricao:
+              "Reunião de oração da Sociedade Auxiliadora Feminina, pela manhã. Toda terça-feira.",
+          },
+        ],
+      },
+      {
         dia: "Quarta",
         itens: [
           { hora: "19h30", nome: "Culto da Família", descricao: "Culto de meio de semana, para toda a família." },
