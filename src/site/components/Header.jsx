@@ -1,21 +1,21 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "@/site/router";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Search, X } from "lucide-react";
+import { CalendarClock, CalendarDays, Footprints, HandHelping, HeartHandshake, Home, MapPin, Menu, Search, Users, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { SearchOverlay } from "./SearchOverlay";
 import { site } from "@/site/data/site";
 
 const links = [
-  { to: "/", label: "Tela Inicial", end: true },
-  { to: "/programacoes", label: "Programações" },
-  { to: "/ministerios", label: "Ministérios" },
-  { to: "/sociedades", label: "Sociedades Internas" },
-  { to: "/acoes-sociais", label: "Ações Sociais" },
-  { to: "/eventos", label: "Eventos" },
-  { to: "/quero-visitar", label: "Quero Visitar" },
-  { to: "/endereco", label: "Endereço" },
+  { to: "/", label: "Tela Inicial", end: true, icone: Home },
+  { to: "/programacoes", label: "Programações", icone: CalendarClock },
+  { to: "/ministerios", label: "Ministérios", icone: HandHelping },
+  { to: "/sociedades", label: "Sociedades Internas", icone: Users },
+  { to: "/acoes-sociais", label: "Ações Sociais", icone: HeartHandshake },
+  { to: "/eventos", label: "Eventos", icone: CalendarDays },
+  { to: "/quero-visitar", label: "Quero Visitar", icone: Footprints },
+  { to: "/endereco", label: "Endereço", icone: MapPin },
 ];
 
 export const Header = () => {
@@ -62,7 +62,7 @@ export const Header = () => {
             <Logo comNome={false} />
           </Link>
 
-          <nav className="hidden items-center gap-5 xl:gap-6 xl:flex" aria-label="Navegação principal">
+          <nav className="hidden items-center gap-4 xl:gap-5 xl:flex" aria-label="Navegação principal">
             {links.map((l) => (
               <NavLink
                 key={l.to}
@@ -70,11 +70,12 @@ export const Header = () => {
                 end={l.end}
                 data-testid={`nav-link-${l.to.replace("/", "") || "inicio"}`}
                 className={({ isActive }) =>
-                  `font-sans text-[12px] font-medium tracking-wide transition-colors duration-300 ${
+                  `inline-flex items-center gap-1 whitespace-nowrap font-sans text-[12px] font-medium tracking-wide transition-colors duration-300 ${
                     isActive ? "text-gold" : `${tone} hover:text-gold`
                   }`
                 }
               >
+                <l.icone size={14} strokeWidth={1.7} aria-hidden="true" />
                 {l.label}
               </NavLink>
             ))}
