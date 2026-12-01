@@ -9,7 +9,6 @@ const nav = [
   { to: "/ministerios", label: "Ministérios" },
   { to: "/sociedades", label: "Sociedades Internas" },
   { to: "/acoes-sociais", label: "Ações Sociais" },
-  { to: "/eventos", label: "Eventos" },
   { to: "/quero-visitar", label: "Quero Visitar" },
   { to: "/endereco", label: "Endereço" },
   { to: "/quem-somos", label: "Quem Somos" },

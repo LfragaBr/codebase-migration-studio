@@ -5,13 +5,14 @@ import { PageHero } from "@/site/components/PageHero";
 import { Reveal } from "@/site/components/Reveal";
 import { SectionHeading } from "@/site/components/SectionHeading";
 import { ScheduleDayCards } from "@/site/components/ScheduleDayCards";
+import { EventsCalendar } from "@/site/components/EventsCalendar";
 import { imagens } from "@/site/data/site";
 import { pequenosGrupos } from "@/site/data/pequenos-grupos";
 
 export default function Programacoes() {
   usePageTitle(
     "Programações — IP Central de Vilar dos Teles",
-    "Programações fixas da igreja: Culto Matutino, Escola Bíblica Dominical, Culto Vespertino, Culto da Família e PGs."
+    "Programações da igreja: cultos, Café com Deus, Escola Bíblica Dominical, calendário de eventos e Pequenos Grupos."
   );
 
   return (
@@ -40,6 +41,21 @@ export default function Programacoes() {
           </Reveal>
           <Reveal delay={0.1}>
             <ScheduleDayCards className="mt-10" />
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="eventos" className="scroll-mt-24 py-20 sm:py-28" data-testid="eventos-calendario">
+        <div className="container-x">
+          <SectionHeading
+            eyebrow="Calendário"
+            titulo="Eventos e datas especiais."
+            desc="Selecione um dia marcado com ponto dourado para ver os detalhes do evento."
+          />
+          <Reveal delay={0.1}>
+            <div className="mt-14">
+              <EventsCalendar />
+            </div>
           </Reveal>
         </div>
       </section>

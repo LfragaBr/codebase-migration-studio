@@ -203,7 +203,7 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading eyebrow="Próximos encontros" titulo="Eventos e datas" />
             <Reveal delay={0.15}>
-              <Link to="/eventos" data-testid="home-ver-calendario" className="link-sub">
+              <Link to="/programacoes" hash="eventos" data-testid="home-ver-calendario" className="link-sub">
                 Calendário completo <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </Reveal>

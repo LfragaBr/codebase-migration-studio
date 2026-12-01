@@ -35,3 +35,5 @@ use the editor.
 - Video previews live in a top-level editable array in `VideoCarousel.jsx`, with empty links inactive. Why: keeps provisional content easy to replace without fake playback.
 - Video and photo strips share `useHorizontalScroll`, consuming wheel events only in range and retaining native mobile snapping. Why: keeps edge release and cleanup consistent without interfering with Lenis page scrolling.
 - Small groups use an editable array in `src/site/data/pequenos-grupos.ts`; empty participation URLs stay inactive. Why: adding groups stays straightforward without sending visitors to unconfirmed contacts.
+- Events live in the Programações calendar section and share `src/site/data/eventos.js` with previews; `/eventos` only redirects to `/programacoes#eventos`. Why: preserves one event source and existing bookmarks without a separate page.
+- Demo event dates use a stable anchor and explicit Portuguese locale. Why: avoids preview/calendar drift between server rendering and browser navigation.

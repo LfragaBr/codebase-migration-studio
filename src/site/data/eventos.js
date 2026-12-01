@@ -1,7 +1,8 @@
 import dayjs from "dayjs";
+import "dayjs/locale/pt-br";
 
 // ─────────────────────────────────────────────────────────────
-// EVENTOS — datas geradas dinamicamente para demonstração do
+// EVENTOS — datas fixas para demonstração do
 // calendário. São EXEMPLOS PROVISÓRIOS: substitua pela agenda
 // oficial. Campos: titulo, categoria, data (dayjs), descricao.
 // ─────────────────────────────────────────────────────────────
@@ -15,7 +16,9 @@ export const categorias = [
   "Família",
 ];
 
-const base = dayjs();
+// Base estável: as prévias e o calendário não mudam de data entre
+// a primeira renderização e a navegação. Substitua pela agenda oficial.
+const base = dayjs("2026-11-30").locale("pt-br");
 
 export const eventos = [
   {

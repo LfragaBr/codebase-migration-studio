@@ -10,7 +10,7 @@ export const searchIndex = [
   { tipo: "Página", titulo: "Ministérios", desc: "Louvor, mídias, transmissão, som, eventos e coral", rota: "/ministerios" },
   { tipo: "Página", titulo: "Sociedades Internas", desc: "UCP, UPA, UMP, SAF e UPH", rota: "/sociedades" },
   { tipo: "Página", titulo: "Ações Sociais", desc: "Diaconia: Projeto Generosidade, Abrigo de Idosos e Brechó", rota: "/acoes-sociais" },
-  { tipo: "Página", titulo: "Eventos", desc: "Calendário de conferências, cultos especiais e encontros", rota: "/eventos" },
+  { tipo: "Seção", titulo: "Eventos", desc: "Calendário de conferências, cultos especiais e encontros em Programações", rota: "/programacoes", hash: "eventos" },
   { tipo: "Página", titulo: "Quero Visitar", desc: "O que esperar no primeiro culto, roteiro e perguntas frequentes", rota: "/quero-visitar" },
   { tipo: "Página", titulo: "Endereço", desc: "Mapa, WhatsApp, secretaria e localização da igreja", rota: "/endereco" },
   // ── Programações fixas ──
@@ -19,7 +19,7 @@ export const searchIndex = [
   { tipo: "Página", titulo: "Programações", desc: "Cultos, Escola Bíblica Dominical e PGs", rota: "/programacoes" },
   { tipo: "Página", titulo: "Ministérios", desc: "Louvor, mídias, transmissão, som, eventos, coral", rota: "/ministerios" },
   { tipo: "Página", titulo: "Ações Sociais", desc: "Projeto Generosidade, abrigo de idosos e brechó", rota: "/acoes-sociais" },
-  { tipo: "Página", titulo: "Eventos", desc: "Calendário de conferências e encontros", rota: "/eventos" },
+  { tipo: "Seção", titulo: "Eventos", desc: "Calendário de conferências e encontros em Programações", rota: "/programacoes", hash: "eventos" },
   { tipo: "Página", titulo: "Quero Visitar", desc: "O que esperar no primeiro culto", rota: "/quero-visitar" },
   { tipo: "Página", titulo: "Endereço", desc: "Mapa, WhatsApp e localização", rota: "/endereco" },
   { tipo: "Programação", titulo: "Culto Matutino", desc: "Horário — domingo, 9h", rota: "/programacoes" },

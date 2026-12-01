@@ -122,6 +122,7 @@ export const SearchOverlay = ({ open, onClose }) => {
                     <li key={`${r.rota}-${r.titulo}-${i}`}>
                       <Link
                         to={r.rota}
+                        hash={r.hash}
                         onClick={onClose}
                         data-testid={`search-result-${i}`}
                         className="group flex items-center justify-between gap-4 border-b border-linesoft px-5 py-4 transition-colors last:border-0 hover:bg-surface"

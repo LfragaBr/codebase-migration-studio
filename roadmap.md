@@ -8,3 +8,4 @@
 - [x] Programações: programação semanal em cartões por dia, com horário, nome, descrição e local já visíveis.
 - [x] Substituir os quadros genéricos de PGs pelo PG da UPA com frequência, horário e plataforma visíveis.
 - [ ] Ativar “Participe” do PG da UPA: aguarda número ou link de WhatsApp confirmado pelo usuário.
+- [x] Integrar Eventos em Programações acima dos Pequenos Grupos, mantendo o calendário, as prévias e o redirecionamento dos links antigos.
