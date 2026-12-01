@@ -1,5 +1,5 @@
 import { Link } from "@/site/router";
-import { ArrowRight, Baby, Car, DoorOpen, MapPin, Sparkles } from "lucide-react";
+import { ArrowRight, Baby, Car, DoorOpen, MapPin, Play, Sparkles } from "lucide-react";
 import { usePageTitle } from "@/site/hooks/usePageTitle";
 import { PageHero } from "@/site/components/PageHero";
 import { Reveal } from "@/site/components/Reveal";
@@ -137,6 +137,22 @@ export default function VisiteNos() {
               />
             </Reveal>
           </div>
+          <Reveal className="mx-auto mt-12 w-full max-w-4xl">
+            <div
+              data-testid="visite-video-trajeto"
+              role="img"
+              aria-label="Espaço reservado para o vídeo guia do trajeto até a igreja"
+              className="flex aspect-video w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-lg border border-gold/30 bg-surface/80 px-4 text-center backdrop-blur-sm sm:gap-4"
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-gold/10 text-gold sm:h-14 sm:w-14" aria-hidden="true">
+                <Play size={20} strokeWidth={1.5} />
+              </span>
+              <div>
+                <p className="font-display text-lg font-semibold text-ink sm:text-xl">O caminho até nossa igreja</p>
+                <p className="mt-1 font-mono text-[10px] uppercase text-inkmute">Vídeo guia do trajeto · em breve</p>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
     </>
