@@ -5,6 +5,7 @@ import { PageHero } from "@/site/components/PageHero";
 import { Reveal } from "@/site/components/Reveal";
 import { ProvisionalBadge } from "@/site/components/ProvisionalBadge";
 import { ContentModal } from "@/site/components/ContentModal";
+import { SocietyInviteVideo } from "@/site/components/SocietyInviteVideo";
 import { imagens } from "@/site/data/site";
 import { sociedades } from "@/site/data/ministerios";
 import { SocietyEmblem } from "@/site/components/SocietyEmblem";
@@ -93,6 +94,7 @@ export default function Sociedades() {
             <p className="font-sans text-base leading-relaxed text-inkmid">
               {ativo.descricaoCompleta}
             </p>
+            <SocietyInviteVideo nome={ativo.nome} />
             <div className="mt-7 border-l-2 border-gold bg-surface p-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">Reunião</p>
               <p className="mt-1.5 font-sans text-sm text-inkmid">{ativo.reuniao}</p>
