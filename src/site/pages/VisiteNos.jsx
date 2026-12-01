@@ -25,7 +25,7 @@ const roteiro = [
     icone: Baby,
     titulo: "Com crianças",
     texto:
-      "Crianças ficam com as famílias no culto e têm a Escola Dominical aos domingos. Saídas para cuidar dos pequenos são perfeitamente normais.",
+      "No início da proclamação da Palavra, as crianças de até 12 anos são chamadas ao púlpito para fazer uma oração e, em seguida, seguir para o culto infantil.",
   },
   {
     icone: Car,
