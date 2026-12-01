@@ -34,3 +34,4 @@ use the editor.
 - Society emblems share `SocietyEmblem.jsx` and inherit the semantic gold token through SVG currentColor. Why: both presentations stay consistent across themes without raster gradients or embedded labels.
 - Video previews live in a top-level editable array in `VideoCarousel.jsx`, with empty links inactive. Why: keeps provisional content easy to replace without fake playback.
 - Video and photo strips share `useHorizontalScroll`, consuming wheel events only in range and retaining native mobile snapping. Why: keeps edge release and cleanup consistent without interfering with Lenis page scrolling.
+- Small groups use an editable array in `src/site/data/pequenos-grupos.ts`; empty participation URLs stay inactive. Why: adding groups stays straightforward without sending visitors to unconfirmed contacts.

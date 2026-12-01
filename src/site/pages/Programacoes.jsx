@@ -1,10 +1,12 @@
-import { CalendarDays, MapPin, Users } from "lucide-react";
+import { CalendarDays, Clock, MessageCircle, Users, Video } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { usePageTitle } from "@/site/hooks/usePageTitle";
 import { PageHero } from "@/site/components/PageHero";
 import { Reveal } from "@/site/components/Reveal";
 import { SectionHeading } from "@/site/components/SectionHeading";
 import { ScheduleDayCards } from "@/site/components/ScheduleDayCards";
 import { imagens } from "@/site/data/site";
+import { pequenosGrupos } from "@/site/data/pequenos-grupos";
 
 export default function Programacoes() {
   usePageTitle(
@@ -46,34 +48,45 @@ export default function Programacoes() {
         <div className="container-x">
           <SectionHeading
             eyebrow="Pequenos Grupos"
-            titulo="PGs — a igreja nas casas."
-            desc="Os Pequenos Grupos se reúnem nas casas durante a semana para comunhão, estudo e oração. Fale com a igreja para encontrar o PG mais perto de você."
+            titulo="PGs — comunhão e oração."
+            desc="Encontros dos Pequenos Grupos para comunhão, estudo e oração."
           />
           <Reveal delay={0.1}>
             <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-              <div className="border border-line bg-elevated p-7">
-                <Users size={22} strokeWidth={1.5} className="text-gold" aria-hidden="true" />
-                <h3 className="mt-4 font-display text-xl font-semibold text-ink">Comunhão</h3>
-                <p className="mt-2 text-sm leading-relaxed text-inkmid">
-                  Pequenos grupos que se conhecem e cuidam uns dos outros.
-                </p>
-              </div>
-              <div className="border border-line bg-elevated p-7">
-                <CalendarDays size={22} strokeWidth={1.5} className="text-gold" aria-hidden="true" />
-                <h3 className="mt-4 font-display text-xl font-semibold text-ink">Encontros semanais</h3>
-                <p className="mt-2 text-sm leading-relaxed text-inkmid">
-                  Dia, horário e endereço conforme cada PG — pergunte à secretaria.
-                </p>
-              </div>
-              <div className="border border-line bg-elevated p-7">
-                <MapPin size={22} strokeWidth={1.5} className="text-gold" aria-hidden="true" />
-                <h3 className="mt-4 font-display text-xl font-semibold text-ink">Perto de você</h3>
-                <p className="mt-2 text-sm leading-relaxed text-inkmid">
-                  Grupos espalhados por Vilar dos Teles e região.
-                </p>
-              </div>
-            </div>
-            <div className="mt-10">
+              {pequenosGrupos.map((grupo) => (
+                <article key={grupo.id} className="rounded-lg border border-line bg-elevated p-7" data-testid={`pg-${grupo.id}`}>
+                  <Users size={22} strokeWidth={1.5} className="text-gold" aria-hidden="true" />
+                  <h3 className="mt-4 font-display text-2xl font-semibold text-ink">{grupo.nome}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-inkmid">Sociedade Interna · {grupo.sociedade}</p>
+                  <dl className="mt-6 space-y-3 text-sm text-inkmid">
+                    <div className="flex items-center gap-3">
+                      <CalendarDays size={16} className="shrink-0 text-gold" aria-hidden="true" />
+                      <dt className="sr-only">Frequência</dt><dd>{grupo.frequencia}</dd>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <Clock size={16} className="shrink-0 text-gold" aria-hidden="true" />
+                      <dt className="sr-only">Horário</dt><dd>{grupo.hora}</dd>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <Video size={16} className="shrink-0 text-gold" aria-hidden="true" />
+                      <dt className="sr-only">Local</dt><dd>{grupo.formato} · {grupo.plataforma}</dd>
+                    </div>
+                  </dl>
+                  <div className="mt-6 border-t border-line pt-4">
+                    {grupo.whatsappUrl ? (
+                      <Button asChild variant="link" size="sm" className="px-0 text-gold">
+                        <a href={grupo.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                          <MessageCircle aria-hidden="true" /> Participe
+                        </a>
+                      </Button>
+                    ) : (
+                      <Button variant="link" size="sm" className="px-0 text-gold" disabled title="WhatsApp do PG em confirmação">
+                        <MessageCircle aria-hidden="true" /> Participe
+                      </Button>
+                    )}
+                  </div>
+                </article>
+              ))}
             </div>
           </Reveal>
         </div>
