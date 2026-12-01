@@ -1,6 +1,7 @@
 import { ArrowRight, Play, Youtube } from "lucide-react";
 import { site } from "@/site/data/site";
 import { Reveal } from "./Reveal";
+import { VideoCarousel } from "./VideoCarousel";
 
 // Preview do canal do YouTube: o canal oficial não permite embed de
 // vídeos (configuração do próprio canal), então exibimos um card
@@ -11,6 +12,7 @@ export const VideosSection = ({ titulo = "Vídeos e pregações" }) => {
 
   return (
     <div data-testid="videos-section">
+      <VideoCarousel />
       <Reveal>
         <div className="overflow-hidden border border-line bg-elevated">
           {/* Card do canal */}

@@ -3,3 +3,4 @@
 - [x] Primeira seção da tela inicial com espaço de vídeo em destaque (cantos arredondados, fundo desfocado) e os dois botões abaixo.
 - [ ] Definir o vídeo de convite: arquivo mp4 ou link do YouTube (o painel já está pronto para receber).
 - [ ] Decidir se o número de WhatsApp que ainda aparece em Contato e em textos de Ações Sociais deve ser removido.
+- [x] Adicionar oito prévias provisórias acima do canal oficial, com rolagem horizontal no computador e celular; verificar os limites e a retomada da rolagem da página.
