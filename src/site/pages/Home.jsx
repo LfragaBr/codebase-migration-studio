@@ -33,7 +33,7 @@ const Hero = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-noite/80 via-noite/45 to-noite/85" />
       </motion.div>
 
-      <motion.div style={{ opacity: fade }} className="container-x relative z-10 pb-24 pt-28">
+      <motion.div style={{ opacity: fade }} className="container-x relative z-10 pb-20 pt-24">
         <motion.p
           initial={reduce ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
