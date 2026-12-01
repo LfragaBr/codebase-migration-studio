@@ -59,7 +59,7 @@ export const Header = () => {
       >
         <div className="container-x flex h-16 items-center justify-between gap-4 sm:h-20">
           <Link to="/" data-testid="logo-link" aria-label="Ir para a página inicial" className={tone}>
-            <Logo />
+            <Logo comNome={false} />
           </Link>
 
           <nav className="hidden items-center gap-5 xl:gap-6 xl:flex" aria-label="Navegação principal">
