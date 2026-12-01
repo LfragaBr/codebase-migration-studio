@@ -5,8 +5,10 @@ import { PageHero } from "@/site/components/PageHero";
 import { Reveal } from "@/site/components/Reveal";
 import { SectionHeading } from "@/site/components/SectionHeading";
 import { ContentModal } from "@/site/components/ContentModal";
+import { MinistryPhotoCarousel } from "@/site/components/MinistryPhotoCarousel";
+import { fotosProjetos } from "@/site/data/fotos-projetos";
 import { imagens } from "@/site/data/site";
-import { diaconiaIntro, projetos, comoAjudar } from "@/site/data/acoes";
+import { projetos, comoAjudar } from "@/site/data/acoes";
 
 const icones = { basket: ShoppingBasket, hand: HandHeart, shirt: Shirt };
 
@@ -25,23 +27,6 @@ export default function AcoesSociais() {
         titulo={["O amor de Cristo", "de mãos dadas", "ao próximo."]}
         desc="A diaconia organiza o serviço prático da igreja em favor da comunidade de Vilar dos Teles."
       />
-
-      <section className="py-20 sm:py-28" data-testid="acoes-intro">
-        <div className="container-x grid grid-cols-1 gap-12 md:grid-cols-12 lg:gap-16">
-          <Reveal className="md:col-span-5">
-            <p className="eyebrow mb-4">Diaconia</p>
-            <h2 className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
-              {diaconiaIntro.titulo}
-            </h2>
-            <span className="mt-6 block h-px w-16 bg-gold" aria-hidden="true" />
-          </Reveal>
-          <Reveal delay={0.1} className="md:col-span-7">
-            <p className="font-sans text-base leading-relaxed text-inkmid sm:text-lg">
-              {diaconiaIntro.texto}
-            </p>
-          </Reveal>
-        </div>
-      </section>
 
       <section className="bg-surface py-20 sm:py-28" data-testid="acoes-projetos">
         <div className="container-x">
@@ -116,6 +101,7 @@ export default function AcoesSociais() {
             <p className="font-sans text-base leading-relaxed text-inkmid">
               {ativo.descricaoCompleta}
             </p>
+            <MinistryPhotoCarousel key={ativo.slug} fotos={fotosProjetos[ativo.slug] || []} nome={ativo.titulo} testid="project-photo" />
             <div className="mt-7 border-l-2 border-gold bg-surface p-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
                 Como participar

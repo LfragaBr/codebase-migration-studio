@@ -38,4 +38,5 @@ use the editor.
 - Events live in the Programações calendar section and share `src/site/data/eventos.js` with previews; `/eventos` only redirects to `/programacoes#eventos`. Why: preserves one event source and existing bookmarks without a separate page.
 - Demo event dates use a stable anchor and explicit Portuguese locale. Why: avoids preview/calendar drift between server rendering and browser navigation.
 - Ministry modal photos are keyed by ministry slug in `fotos-ministerios.js` and rendered by `MinistryPhotoCarousel` using `useHorizontalScroll`. Why: photos remain independently editable and modal strips share the existing bidirectional wheel behavior without nested dialogs.
+- Social project modal photos are keyed by project slug in `fotos-projetos.js` and reuse `MinistryPhotoCarousel`. Why: project photos stay editable while both modal types retain the same bidirectional scrolling.
 - Society modals share `SocietyInviteVideo`, a non-interactive 16:9 invitation placeholder sized to modal content. Why: keeps all five pending video panels consistent without suggesting unavailable playback.

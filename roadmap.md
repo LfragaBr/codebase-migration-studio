@@ -11,3 +11,4 @@
 - [x] Integrar Eventos em Programações acima dos Pequenos Grupos, mantendo o calendário, as prévias e o redirecionamento dos links antigos.
 - [x] Adicionar carrossel de fotos abaixo da introdução nas seis janelas dos ministérios, com rolagem nos dois sentidos.
 - [x] Reservar painel de vídeo proporcional à janela, abaixo da introdução das cinco sociedades internas.
+- [x] Remover a seção Diaconia e adicionar carrosséis horizontais nas três janelas dos projetos de Ações Sociais.
