@@ -37,3 +37,4 @@ use the editor.
 - Small groups use an editable array in `src/site/data/pequenos-grupos.ts`; empty participation URLs stay inactive. Why: adding groups stays straightforward without sending visitors to unconfirmed contacts.
 - Events live in the Programações calendar section and share `src/site/data/eventos.js` with previews; `/eventos` only redirects to `/programacoes#eventos`. Why: preserves one event source and existing bookmarks without a separate page.
 - Demo event dates use a stable anchor and explicit Portuguese locale. Why: avoids preview/calendar drift between server rendering and browser navigation.
+- Ministry modal photos are keyed by ministry slug in `fotos-ministerios.js` and rendered by `MinistryPhotoCarousel` using `useHorizontalScroll`. Why: photos remain independently editable and modal strips share the existing bidirectional wheel behavior without nested dialogs.
