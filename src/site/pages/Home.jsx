@@ -189,6 +189,15 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="bg-surface py-20 sm:py-28" data-testid="home-videos-section">
+        <div className="container-x">
+          <SectionHeading eyebrow="Mídia" titulo="Vídeos e pregações." />
+          <div className="mt-12">
+            <VideosSection />
+          </div>
+        </div>
+      </section>
+
       <section className="py-20 sm:py-28" data-testid="home-eventos-section">
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-6">
@@ -292,15 +301,6 @@ export default function Home() {
           />
           <div className="mt-12">
             <Gallery strip comBadge fotos={[{ url: imagens.hero, alt: "Luz do santuário" }, { url: imagens.comunidade, alt: "Adoração dominical" }, { url: imagens.comunhao, alt: "Comunhão em oração" }, { url: imagens.interior, alt: "Interior do templo" }, { url: imagens.cesta, alt: "Oferenda" }, { url: imagens.servico, alt: "Serviço comunitário" }]} />
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-surface py-20 sm:py-28" data-testid="home-videos-section">
-        <div className="container-x">
-          <SectionHeading eyebrow="Mídia" titulo="Vídeos e pregações." />
-          <div className="mt-12">
-            <VideosSection />
           </div>
         </div>
       </section>
