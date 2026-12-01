@@ -1,19 +1,13 @@
 import { MapPin } from "lucide-react";
-import { ProvisionalBadge } from "./ProvisionalBadge";
 import { site } from "@/site/data/site";
 
 // Programação semanal em cartões: um quadrado por dia, com todos os
 // eventos fixos e suas especificações já visíveis — sem clique.
 export const ScheduleDayCards = ({ className = "" }) => {
-  const { dias, provisorio } = site.programacaoSemanal;
+  const { dias } = site.programacaoSemanal;
 
   return (
     <div className={className} data-testid="schedule-day-cards">
-      {provisorio && (
-        <div className="mb-6">
-          <ProvisionalBadge>programação provisória</ProvisionalBadge>
-        </div>
-      )}
       <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {dias.map((d, i) => (
           <li
