@@ -1,4 +1,4 @@
-import { ExternalLink, Instagram, Facebook, Youtube, Clock, ShieldCheck } from "lucide-react";
+import { ExternalLink, Instagram, Facebook, Youtube, ShieldCheck } from "lucide-react";
 import { Reveal } from "@/site/components/Reveal";
 import { SectionHeading } from "@/site/components/SectionHeading";
 import { ProvisionalBadge } from "@/site/components/ProvisionalBadge";
@@ -31,18 +31,6 @@ export const EnderecoSection = () => (
       </Reveal>
 
       <div className="flex flex-col gap-6 md:col-span-5">
-        <Reveal delay={0.1}>
-          <div className="border border-line bg-elevated p-8" data-testid="contato-secretaria">
-            <p className="eyebrow mb-4 flex items-center gap-2">
-              <Clock size={14} aria-hidden="true" /> Secretaria
-            </p>
-            <p className="font-sans text-sm leading-relaxed text-inkmid">{site.secretaria.horario}</p>
-            <div className="mt-4">
-              <ProvisionalBadge />
-            </div>
-          </div>
-        </Reveal>
-
         <Reveal delay={0.18}>
           <div className="border border-line bg-elevated p-8" data-testid="contato-redes">
             <p className="eyebrow mb-4">Canais digitais</p>

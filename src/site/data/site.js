@@ -34,9 +34,9 @@ export const site = {
   },
 
   redes: [
-    { nome: "Instagram", url: "", provisorio: true },
-    { nome: "YouTube", url: "", provisorio: true },
-    { nome: "Facebook", url: "", provisorio: true },
+    { nome: "Instagram", url: "https://www.instagram.com/ipcvt/", provisorio: false },
+    { nome: "YouTube", url: "https://www.youtube.com/@IPCVTIgrejaPresbiteriana", provisorio: false },
+    { nome: "Facebook", url: "https://www.facebook.com/ipcvt?locale=pt_BR", provisorio: false },
   ],
 
   // Programação semanal — eventos fixos informados pelo cliente.
