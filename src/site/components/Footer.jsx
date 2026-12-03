@@ -10,7 +10,6 @@ const nav = [
   { to: "/sociedades", label: "Sociedades Internas" },
   { to: "/acoes-sociais", label: "Ações Sociais" },
   { to: "/quero-visitar", label: "Quero Visitar" },
-  { to: "/endereco", label: "Endereço" },
   { to: "/quem-somos", label: "Quem Somos" },
   { to: "/nossa-fe", label: "Nossa Doutrina Reformada" },
 ];

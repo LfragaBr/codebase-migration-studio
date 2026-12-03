@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "@/site/router";
 import { AnimatePresence, motion } from "framer-motion";
-import { CalendarClock, Footprints, HandHelping, HeartHandshake, Home, MapPin, Menu, Search, Users, X } from "lucide-react";
+import { CalendarClock, Footprints, HandHelping, HeartHandshake, Home, Menu, Search, Users, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { SearchOverlay } from "./SearchOverlay";
@@ -14,7 +14,6 @@ const links = [
   { to: "/sociedades", label: "Sociedades Internas", icone: Users },
   { to: "/acoes-sociais", label: "Ações Sociais", icone: HeartHandshake },
   { to: "/quero-visitar", label: "Quero Visitar", icone: Footprints },
-  { to: "/endereco", label: "Endereço", icone: MapPin },
 ];
 
 export const Header = () => {

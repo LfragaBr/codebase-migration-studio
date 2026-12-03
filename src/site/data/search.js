@@ -12,7 +12,7 @@ export const searchIndex = [
   { tipo: "Página", titulo: "Ações Sociais", desc: "Diaconia: Projeto Generosidade, Abrigo de Idosos e Brechó", rota: "/acoes-sociais" },
   { tipo: "Seção", titulo: "Eventos", desc: "Calendário de conferências, cultos especiais e encontros em Programações", rota: "/programacoes", hash: "eventos" },
   { tipo: "Página", titulo: "Quero Visitar", desc: "O que esperar no primeiro culto, roteiro e perguntas frequentes", rota: "/quero-visitar" },
-  { tipo: "Página", titulo: "Endereço", desc: "Mapa, WhatsApp, secretaria e localização da igreja", rota: "/endereco" },
+  { tipo: "Seção", titulo: "Endereço", desc: "WhatsApp, secretaria e canais oficiais em Quero Visitar", rota: "/quero-visitar", hash: "endereco" },
   // ── Programações fixas ──
   { tipo: "Página", titulo: "Quem Somos", desc: "História da igreja, denominação e liderança", rota: "/quem-somos" },
   { tipo: "Página", titulo: "Nossa Doutrina Reformada", desc: "Fé reformada, 5 Solas e padrões confessionais", rota: "/nossa-fe" },
@@ -21,7 +21,6 @@ export const searchIndex = [
   { tipo: "Página", titulo: "Ações Sociais", desc: "Projeto Generosidade, abrigo de idosos e brechó", rota: "/acoes-sociais" },
   { tipo: "Seção", titulo: "Eventos", desc: "Calendário de conferências e encontros em Programações", rota: "/programacoes", hash: "eventos" },
   { tipo: "Página", titulo: "Quero Visitar", desc: "O que esperar no primeiro culto", rota: "/quero-visitar" },
-  { tipo: "Página", titulo: "Endereço", desc: "Mapa, WhatsApp e localização", rota: "/endereco" },
   { tipo: "Programação", titulo: "Culto Matutino", desc: "Horário — domingo, 9h", rota: "/programacoes" },
   { tipo: "Programação", titulo: "Escola Bíblica Dominical", desc: "Horário — domingo, 10h", rota: "/programacoes" },
   { tipo: "Programação", titulo: "Culto Vespertino", desc: "Horário — domingo, 18h", rota: "/programacoes" },
@@ -50,9 +49,9 @@ export const searchIndex = [
   { tipo: "Ação Social", titulo: "Visita ao Abrigo de Idosos", desc: "Carinho e companhia aos idosos", rota: "/acoes-sociais" },
   { tipo: "Ação Social", titulo: "Brechó", desc: "Roupas a preços simbólicos", rota: "/acoes-sociais" },
   { tipo: "Visita", titulo: "O que esperar no primeiro culto", desc: "Roteiro do visitante", rota: "/quero-visitar" },
-  { tipo: "Endereço", titulo: "Localização da igreja", desc: "Vilar dos Teles, São João de Meriti — RJ", rota: "/endereco" },
-  { tipo: "Contato", titulo: "WhatsApp da igreja", desc: "Canal direto com a secretaria", rota: "/endereco" },
-  { tipo: "Contato", titulo: "Redes oficiais", desc: "Instagram, YouTube e Facebook", rota: "/endereco" },
+  { tipo: "Endereço", titulo: "Localização da igreja", desc: "Vilar dos Teles, São João de Meriti — RJ", rota: "/quero-visitar", hash: "localizacao" },
+  { tipo: "Contato", titulo: "WhatsApp da igreja", desc: "Canal direto com a secretaria", rota: "/quero-visitar", hash: "endereco" },
+  { tipo: "Contato", titulo: "Redes oficiais", desc: "Instagram, YouTube e Facebook", rota: "/quero-visitar", hash: "endereco" },
 ];
 
 // Predefinições de busca (exibidas quando a busca abre vazia)

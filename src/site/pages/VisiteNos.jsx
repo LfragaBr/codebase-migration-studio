@@ -7,6 +7,7 @@ import { SectionHeading } from "@/site/components/SectionHeading";
 import { FAQAccordion } from "@/site/components/FAQAccordion";
 import { site, imagens } from "@/site/data/site";
 import { faqs } from "@/site/data/faq";
+import { EnderecoSection } from "@/site/components/EnderecoSection";
 
 const roteiro = [
   {
@@ -88,7 +89,7 @@ export default function VisiteNos() {
         </div>
       </section>
 
-      <section className="py-20 sm:py-28" data-testid="visite-local">
+      <section id="localizacao" className="scroll-mt-24 py-20 sm:py-28" data-testid="visite-local">
         <div className="container-x">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
@@ -155,6 +156,8 @@ export default function VisiteNos() {
           </Reveal>
         </div>
       </section>
+
+      <EnderecoSection />
     </>
   );
 }

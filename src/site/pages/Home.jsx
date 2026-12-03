@@ -179,7 +179,7 @@ export default function Home() {
                     <p className="font-display text-xl font-semibold text-ink">{site.endereco.linha1}</p>
                     <p className="mt-1 text-xs text-inkmid">{site.endereco.cidade}</p>
                   </div>
-                  <Link to="/endereco" data-testid="bento-como-chegar" className="link-sub !text-base">
+                  <Link to="/quero-visitar" hash="localizacao" data-testid="bento-como-chegar" className="link-sub !text-base">
                     Como chegar <ArrowRight size={14} aria-hidden="true" />
                   </Link>
                 </div>
