@@ -74,21 +74,6 @@ export default function VisiteNos() {
         </div>
       </section>
 
-      <section className="bg-surface py-20 sm:py-28" data-testid="visite-faq">
-        <div className="container-x grid grid-cols-1 gap-12 md:grid-cols-12 lg:gap-16">
-          <Reveal className="md:col-span-5">
-            <p className="eyebrow mb-4">Perguntas frequentes</p>
-            <h2 className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
-              As dúvidas de quem vem pela primeira vez.
-            </h2>
-            <span className="mt-6 block h-px w-16 bg-gold" aria-hidden="true" />
-          </Reveal>
-          <div className="md:col-span-7">
-            <FAQAccordion itens={faqs} />
-          </div>
-        </div>
-      </section>
-
       <section id="localizacao" className="scroll-mt-24 py-20 sm:py-28" data-testid="visite-local">
         <div className="container-x">
           <div className="grid grid-cols-1 lg:grid-cols-12">
@@ -158,6 +143,21 @@ export default function VisiteNos() {
       </section>
 
       <EnderecoSection />
+
+      <section className="bg-surface py-20 sm:py-28" data-testid="visite-faq">
+        <div className="container-x grid grid-cols-1 gap-12 md:grid-cols-12 lg:gap-16">
+          <Reveal className="md:col-span-5">
+            <p className="eyebrow mb-4">Perguntas frequentes</p>
+            <h2 className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+              As dúvidas de quem vem pela primeira vez.
+            </h2>
+            <span className="mt-6 block h-px w-16 bg-gold" aria-hidden="true" />
+          </Reveal>
+          <div className="md:col-span-7">
+            <FAQAccordion itens={faqs} />
+          </div>
+        </div>
+      </section>
     </>
   );
 }
