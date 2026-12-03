@@ -1,30 +1,25 @@
 import { ArrowRight, BookOpen } from "lucide-react";
-import { usePageTitle } from "@/site/hooks/usePageTitle";
-import { PageHero } from "@/site/components/PageHero";
 import { Reveal } from "@/site/components/Reveal";
 import { SectionHeading } from "@/site/components/SectionHeading";
 import { FAQAccordion } from "@/site/components/FAQAccordion";
-import { imagens } from "@/site/data/site";
-import { solas, padroes, materiais } from "@/site/data/fe";
+import { solas, padroes } from "@/site/data/fe";
 
-export default function NossaFe() {
-  usePageTitle(
-    "Nossa Doutrina Reformada — IP Central de Vilar dos Teles",
-    "A doutrina reformada em cinco afirmações (5 Solas), a Confissão de Westminster, os Catecismos e os credos ecumênicos."
-  );
-
+export function DoutrinaSection() {
   return (
-    <>
-      <PageHero
-        img={imagens.escritura}
-        eyebrow="Nossa Doutrina Reformada"
-        titulo={["A fé entregue", "aos santos."]}
-        desc="Somos uma igreja da tradição reformada: a Escritura como fundamento, a graça como esperança e a glória de Deus como fim."
-      />
-
+    <div id="nossa-doutrina" className="scroll-mt-24" data-testid="quem-somos-doutrina">
       {/* 5 Solas */}
       <section className="py-20 sm:py-28" data-testid="nossa-fe-solas">
         <div className="container-x">
+          <Reveal className="mb-14">
+            <p className="eyebrow mb-4">Nossa Doutrina Reformada</p>
+            <h2 className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+              A fé entregue aos santos.
+            </h2>
+            <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-inkmid">
+              Somos uma igreja da tradição reformada: a Escritura como fundamento, a graça como esperança e a glória de Deus como fim.
+            </p>
+            <span className="mt-6 block h-px w-16 bg-gold" aria-hidden="true" />
+          </Reveal>
           <SectionHeading
             eyebrow="As Cinco Solas"
             titulo="Cinco afirmações que resumem o coração reformado."
@@ -121,6 +116,6 @@ export default function NossaFe() {
           </Reveal>
         </div>
       </section>
-    </>
+    </div>
   );
 }

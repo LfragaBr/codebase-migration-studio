@@ -7,12 +7,13 @@ import { SectionHeading } from "@/site/components/SectionHeading";
 import { ProvisionalBadge } from "@/site/components/ProvisionalBadge";
 import { imagens } from "@/site/data/site";
 import { historiaDenominacao, linhaDoTempo, lideranca, missao } from "@/site/data/historia";
+import { DoutrinaSection } from "@/site/components/DoutrinaSection";
 import { denominacaoInfo } from "@/site/data/fe";
 
 export default function QuemSomos() {
   usePageTitle(
     "Quem Somos — IP Central de Vilar dos Teles",
-    "História da IP Central de Vilar dos Teles, a denominação presbiteriana, liderança, missão e valores."
+    "História da IP Central de Vilar dos Teles, a denominação presbiteriana, liderança, doutrina reformada, missão e valores."
   );
 
   return (
@@ -117,6 +118,8 @@ export default function QuemSomos() {
           </div>
         </div>
       </section>
+
+      <DoutrinaSection />
 
       {/* Missão e valores */}
       <section className="bg-surface py-20 sm:py-28" data-testid="quem-somos-missao">

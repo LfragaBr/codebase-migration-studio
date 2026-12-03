@@ -41,3 +41,5 @@ use the editor.
 - Social project modal photos are keyed by project slug in `fotos-projetos.js` and reuse `MinistryPhotoCarousel`. Why: project photos stay editable while both modal types retain the same bidirectional scrolling.
 - Society modals share `SocietyInviteVideo`, a non-interactive 16:9 invitation placeholder sized to modal content. Why: keeps all five pending video panels consistent without suggesting unavailable playback.
 - The former Endereço page is `EnderecoSection` inside Quero Visitar (`#endereco`), with the only map in `#localizacao`; `/endereco` and `/contato` redirect there. Why: one visit page without duplicate maps while old links keep working.
+
+- Reformed doctrine lives in `DoutrinaSection` after leadership in Quem Somos; `/nossa-fe` redirects to `/quem-somos#nossa-doutrina`. Why: preserves the complete doctrine content and old bookmarks without a separate page.

@@ -14,3 +14,5 @@
 - [x] Remover a seção Diaconia e adicionar carrosséis horizontais nas três janelas dos projetos de Ações Sociais.
 - [x] Integrar Endereço a Quero Visitar como seção após o vídeo guia, sem repetir o mapa, com redirecionamento dos links antigos.
 - [x] Remover o quadro da secretaria e ativar os três canais digitais oficiais em Quero Visitar.
+
+- [x] Integrar Nossa Doutrina Reformada abaixo de Liderança em Quem Somos, preservando conteúdo e links antigos.

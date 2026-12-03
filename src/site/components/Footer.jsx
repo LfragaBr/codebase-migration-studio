@@ -11,7 +11,6 @@ const nav = [
   { to: "/acoes-sociais", label: "Ações Sociais" },
   { to: "/quero-visitar", label: "Quero Visitar" },
   { to: "/quem-somos", label: "Quem Somos" },
-  { to: "/nossa-fe", label: "Nossa Doutrina Reformada" },
 ];
 
 export const Footer = () => (
