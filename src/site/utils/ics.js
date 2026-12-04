@@ -15,8 +15,12 @@ const esc = (s) =>
     .replace(/\n/g, "\\n");
 
 export const eventoParaIcs = (evento, local = "") => {
-  const inicio = fmt(evento.data);
-  const fim = fmt(evento.data.add(90, "minute"));
+  const dia = (x) => `${x.year()}${pad(x.month() + 1)}${pad(x.date())}`;
+  const ultimo = evento.dias?.length ? dayjs(evento.dias[evento.dias.length - 1]) : evento.data;
+  const inicio = evento.diaTodo ? `;VALUE=DATE:${dia(evento.data)}` : `:${fmt(evento.data)}`;
+  const fim = evento.diaTodo
+    ? `;VALUE=DATE:${dia(ultimo.add(1, "day"))}`
+    : `:${fmt(evento.fimMs ? evento.data.add(evento.fimMs - evento.inicioMs, "ms") : evento.data.add(90, "minute"))}`;
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -26,8 +30,8 @@ export const eventoParaIcs = (evento, local = "") => {
     "BEGIN:VEVENT",
     `UID:${evento.id}@portal-ipcvt`,
     `DTSTAMP:${fmt(dayjs())}`,
-    `DTSTART:${inicio}`,
-    `DTEND:${fim}`,
+    `DTSTART${inicio}`,
+    `DTEND${fim}`,
     `SUMMARY:${esc(evento.titulo)}`,
     `DESCRIPTION:${esc(evento.descricao || "")}`,
     `LOCATION:${esc(local)}`,

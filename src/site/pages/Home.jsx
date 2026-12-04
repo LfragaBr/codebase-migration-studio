@@ -15,7 +15,8 @@ import { HeroVideo } from "@/site/components/HeroVideo";
 import { ProvisionalBadge } from "@/site/components/ProvisionalBadge";
 import { SectionHeading } from "@/site/components/SectionHeading";
 import { site, imagens } from "@/site/data/site";
-import { eventos } from "@/site/data/eventos";
+import { useAgenda } from "@/site/hooks/useAgenda";
+import { proximosEventos } from "@/site/utils/ical";
 import { ministerios } from "@/site/data/ministerios";
 
 const Hero = () => {
@@ -95,9 +96,10 @@ const Hero = () => {
   );
 };
 
-const eventosProximos = [...eventos].sort((a, b) => a.data.valueOf() - b.data.valueOf()).slice(0, 3);
 
 export default function Home() {
+  const agenda = useAgenda();
+  const eventosProximos = proximosEventos(agenda.eventos, agenda.agora, 3);
   usePageTitle(
     "IP Central de Vilar dos Teles — Igreja Presbiteriana do Brasil",
     "Portal da Igreja Presbiteriana Central de Vilar dos Teles: cultos, doutrina reformada, ministérios, ações sociais e como visitar."
@@ -218,20 +220,20 @@ export default function Home() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="font-display text-lg font-semibold text-ink sm:text-xl">{e.titulo}</p>
-                    <p className="mt-0.5 line-clamp-1 text-xs text-inkmid sm:text-sm">{e.descricao}</p>
+                    <p className="mt-0.5 line-clamp-1 text-xs text-inkmid sm:text-sm">{e.hora} · {e.local}</p>
                   </div>
                   <span className="hidden shrink-0 font-mono text-[11px] uppercase tracking-[0.16em] text-gold sm:inline">
-                    {e.categoria}
+                    {e.categoria === "Agenda" ? "" : e.categoria}
                   </span>
                 </li>
               </Reveal>
             ))}
           </ul>
-          <Reveal delay={0.2}>
-            <p className="mt-4">
-              <ProvisionalBadge>agenda de demonstração — aguardando a oficial</ProvisionalBadge>
+          {eventosProximos.length === 0 && (
+            <p className="py-5 text-center text-sm text-inkmid">
+              {agenda.status === "erro" ? "Agenda oficial indisponível no momento." : "Carregando a agenda oficial…"}
             </p>
-          </Reveal>
+          )}
         </div>
       </section>
 

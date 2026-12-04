@@ -22,6 +22,7 @@ import { Route as QuemSomosRouteImport } from './routes/quem-somos'
 import { Route as QueroVisitarRouteImport } from './routes/quero-visitar'
 import { Route as SociedadesRouteImport } from './routes/sociedades'
 import { Route as VisiteNosRouteImport } from './routes/visite-nos'
+import { Route as ApiPublicAgendaRouteImport } from './routes/api/public/agenda'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -88,6 +89,11 @@ const VisiteNosRoute = VisiteNosRouteImport.update({
   path: '/visite-nos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAgendaRoute = ApiPublicAgendaRouteImport.update({
+  id: '/api/public/agenda',
+  path: '/api/public/agenda',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -103,6 +109,7 @@ export interface FileRoutesByFullPath {
   '/quero-visitar': typeof QueroVisitarRoute
   '/sociedades': typeof SociedadesRoute
   '/visite-nos': typeof VisiteNosRoute
+  '/api/public/agenda': typeof ApiPublicAgendaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -118,6 +125,7 @@ export interface FileRoutesByTo {
   '/quero-visitar': typeof QueroVisitarRoute
   '/sociedades': typeof SociedadesRoute
   '/visite-nos': typeof VisiteNosRoute
+  '/api/public/agenda': typeof ApiPublicAgendaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -134,6 +142,7 @@ export interface FileRoutesById {
   '/quero-visitar': typeof QueroVisitarRoute
   '/sociedades': typeof SociedadesRoute
   '/visite-nos': typeof VisiteNosRoute
+  '/api/public/agenda': typeof ApiPublicAgendaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -151,6 +160,7 @@ export interface FileRouteTypes {
     | '/quero-visitar'
     | '/sociedades'
     | '/visite-nos'
+    | '/api/public/agenda'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -166,6 +176,7 @@ export interface FileRouteTypes {
     | '/quero-visitar'
     | '/sociedades'
     | '/visite-nos'
+    | '/api/public/agenda'
   id:
     | '__root__'
     | '/'
@@ -181,6 +192,7 @@ export interface FileRouteTypes {
     | '/quero-visitar'
     | '/sociedades'
     | '/visite-nos'
+    | '/api/public/agenda'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -197,6 +209,7 @@ export interface RootRouteChildren {
   QueroVisitarRoute: typeof QueroVisitarRoute
   SociedadesRoute: typeof SociedadesRoute
   VisiteNosRoute: typeof VisiteNosRoute
+  ApiPublicAgendaRoute: typeof ApiPublicAgendaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -292,6 +305,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VisiteNosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/agenda': {
+      id: '/api/public/agenda'
+      path: '/api/public/agenda'
+      fullPath: '/api/public/agenda'
+      preLoaderRoute: typeof ApiPublicAgendaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -309,6 +329,7 @@ const rootRouteChildren: RootRouteChildren = {
   QueroVisitarRoute: QueroVisitarRoute,
   SociedadesRoute: SociedadesRoute,
   VisiteNosRoute: VisiteNosRoute,
+  ApiPublicAgendaRoute: ApiPublicAgendaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

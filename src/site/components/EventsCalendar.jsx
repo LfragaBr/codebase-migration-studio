@@ -2,16 +2,21 @@ import { useMemo, useState } from "react";
 import dayjs from "dayjs";
 import "dayjs/locale/pt-br";
 import { ChevronLeft, ChevronRight, CalendarPlus, MapPin } from "lucide-react";
-import { eventos, categorias } from "@/site/data/eventos";
+import { categorias } from "@/site/data/eventos";
+import { useAgenda } from "@/site/hooks/useAgenda";
+import { proximosEventos } from "@/site/utils/ical";
 import { site } from "@/site/data/site";
 import { baixarIcs } from "@/site/utils/ics";
-import { ProvisionalBadge } from "./ProvisionalBadge";
 
 dayjs.locale("pt-br");
 
 const semana = ["D", "S", "T", "Q", "Q", "S", "S"];
 
-export const EventsCalendar = () => {
+export const EventsCalendar = ({ eventos: eventosFixos, agora: agoraFixo } = {}) => {
+  const agenda = useAgenda();
+  const eventos = eventosFixos ?? agenda.eventos;
+  const agora = agoraFixo ?? agenda.agora;
+  const status = eventosFixos ? "ok" : agenda.status;
   const [mes, setMes] = useState(() => dayjs().startOf("month"));
   const [cat, setCat] = useState("Todos");
   const [diaSelecionado, setDiaSelecionado] = useState(null);
@@ -19,13 +24,15 @@ export const EventsCalendar = () => {
   const doMes = useMemo(
     () =>
       eventos.filter(
-        (e) => (cat === "Todos" || e.categoria === cat) && e.data.isSame(mes, "month")
+        (e) =>
+          (cat === "Todos" || e.categoria === cat) &&
+          e.dias.some((d) => d.startsWith(mes.format("YYYY-MM")))
       ),
-    [mes, cat]
+    [eventos, mes, cat]
   );
 
   const doDia = useMemo(
-    () => (diaSelecionado ? doMes.filter((e) => e.data.isSame(diaSelecionado, "day")) : []),
+    () => (diaSelecionado ? doMes.filter((e) => e.dias.includes(diaSelecionado.format("YYYY-MM-DD"))) : []),
     [diaSelecionado, doMes]
   );
 
@@ -34,8 +41,8 @@ export const EventsCalendar = () => {
   const celulas = [...Array(primeiroDia).fill(null), ...Array.from({ length: totalDias }, (_, i) => i + 1)];
 
   const proximos = useMemo(
-    () => [...eventos].filter((e) => cat === "Todos" || e.categoria === cat).sort((a, b) => a.data.valueOf() - b.data.valueOf()).slice(0, 3),
-    [cat]
+    () => proximosEventos(eventos, agora, 5, cat),
+    [eventos, agora, cat]
   );
 
   return (
@@ -98,7 +105,7 @@ export const EventsCalendar = () => {
           {celulas.map((dia, i) => {
             if (dia === null) return <div key={`v-${i}`} className="h-14 border-b border-r border-linesoft sm:h-16" />;
             const data = mes.date(dia);
-            const evs = doMes.filter((e) => e.data.isSame(data, "day"));
+            const evs = doMes.filter((e) => e.dias.includes(data.format("YYYY-MM-DD")));
             const selecionado = diaSelecionado && data.isSame(diaSelecionado, "day");
             const hoje = data.isSame(dayjs(), "day");
             return (
@@ -141,9 +148,9 @@ export const EventsCalendar = () => {
             <ul className="space-y-3">
               {doDia.map((e) => (
                 <li key={e.id} className="border border-line bg-elevated p-5" data-testid="calendar-event-card">
-                  <p className="eyebrow mb-2">{e.categoria} · {e.data.format("HH[h]mm")}</p>
+                  <p className="eyebrow mb-2">{e.categoria === "Agenda" ? "Agenda" : e.categoria} · {e.hora} · {e.local}</p>
                   <p className="font-display text-xl font-semibold text-ink">{e.titulo}</p>
-                  <p className="mt-1 text-sm text-inkmid">{e.descricao}</p>
+                  {e.descricao && <p className="mt-1 whitespace-pre-line text-sm text-inkmid">{e.descricao}</p>}
                   <button
                     type="button"
                     data-testid={`event-ics-${e.id}`}
@@ -170,9 +177,17 @@ export const EventsCalendar = () => {
       <div className="mt-10">
         <div className="mb-4 flex items-center justify-between gap-4">
           <h3 className="font-display text-2xl font-semibold text-ink">Próximos eventos</h3>
-          <ProvisionalBadge>agenda de demonstração</ProvisionalBadge>
         </div>
         <ul className="divide-y divide-linesoft border-y border-linesoft">
+          {proximos.length === 0 && (
+            <li className="py-5 text-center text-sm text-inkmid" data-testid="upcoming-empty">
+              {status === "carregando"
+                ? "Carregando a agenda oficial…"
+                : status === "erro"
+                  ? "Não foi possível carregar a agenda oficial agora. Tente novamente em alguns minutos."
+                  : "Nenhum evento futuro nesta categoria."}
+            </li>
+          )}
           {proximos.map((e) => (
             <li key={e.id} className="flex items-center gap-5 py-4 sm:gap-8" data-testid="upcoming-event-row">
               <div className="flex w-14 shrink-0 flex-col items-center border border-gold/40 py-2 text-noite" style={{ background: "rgb(var(--gold))" }}>
@@ -181,11 +196,11 @@ export const EventsCalendar = () => {
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate font-display text-lg font-semibold text-ink">{e.titulo}</p>
-                <p className="truncate text-xs text-inkmid">{e.descricao}</p>
+                <p className="truncate text-xs text-inkmid">{e.hora}{e.descricao ? ` · ${e.descricao.split("\n")[0]}` : ""}</p>
               </div>
               <div className="flex shrink-0 items-center gap-3">
                 <span className="hidden shrink-0 items-center gap-1.5 font-mono text-[11px] text-inkmute sm:flex">
-                  <MapPin size={12} aria-hidden="true" /> Templo
+                  <MapPin size={12} aria-hidden="true" /> {e.local}
                 </span>
                 <button
                   type="button"
