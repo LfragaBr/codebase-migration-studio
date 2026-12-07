@@ -171,9 +171,13 @@ export default function Home() {
               <div className="h-full border border-line bg-elevated" data-testid="bento-map-card">
                 <iframe
                   title="Mapa — localização da igreja"
-                  src={`https://www.google.com/maps?q=${encodeURIComponent(site.endereco.mapsQuery)}&output=embed`}
+                  src={site.endereco.mapsEmbed}
+                  width="100%"
+                  height="256"
                   loading="lazy"
-                  className="h-56 w-full grayscale-[0.35] sm:h-64"
+                  allowFullScreen
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="h-56 w-full rounded-lg grayscale-[0.35] sm:h-64"
                 />
                 <div className="flex flex-wrap items-center justify-between gap-4 p-6 sm:p-7">
                   <div>

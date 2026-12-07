@@ -15,8 +15,11 @@ export const site = {
     linha1: "Igreja Presbiteriana Central em Vilar dos Teles",
     cidade: "Vilar dos Teles, São João de Meriti — RJ",
     mapsQuery: "Igreja Presbiteriana Central em Vilar dos Teles",
+    // Embed padrão do Google Maps (sem chave de API), fixado pelas coordenadas do local.
+    mapsEmbed:
+      "https://www.google.com/maps?q=-22.7734395,-43.3632182&z=17&hl=pt-BR&output=embed",
     mapsUrl:
-      "https://www.google.com/maps/place/Igreja+Presbiteriana+Central+em+Vilar+dos+Teles/@-22.7734395,-43.3632182,81m/data=!3m1!1e3!4m14!1m7!3m6!1s0x9965094b237b83:0xa5f1986f374682e5!2sIgreja+Presbiteriana+Central+em+Vilar+dos+Teles!8m2!3d-22.7734395!4d-43.3632182!16s%2Fg%2F11b6hqslf0",
+      "https://www.google.com/maps/place/Igreja+Presbiteriana+Central+em+Vilar+dos+Teles/@-22.7734395,-43.3657985,1155m/data=!3m2!1e3!4b1!4m6!3m5!1s0x9965094b237b83:0xa5f1986f374682e5!8m2!3d-22.7734395!4d-43.3632182!16s%2Fg%2F11b6hqslf0",
     provisorio: true,
   },
 

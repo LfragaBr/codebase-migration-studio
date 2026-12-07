@@ -116,10 +116,14 @@ export default function VisiteNos() {
             </Reveal>
             <Reveal delay={0.12} className="lg:col-span-7">
               <iframe
-                title="Mapa — localização aproximada da igreja"
-                src={`https://www.google.com/maps?q=${encodeURIComponent(site.endereco.mapsQuery)}&output=embed`}
+                title="Mapa — localização da igreja"
+                src={site.endereco.mapsEmbed}
+                width="100%"
+                height="480"
                 loading="lazy"
-                className="h-72 w-full border border-line grayscale-[0.2] lg:h-full lg:min-h-[480px]"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-72 w-full rounded-lg border border-line grayscale-[0.2] lg:h-full lg:min-h-[480px]"
               />
             </Reveal>
           </div>
