@@ -148,13 +148,13 @@
   @apply font-mono text-[11px] sm:text-xs uppercase tracking-[0.24em] text-gold;
 }
 @utility btn-primary {
-  @apply inline-flex items-center gap-2.5 bg-pine text-clara font-sans text-sm font-semibold px-7 py-3.5 border border-gold/50 transition-all duration-300 hover:bg-pine-lt hover:border-gold hover:-translate-y-0.5 disabled:opacity-40 disabled:pointer-events-none;
+  @apply inline-flex items-center gap-2 bg-pine text-clara font-sans text-[13px] font-semibold px-5 py-3 border border-gold/50 transition-all duration-300 hover:bg-pine-lt hover:border-gold hover:-translate-y-0.5 disabled:opacity-40 disabled:pointer-events-none sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-sm;
 }
 @utility btn-ghost {
-  @apply inline-flex items-center gap-2.5 font-sans text-sm font-semibold px-7 py-3.5 border border-ink/25 text-ink transition-all duration-300 hover:border-gold hover:text-gold hover:-translate-y-0.5;
+  @apply inline-flex items-center gap-2 font-sans text-[13px] font-semibold px-5 py-3 border border-ink/25 text-ink transition-all duration-300 hover:border-gold hover:text-gold hover:-translate-y-0.5 sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-sm;
 }
 @utility link-sub {
-  @apply relative inline-flex items-center gap-2 font-display text-lg italic text-ink transition-colors duration-300 hover:text-gold;
+  @apply relative inline-flex items-center gap-2 font-display text-base italic text-ink transition-colors duration-300 hover:text-gold sm:text-lg;
   &::after {
     content: "";
     @apply absolute -bottom-0.5 left-0 h-px w-full bg-gold origin-left scale-x-100;
@@ -185,3 +185,13 @@
 ::-webkit-scrollbar-track { background: rgb(var(--bg)); }
 ::-webkit-scrollbar-thumb { background: rgb(var(--border-c)); border-radius: 6px; }
 ::-webkit-scrollbar-thumb:hover { background: rgb(var(--gold)); }
+
+/* Escala compacta para mobile (<768px): reduz títulos e proporções em todo o site.
+   Sem camada (@layer) de propósito: precisa vencer as utilities do Tailwind no mobile. */
+@media (max-width: 767px) {
+  h1 { font-size: 2rem; line-height: 1.1; }
+  h2 { font-size: 1.625rem; line-height: 1.15; }
+  h3 { font-size: 1.25rem; line-height: 1.2; }
+  blockquote { font-size: 1.375rem; line-height: 1.3; }
+  .font-display.text-6xl { font-size: 3rem; }
+}

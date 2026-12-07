@@ -19,17 +19,17 @@ const Card = ({ item, onOpen, i }) => {
         type="button"
         data-testid={`sociedade-card-${item.slug}`}
         onClick={() => onOpen(item)}
-        className="group flex h-full w-full flex-col items-stretch gap-0 whitespace-normal rounded-none border border-line bg-elevated p-7 text-left transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:bg-elevated [&_svg]:size-full"
+        className="group flex h-full w-full flex-col items-stretch gap-0 whitespace-normal rounded-none border border-line bg-elevated p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:bg-elevated sm:p-7 [&_svg]:size-full"
       >
         <div className="flex items-center justify-between gap-4">
-          <span className="flex h-20 w-20 shrink-0 items-center justify-center border border-gold/40 p-1 transition-colors group-hover:border-gold">
+          <span className="flex h-16 w-16 shrink-0 items-center justify-center border border-gold/40 p-1 transition-colors group-hover:border-gold sm:h-20 sm:w-20">
             <SocietyEmblem slug={item.slug} name={item.tituloCompleto} />
           </span>
           <span className="border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-inkmid">
             Sociedade Interna
           </span>
         </div>
-        <h2 className="mt-5 font-display text-2xl font-semibold text-ink transition-colors group-hover:text-gold">
+        <h2 className="mt-4 font-display text-xl font-semibold text-ink transition-colors group-hover:text-gold sm:mt-5 sm:text-2xl">
           {item.nome}
         </h2>
         <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-inkmute">
@@ -65,16 +65,16 @@ export default function Sociedades() {
         desc="As sociedades internas reúnem a igreja por gerações: crianças, adolescentes, jovens, mulheres e homens."
       />
 
-      <section className="py-16 sm:py-20" data-testid="sociedades-lista">
+      <section className="py-10 sm:py-16 lg:py-20" data-testid="sociedades-lista">
         <div className="container-x">
           <Reveal>
-            <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">Sociedades Internas</h2>
-            <p className="mt-3 max-w-2xl text-base text-inkmid">
+            <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl sm:text-4xl">Sociedades Internas</h2>
+            <p className="mt-2 max-w-2xl text-sm text-inkmid sm:mt-3 sm:text-base">
               Clique em uma sociedade para conhecer e descobrir como participar.
             </p>
-            <span className="mt-5 block h-px w-16 bg-gold" aria-hidden="true" />
+            <span className="mt-4 block h-px w-16 bg-gold sm:mt-5" aria-hidden="true" />
           </Reveal>
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {sociedades.map((m, i) => (
               <Card key={m.slug} item={m} onOpen={setAtivo} i={i} />
             ))}

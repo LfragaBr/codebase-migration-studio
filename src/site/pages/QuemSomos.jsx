@@ -26,14 +26,14 @@ export default function QuemSomos() {
       />
 
       {/* História + denominação */}
-      <section className="py-20 sm:py-28" data-testid="quem-somos-historia">
-        <div className="container-x grid grid-cols-1 gap-12 md:grid-cols-12 lg:gap-16">
+      <section className="py-12 sm:py-20 lg:py-28" data-testid="quem-somos-historia">
+        <div className="container-x grid grid-cols-1 gap-8 md:grid-cols-12 sm:gap-12 lg:gap-16">
           <Reveal className="md:col-span-5">
-            <p className="eyebrow mb-4">Nossa história</p>
-            <h2 className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+            <p className="eyebrow mb-3 sm:mb-4">Nossa história</p>
+            <h2 className="font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl sm:text-4xl">
               Uma igreja local com raízes profundas.
             </h2>
-            <span className="mt-6 block h-px w-16 bg-gold" aria-hidden="true" />
+            <span className="mt-4 block h-px w-16 bg-gold sm:mt-6" aria-hidden="true" />
           </Reveal>
           <div className="space-y-6 md:col-span-7">
             <Reveal delay={0.1}>
@@ -68,19 +68,19 @@ export default function QuemSomos() {
       </section>
 
       {/* Linha do tempo */}
-      <section className="bg-surface py-20 sm:py-28" data-testid="quem-somos-timeline">
+      <section className="bg-surface py-12 sm:py-20 lg:py-28" data-testid="quem-somos-timeline">
         <div className="container-x">
           <SectionHeading eyebrow="Linha do tempo" titulo="Marcos da nossa caminhada." />
-          <div className="mt-14 space-y-0 border-l border-line pl-8 sm:pl-12">
+          <div className="mt-8 space-y-0 border-l border-line pl-6 sm:mt-14 sm:pl-12">
             {linhaDoTempo.map((m, i) => (
               <Reveal key={i} delay={i * 0.1}>
-                <div className="relative pb-12 last:pb-0" data-testid={`timeline-item-${i}`}>
-                  <span className="absolute -left-[2.15rem] top-1.5 h-3 w-3 border-2 border-gold bg-paper sm:-left-[3.4rem]" aria-hidden="true" />
+                <div className="relative pb-8 last:pb-0 sm:pb-12" data-testid={`timeline-item-${i}`}>
+                  <span className="absolute -left-[1.65rem] top-1.5 h-3 w-3 border-2 border-gold bg-paper sm:-left-[3.4rem]" aria-hidden="true" />
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="font-mono text-sm font-semibold text-gold">{m.ano}</span>
                     {m.provisorio && <ProvisionalBadge />}
                   </div>
-                  <h3 className="mt-2 font-display text-2xl font-semibold text-ink">{m.titulo}</h3>
+                  <h3 className="mt-2 font-display text-xl font-semibold text-ink sm:text-2xl">{m.titulo}</h3>
                   <p className="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-inkmid sm:text-base">
                     {m.texto}
                   </p>
@@ -92,23 +92,23 @@ export default function QuemSomos() {
       </section>
 
       {/* Liderança */}
-      <section className="py-20 sm:py-28" data-testid="quem-somos-lideranca">
+      <section className="py-12 sm:py-20 lg:py-28" data-testid="quem-somos-lideranca">
         <div className="container-x">
           <SectionHeading
             eyebrow="Liderança"
             titulo="Servos chamados para cuidar do rebanho."
             desc={lideranca.nota}
           />
-          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-14 sm:gap-6 md:grid-cols-3 lg:gap-8">
             {lideranca.cargos.map((c, i) => (
               <Reveal key={c.cargo} delay={i * 0.1}>
-                <div className="h-full border border-line bg-elevated p-8" data-testid={`lideranca-card-${i}`}>
-                  <ScrollText size={24} strokeWidth={1.5} className="text-gold" aria-hidden="true" />
-                  <h3 className="mt-6 font-display text-2xl font-semibold text-ink">{c.cargo}</h3>
+                <div className="h-full border border-line bg-elevated p-5 sm:p-8" data-testid={`lideranca-card-${i}`}>
+                  <ScrollText size={22} strokeWidth={1.5} className="text-gold sm:!h-6 sm:!w-6" aria-hidden="true" />
+                  <h3 className="mt-4 font-display text-xl font-semibold text-ink sm:mt-6 sm:text-2xl">{c.cargo}</h3>
                   <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-inkmute">{c.nome}</p>
-                  <p className="mt-4 text-sm leading-relaxed text-inkmid">{c.descricao}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-inkmid sm:mt-4">{c.descricao}</p>
                   {c.provisorio && (
-                    <div className="mt-5">
+                    <div className="mt-4 sm:mt-5">
                       <ProvisionalBadge>nomes em confirmação</ProvisionalBadge>
                     </div>
                   )}
@@ -122,23 +122,23 @@ export default function QuemSomos() {
       <DoutrinaSection />
 
       {/* Missão e valores */}
-      <section className="bg-surface py-20 sm:py-28" data-testid="quem-somos-missao">
+      <section className="bg-surface py-12 sm:py-20 lg:py-28" data-testid="quem-somos-missao">
         <div className="container-x">
           <div className="mx-auto max-w-4xl text-center">
             <Reveal>
-              <p className="eyebrow mb-6">Minuta para revisão da liderança</p>
-              <blockquote className="font-display text-3xl italic leading-snug text-ink sm:text-4xl">
+              <p className="eyebrow mb-4 sm:mb-6">Minuta para revisão da liderança</p>
+              <blockquote className="font-display text-2xl italic leading-snug text-ink sm:text-3xl sm:text-4xl">
                 “{missao.declaracao}”
               </blockquote>
             </Reveal>
           </div>
-          <div className="mt-16 grid grid-cols-1 gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden border border-line bg-line sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
             {missao.valores.map((v, i) => (
               <Reveal key={v.titulo} delay={i * 0.08} className="bg-elevated">
-                <div className="h-full p-8" data-testid={`valor-card-${i}`}>
+                <div className="h-full p-4 sm:p-8" data-testid={`valor-card-${i}`}>
                   <span className="font-mono text-xs text-gold">0{i + 1}</span>
-                  <h3 className="mt-4 font-display text-xl font-semibold text-ink">{v.titulo}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-inkmid">{v.texto}</p>
+                  <h3 className="mt-2 font-display text-base font-semibold text-ink sm:mt-4 sm:text-xl">{v.titulo}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-inkmid sm:mt-2 sm:text-sm">{v.texto}</p>
                 </div>
               </Reveal>
             ))}
@@ -147,13 +147,13 @@ export default function QuemSomos() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 sm:py-28">
-        <div className="container-x flex flex-col items-center gap-8 text-center">
+      <section className="py-12 sm:py-20 lg:py-28">
+        <div className="container-x flex flex-col items-center gap-6 text-center sm:gap-8">
           <Reveal>
-            <h2 className="max-w-2xl font-display text-3xl font-medium text-ink sm:text-4xl">
+            <h2 className="max-w-2xl font-display text-2xl font-medium text-ink sm:text-3xl sm:text-4xl">
               História se faz junto. Venha escrever a próxima página conosco.
             </h2>
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <div className="mt-6 flex flex-wrap justify-center gap-3 sm:mt-8 sm:gap-4">
               <Link to="/quero-visitar" data-testid="quem-somos-cta-visite" className="btn-primary">
                 Quero Visitar <ArrowRight size={16} aria-hidden="true" />
               </Link>

@@ -15,21 +15,21 @@ const nav = [
 
 export const Footer = () => (
   <footer className="bg-pine text-clara" data-testid="site-footer">
-    <div className="container-x grid grid-cols-1 gap-12 py-16 sm:py-20 md:grid-cols-12">
+    <div className="container-x grid grid-cols-1 gap-8 py-10 sm:gap-12 sm:py-16 md:grid-cols-12 sm:py-20">
       <div className="md:col-span-5">
         <Logo tone="text-clara" />
-        <p className="mt-6 max-w-sm font-sans text-sm leading-relaxed text-clara/70">
+        <p className="mt-4 max-w-sm font-sans text-sm leading-relaxed text-clara/70 sm:mt-6">
           Uma igreja da tradição reformada em Vilar dos Teles, São João de Meriti — parte da Igreja
           Presbiteriana do Brasil, fiel às Escrituras desde a origem da denominação.
         </p>
-        <p className="mt-6 flex items-center gap-3 font-display text-xl italic text-gold">
+        <p className="mt-4 flex items-center gap-3 font-display text-lg italic text-gold sm:text-xl sm:mt-6">
           <Cross size={16} aria-hidden="true" /> {site.lema}
         </p>
       </div>
 
       <nav className="md:col-span-3" aria-label="Rodapé — navegação">
-        <p className="eyebrow mb-5">Navegação</p>
-        <ul className="space-y-2.5">
+        <p className="eyebrow mb-3 sm:mb-5">Navegação</p>
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-2 md:flex md:flex-col md:space-y-2.5">
           {nav.map((l) => (
             <li key={l.to}>
               <Link
@@ -45,7 +45,7 @@ export const Footer = () => (
       </nav>
 
       <div className="md:col-span-4">
-        <p className="eyebrow mb-5">Cultos & contato</p>
+        <p className="eyebrow mb-3 sm:mb-5">Cultos & contato</p>
         <ul className="space-y-3 font-sans text-sm text-clara/80">
           <li className="flex justify-between gap-6 border-b border-clara/10 pb-3">
             <span>Domingo · Culto Matutino</span>
@@ -76,7 +76,7 @@ export const Footer = () => (
     </div>
 
     <div className="border-t border-clara/10">
-      <div className="container-x flex flex-col items-start justify-between gap-3 py-6 font-sans text-xs text-clara/50 sm:flex-row sm:items-center">
+      <div className="container-x flex flex-col items-start justify-between gap-2 py-4 font-sans text-xs text-clara/50 sm:flex-row sm:items-center sm:py-6">
         <p>© {new Date().getFullYear()} {site.nome} · {site.denominacao}</p>
         <p>Portal com conteúdos provisórios aguardando a revisão da liderança.</p>
       </div>

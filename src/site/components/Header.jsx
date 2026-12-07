@@ -55,7 +55,7 @@ export const Header = () => {
             : "border-b border-transparent bg-transparent"
         }`}
       >
-        <div className="container-x flex h-16 items-center justify-between gap-4 sm:h-20">
+        <div className="container-x flex h-14 items-center justify-between gap-4 sm:h-20">
           <Link to="/" data-testid="logo-link" aria-label="Ir para a página inicial" className={tone}>
             <Logo comNome={false} />
           </Link>
@@ -85,12 +85,14 @@ export const Header = () => {
               data-testid="search-trigger-button"
               aria-label="Buscar no portal"
               onClick={() => setSearchOpen(true)}
-              className="flex h-10 items-center gap-2 rounded-full border border-current px-4 text-[13px] transition-colors duration-300 hover:border-gold hover:text-gold"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-current transition-colors duration-300 hover:border-gold hover:text-gold sm:h-10 sm:w-auto sm:gap-2 sm:px-4"
             >
               <Search size={15} aria-hidden="true" />
               <span className="hidden font-mono text-[10px] tracking-widest md:inline">CTRL + K</span>
             </button>
-            <ThemeToggle />
+            <div className="hidden sm:block">
+              <ThemeToggle />
+            </div>
             <Link
               to="/quero-visitar"
               data-testid="header-cta-visite"
@@ -104,12 +106,38 @@ export const Header = () => {
               aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((v) => !v)}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-current transition-colors hover:border-gold hover:text-gold xl:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-current transition-colors hover:border-gold hover:text-gold sm:h-10 sm:w-10 xl:hidden"
             >
               {menuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
+
+        {/* Faixa de navegação rápida rolável — apenas mobile/tablet (abaixo de xl) */}
+        <nav
+          aria-label="Navegação rápida"
+          data-testid="mobile-quick-nav"
+          className="scrollbar-hide overflow-x-auto whitespace-nowrap border-t border-current/10 xl:hidden"
+        >
+          <div className="container-x flex w-max items-center gap-1 py-1.5">
+            {links.map((l) => (
+              <NavLink
+                key={l.to}
+                to={l.to}
+                end={l.end}
+                data-testid={`quick-nav-link-${l.to.replace("/", "") || "inicio"}`}
+                className={({ isActive }) =>
+                  `inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 font-sans text-[12px] font-medium transition-colors duration-300 ${
+                    isActive ? "bg-gold/15 text-gold" : `${tone} hover:text-gold`
+                  }`
+                }
+              >
+                <l.icone size={13} strokeWidth={1.7} aria-hidden="true" />
+                {l.label}
+              </NavLink>
+            ))}
+          </div>
+        </nav>
       </header>
 
       <AnimatePresence>
@@ -120,7 +148,7 @@ export const Header = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-paper px-6 pb-10 pt-28 lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-paper px-6 pb-10 pt-24 lg:hidden"
           >
             <nav className="flex flex-col gap-1" aria-label="Menu móvel">
               {links.map((l, i) => (
@@ -135,7 +163,7 @@ export const Header = () => {
                     end={l.end}
                     data-testid={`mobile-nav-link-${l.to.replace("/", "") || "inicio"}`}
                     className={({ isActive }) =>
-                      `flex items-baseline gap-4 border-b border-linesoft py-4 font-display text-3xl ${
+                      `flex items-baseline gap-4 border-b border-linesoft py-3 font-display text-2xl ${
                         isActive ? "text-gold" : "text-ink"
                       }`
                     }
