@@ -2,7 +2,7 @@
 
 ## Product intent & audience
 
-- Project is a website (Vite + React) whose main goal this turn was to install dependencies and show a working preview; no deeper product intent inferred yet.
+- Vite + React website; no deeper product intent inferred yet.
 
 ## Brand personality & voice
 
@@ -14,11 +14,13 @@
 
 ## Decisions, constraints & rationale
 
-- Use **bun** as package manager (project has `bun.lock`); npm fails with an internal resolver loop on peer dependencies for this project.
 - Environment cannot run a long-lived dev server or a browser; verify health via production build + test suite instead.
+- npm fails with an internal resolver loop on peer dependencies; fixed project-wide by adding an `.npmrc` with `legacy-peer-deps=true` so Bolt's default `npm install` (run before the preview server starts) succeeds without manual flags.
+- `vite.config.ts` and `package.json` are correct; do not manually set port/host — Bolt injects them automatically.
+- "Working on it" stuck preview was caused by the npm install failure, not the Vite config.
 - Production build passes; test suite: 23 tests, all passing — treat as current green baseline.
 
 ## Open questions & assumptions
 
-- Bolt's preview server should work now that dependencies are installed; assume healthy unless user reports otherwise.
+- Preview should now load after `.npmrc` fix; follow up if user still reports "Working on it".
 - Actual product purpose, audience, branding, and design direction still unknown.
