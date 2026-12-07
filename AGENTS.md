@@ -35,11 +35,11 @@ use the editor.
 - Video previews live in a top-level editable array in `VideoCarousel.jsx`, with empty links inactive. Why: keeps provisional content easy to replace without fake playback.
 - Video and photo strips share `useHorizontalScroll`, consuming wheel events only in range and retaining native mobile snapping. Why: keeps edge release and cleanup consistent without interfering with Lenis page scrolling.
 - Small groups use an editable array in `src/site/data/pequenos-grupos.ts`; empty participation URLs stay inactive. Why: adding groups stays straightforward without sending visitors to unconfirmed contacts.
-- Events live in the Programações calendar section and share `src/site/data/eventos.js` with previews; `/eventos` only redirects to `/programacoes#eventos`. Why: preserves one event source and existing bookmarks without a separate page.
-- Demo event dates use a stable anchor and explicit Portuguese locale. Why: avoids preview/calendar drift between server rendering and browser navigation.
+- Events live in the Programações calendar section; `/eventos` only redirects to `/programacoes#eventos`. Why: preserves one event source and existing bookmarks without a separate page.
 - Ministry modal photos are keyed by ministry slug in `fotos-ministerios.js` and rendered by `MinistryPhotoCarousel` using `useHorizontalScroll`. Why: photos remain independently editable and modal strips share the existing bidirectional wheel behavior without nested dialogs.
 - Social project modal photos are keyed by project slug in `fotos-projetos.js` and reuse `MinistryPhotoCarousel`. Why: project photos stay editable while both modal types retain the same bidirectional scrolling.
 - Society modals share `SocietyInviteVideo`, a non-interactive 16:9 invitation placeholder sized to modal content. Why: keeps all five pending video panels consistent without suggesting unavailable playback.
 - The former Endereço page is `EnderecoSection` inside Quero Visitar (`#endereco`), with the only map in `#localizacao`; `/endereco` and `/contato` redirect there. Why: one visit page without duplicate maps while old links keep working.
 
 - Reformed doctrine lives in `DoutrinaSection` after leadership in Quem Somos; `/nossa-fe` redirects to `/quem-somos#nossa-doutrina`. Why: preserves the complete doctrine content and old bookmarks without a separate page.
+- Events come live from the church public Google Calendar .ics via `/api/public/agenda` (5-min server cache), parsed in `src/site/utils/ical.ts` and shared through `useAgenda`. Why: avoids browser CORS and keeps calendar and home preview on one source.

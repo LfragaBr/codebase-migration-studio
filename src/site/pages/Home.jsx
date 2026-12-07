@@ -12,7 +12,6 @@ import { WeeklySchedule } from "@/site/components/WeeklySchedule";
 import { Gallery } from "@/site/components/Gallery";
 import { VideosSection } from "@/site/components/VideosSection";
 import { HeroVideo } from "@/site/components/HeroVideo";
-import { ProvisionalBadge } from "@/site/components/ProvisionalBadge";
 import { SectionHeading } from "@/site/components/SectionHeading";
 import { site, imagens } from "@/site/data/site";
 import { useAgenda } from "@/site/hooks/useAgenda";
