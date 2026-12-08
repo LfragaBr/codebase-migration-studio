@@ -186,12 +186,189 @@
 ::-webkit-scrollbar-thumb { background: rgb(var(--border-c)); border-radius: 6px; }
 ::-webkit-scrollbar-thumb:hover { background: rgb(var(--gold)); }
 
-/* Escala compacta para mobile (<768px): reduz títulos e proporções em todo o site.
-   Sem camada (@layer) de propósito: precisa vencer as utilities do Tailwind no mobile. */
+/* Mobile-only presentation. Keep this unlayered and strictly below md so
+   existing sm/md/lg utilities and desktop proportions remain unchanged. */
 @media (max-width: 767px) {
-  h1 { font-size: 2rem; line-height: 1.1; }
-  h2 { font-size: 1.625rem; line-height: 1.15; }
-  h3 { font-size: 1.25rem; line-height: 1.2; }
-  blockquote { font-size: 1.375rem; line-height: 1.3; }
-  .font-display.text-6xl { font-size: 3rem; }
+  .container-x { padding-inline: 1rem; }
+  main h1 { font-size: 1.875rem; line-height: 1.12; letter-spacing: 0; }
+  main h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: 0; }
+  main h3 { font-size: 1.125rem; line-height: 1.25; letter-spacing: 0; }
+  main blockquote { font-size: 1.25rem; line-height: 1.35; }
+  :is(main, footer) :is(.text-base, .text-sm, .text-lg):not(.font-display, .font-mono) {
+    font-size: 0.8125rem; line-height: 1.55;
+  }
+  :is(main, footer) .text-xs:not(.font-mono) { font-size: 0.75rem; line-height: 1.5; }
+  main .eyebrow { font-size: 0.625rem; }
+  :is(main, footer) :is(.py-12, .py-16, .py-20) { padding-block: 2rem; }
+  :is(main, footer) :is(.py-10, .py-14) { padding-block: 1.5rem; }
+  :is(main, footer) .pb-20 { padding-bottom: 2rem; }
+  :is(main, footer) :is(.p-5, .p-6, .p-7, .p-8) { padding: 1rem; }
+  :is(main, footer) :is(.px-6, .px-8) { padding-inline: 1rem; }
+  :is(main, footer) :is(.mt-8, .mt-10, .mt-12, .mt-14, .mt-16) { margin-top: 1.25rem; }
+  :is(main, footer) :is(.mt-5, .mt-6, .mt-7) { margin-top: 0.875rem; }
+  :is(main, footer) :is(.mb-6, .mb-8, .mb-10, .mb-12, .mb-14) { margin-bottom: 1.25rem; }
+  :is(main, footer) :is(.mb-4, .mb-5) { margin-bottom: 0.75rem; }
+  :is(main, footer) :is(.gap-6, .gap-8, .gap-10, .gap-12, .gap-16) { gap: 1rem; }
+  :is(main, footer) .space-y-6 > :not(:last-child) { margin-block-end: 1rem; }
+  :is(.btn-primary, .btn-ghost) {
+    min-height: 2.5rem; padding: 0.625rem 0.75rem; font-size: 0.75rem;
+    justify-content: center; white-space: normal; gap: 0.375rem; line-height: 1.35;
+  }
+  .btn-primary svg, .btn-ghost svg { flex-shrink: 0; width: 0.875rem; height: 0.875rem; }
+  .link-sub { font-size: 0.875rem; }
+  main .grid > *, footer .grid > * { min-width: 0; }
+  :is(main, footer) :is(p, h2, h3, dd) { overflow-wrap: anywhere; }
+
+  /* Two-row header: a compact logo row and direct horizontal navigation. */
+  [data-testid="site-header"] > .container-x { height: 3rem; gap: 0.75rem; }
+  [data-testid="logo-link"] .font-display { font-size: 1.625rem; }
+  [data-testid="logo-link"] .text-gold:first-child { font-size: 2rem; }
+  [data-testid="site-header"] :is([data-testid="search-trigger-button"], [data-testid="mobile-menu-toggle"]) {
+    height: 2.125rem; width: 2.125rem; padding: 0;
+  }
+  [data-testid="site-header"] [data-testid="search-trigger-button"] span { display: none; }
+  [data-testid="mobile-quick-nav"] { overscroll-behavior-x: contain; }
+  [data-testid="mobile-quick-nav"] > div { padding-block: 0.25rem; gap: 0.125rem; }
+  [data-testid="mobile-quick-nav"] a { font-size: 0.6875rem; padding: 0.5rem 0.625rem; }
+  [data-testid="mobile-menu"] { padding: 6rem 1rem 1.5rem; overflow-y: auto; }
+  [data-testid="mobile-menu"] nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; }
+  [data-testid="mobile-menu"] nav a { font-size: 1.125rem; gap: 0.5rem; padding-block: 1rem; }
+
+  /* Covers leave the next section visible, without scaling desktop assets. */
+  [data-testid="page-hero"] { min-height: 0; max-height: none; }
+  [data-testid="page-hero"] > .container-x { padding-top: 7rem; padding-bottom: 1.75rem; }
+  [data-testid="page-hero"] h1 { font-size: 1.875rem; }
+  [data-testid="page-hero"] .eyebrow { margin-bottom: 0.625rem; }
+  [data-testid="page-hero"] p:not(.eyebrow) { margin-top: 0.875rem; max-width: 32rem; }
+  [data-testid="home-hero"] { min-height: 0; max-height: none; }
+  [data-testid="home-hero"] > .container-x { padding-top: 6.5rem; padding-bottom: 5.5rem; }
+  [data-testid="home-hero"] .eyebrow { margin-bottom: 0.75rem; }
+  [data-testid="home-hero"] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  [data-testid="hero-video"] { max-width: 30rem; max-height: 16.875rem; border-radius: 0.5rem; }
+  [data-testid="hero-video"] > div { gap: 0.5rem; padding: 0.75rem; }
+  [data-testid="hero-video"] > div > span:first-child { width: 2.5rem; height: 2.5rem; flex-shrink: 0; }
+  [data-testid="hero-video"] .eyebrow { margin-bottom: 0.25rem; }
+  [data-testid="hero-video"] p:not(.eyebrow) { font-size: 0.75rem; line-height: 1.4; }
+  [data-testid="home-hero"] > .absolute .container-x { padding-block: 0.625rem; font-size: 0.6875rem; }
+  [data-testid="hero-schedule-hint"] svg { flex-shrink: 0; }
+  [data-testid="home-confession-banner"] { padding-block: 2.5rem; }
+
+  /* Compact repeated items; narrative text and the calendar stay full width. */
+  [data-testid="intent-cards"],
+  :is([data-testid="ministerios-lista"], [data-testid="sociedades-lista"],
+      [data-testid="acoes-projetos"], [data-testid="acoes-como-ajudar"],
+      [data-testid="quem-somos-lideranca"], [data-testid="programacoes-pgs"]) .grid,
+  [data-testid="schedule-day-cards"] > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem;
+  }
+  [data-testid="programacoes-pgs"] article:only-child { grid-column: 1 / -1; }
+  [data-testid="programacoes-pgs"] dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  [data-testid="programacoes-pgs"] dl > div:last-child { grid-column: 1 / -1; }
+  :is([data-testid^="intent-card-"], [data-testid^="ministry-card-"],
+      [data-testid^="sociedade-card-"], [data-testid^="projeto-card-"],
+      [data-testid^="lideranca-card-"]) { padding: 0.875rem; }
+  :is([data-testid^="intent-card-"], [data-testid^="ministry-card-"],
+      [data-testid^="sociedade-card-"], [data-testid^="projeto-card-"]) :is(h2, h3) {
+    font-size: 1.125rem; margin-top: 0.875rem;
+  }
+  :is([data-testid^="intent-card-"], [data-testid^="ministry-card-"],
+      [data-testid^="sociedade-card-"], [data-testid^="projeto-card-"]) p { font-size: 0.75rem; }
+  [data-testid^="intent-card-"] > div:first-of-type { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.375rem; }
+  [data-testid="intent-card-sociedades"] > div > span:first-child { gap: 0.125rem; flex-wrap: wrap; }
+  [data-testid="intent-card-sociedades"] > div > span:first-child > span { width: 1.125rem; height: 1.125rem; }
+  [data-testid^="intent-card-"] > span:last-child { flex-wrap: wrap; font-size: 0.5625rem; gap: 0.25rem; margin-top: 1rem; }
+  [data-testid^="sociedade-card-"] > div:first-child,
+  [data-testid^="ministry-card-"] > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.375rem; }
+  [data-testid^="sociedade-card-"] > div > span:first-child { width: 2.625rem; height: 2.625rem; }
+  [data-testid^="sociedade-card-"] > div > span:last-child,
+  [data-testid^="ministry-card-"] > div > span { max-width: 4.5rem; padding: 0.25rem; font-size: 0.5rem; letter-spacing: 0; white-space: normal; }
+  [data-testid^="sociedade-card-"] > .font-mono { font-size: 0.5625rem; letter-spacing: 0; }
+  [data-testid^="lideranca-card-"] .font-mono { font-size: 0.5625rem; letter-spacing: 0; }
+  [data-testid="schedule-day-cards"] > ul > li { padding: 0.75rem; }
+  [data-testid="schedule-day-cards"] > ul > li > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem; }
+  [data-testid="schedule-day-cards"] > ul > li > div > span:first-child { font-size: 1.125rem; }
+  [data-testid="schedule-day-cards"] ul ul li { padding-left: 0.5rem; margin-top: 0.75rem; }
+  [data-testid="schedule-day-cards"] .font-mono { font-size: 0.625rem; letter-spacing: 0; }
+  [data-testid="schedule-day-cards"] .font-semibold:not(.font-display) { font-size: 0.75rem; }
+  [data-testid="weekly-schedule"] > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  [data-testid="weekly-schedule"] > ul > li { display: block; margin: 0; padding-bottom: 0.75rem; }
+  [data-testid="weekly-schedule"] > ul > li > span { display: block; width: auto; font-size: 1rem; margin-bottom: 0.375rem; }
+  [data-testid="weekly-schedule"] > ul > li > div { min-width: 0; }
+  [data-testid="weekly-schedule"] p { font-size: 0.75rem; }
+  [data-testid="home-cultos-section"] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-testid="home-cultos-section"] .grid > :nth-child(-n+2) { grid-column: 1 / -1; }
+  [data-testid="bento-culto-card"] { height: 11rem; max-height: 11rem; }
+  [data-testid="bento-culto-card"] .absolute { padding: 1rem; }
+  [data-testid="bento-culto-card"] .font-display { font-size: 1.5rem; }
+  [data-testid="bento-culto-card"] .font-mono { font-size: 0.5625rem; letter-spacing: 0.05em; }
+  [data-testid="bento-catecismo-card"] { padding: 0.75rem; }
+  [data-testid="bento-catecismo-card"] > span { font-size: 2.5rem; }
+  [data-testid="bento-catecismo-card"] blockquote { font-size: 1rem; }
+  [data-testid="bento-catecismo-card"] .font-mono { font-size: 0.5rem; letter-spacing: 0; }
+  [data-testid="bento-map-card"] iframe { height: 8rem; }
+  [data-testid="bento-map-card"] > div { padding: 0.625rem; gap: 0.5rem; }
+  [data-testid="bento-map-card"] .font-display { font-size: 0.9375rem; }
+  [data-testid="bento-map-card"] .link-sub { font-size: 0.75rem !important; }
+  [data-testid^="sola-"] { grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.5rem; padding-block: 1.25rem; }
+  [data-testid^="sola-"] > div:last-child { grid-column: 2; }
+  [data-testid^="sola-"] h3 { font-size: 1.375rem; }
+  [data-testid="quem-somos-timeline"] [data-testid^="timeline-item-"] { padding-bottom: 1.25rem; }
+
+  /* Media strips show multiple previews, while retaining native touch scrolling. */
+  [data-testid="gallery-strip"] { gap: 0.75rem; }
+  [data-testid="gallery-strip"] button { width: 12rem; height: 9rem; }
+  [data-testid="video-carousel-track"] { gap: 0.75rem; }
+  [data-testid="video-carousel-track"] > * { width: 46%; max-width: 15rem; }
+  [data-testid="video-carousel-track"] .font-display { font-size: 1rem; }
+  [data-testid="video-carousel-track"] .absolute.bottom-0 { padding: 0.625rem; }
+  [data-testid="video-carousel-track"] .rounded-full { width: 2rem; height: 2rem; }
+  [data-testid="video-carousel"] > div:first-child,
+  [data-testid$="photo-carousel"] > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; }
+  [data-testid$="photo-track"] > figure { width: 70%; max-height: 12rem; }
+  :is([data-testid="visite-video-trajeto"], [data-testid="sociedade-video-convite"]) { max-width: 30rem; max-height: 16.875rem; margin-inline: auto; gap: 0.5rem; }
+  :is([data-testid="visite-video-trajeto"], [data-testid="sociedade-video-convite"]) > span { width: 2.5rem; height: 2.5rem; }
+  [data-testid="visite-local"] iframe { height: 13rem; min-height: 0; max-height: 13rem; }
+  [data-testid="visite-acesso"] { margin-top: 0.75rem; }
+  [data-testid="gallery-lightbox"] img { max-height: 65dvh; }
+  [data-testid="contato-whatsapp-card"] > div:last-child:empty { display: none; }
+  [data-testid="contato-whatsapp-card"] .text-4xl { font-size: 1.5rem; }
+  [data-testid="contato-redes"] .flex.flex-wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  [data-testid="contato-redes"] a { font-size: 0.75rem; padding: 0.625rem; }
+
+  /* Calendar and modal controls remain accessible without consuming the screen. */
+  [data-testid="event-filter-chips"] { gap: 0.375rem; }
+  [data-testid="event-filter-chips"] button { font-size: 0.5625rem; padding: 0.5rem 0.625rem; letter-spacing: 0.05em; }
+  [data-testid="calendar-month-label"] { font-size: 1.25rem; }
+  [data-testid="calendar-grid"] > * { height: 2.75rem; }
+  [data-testid="events-calendar"] .mb-4:has(#unused),
+  [data-testid="events-calendar"] .mb-4:has([data-testid="open-all-events"]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; }
+  [data-testid="open-all-events"] { padding: 0.5rem 0.625rem; font-size: 0.5625rem; letter-spacing: 0.05em; }
+  :is([data-testid="upcoming-event-row"], [data-testid="all-events-event-row"]) { gap: 0.75rem; padding-block: 0.75rem; }
+  :is([data-testid="upcoming-event-row"], [data-testid="all-events-event-row"]) > div:first-child { width: 2.75rem; }
+  :is([data-testid="upcoming-event-row"], [data-testid="all-events-event-row"]) .font-display { font-size: 1rem; }
+  :is([data-testid="upcoming-event-row"], [data-testid="all-events-event-row"]) .hidden { display: none; }
+  :is([data-testid="content-modal"], [data-testid="ministry-modal"], [data-testid="sociedade-modal"], [data-testid="projeto-modal"], [data-testid="all-events-modal"]) { padding: 0.75rem; }
+  :is([data-testid="content-modal"], [data-testid="ministry-modal"], [data-testid="sociedade-modal"], [data-testid="projeto-modal"], [data-testid="all-events-modal"]) > div { max-height: 90dvh; width: 100%; }
+  [role="dialog"] .sticky { padding: 1rem; gap: 0.75rem; }
+  [role="dialog"] .sticky > div { min-width: 0; }
+  [role="dialog"] .sticky + div { padding: 1rem; }
+  [role="dialog"] .sticky button { width: 2.25rem; height: 2.25rem; }
+  [data-testid="all-events-modal"] label { min-width: 9rem; }
+  [data-testid="all-events-scroll"] { max-height: 45dvh; }
+  [data-testid="all-events-month-filter"] { font-size: 0.8125rem; }
+  [data-testid="all-events-modal"] nav { gap: 0.375rem; }
+  [data-testid="all-events-modal"] nav button { width: 2rem; height: 2rem; }
+  [data-testid="faq-accordion"] button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem; padding-block: 0.875rem; }
+  [data-testid="faq-accordion"] button span { font-size: 1rem; }
+  [data-testid="faq-accordion"] p { padding-bottom: 1rem; }
+  [data-testid="search-overlay"] [role="dialog"] { margin-top: 1rem; max-height: calc(100dvh - 2rem); }
+  [data-testid="search-input"] { min-width: 0; font-size: 1rem; }
+  [data-testid="search-results"] { max-height: 55dvh; }
+
+  [data-testid="site-footer"] > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; padding-block: 1.75rem; }
+  [data-testid="site-footer"] > .grid > div:first-child { grid-column: 1 / -1; }
+  [data-testid="site-footer"] > .grid > div:last-child li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem; padding-bottom: 0.5rem; font-size: 0.6875rem; }
+  [data-testid="site-footer"] nav ul { grid-template-columns: minmax(0, 1fr); }
+  [data-testid="site-footer"] .eyebrow { font-size: 0.5625rem; letter-spacing: 0.1em; }
+  [data-testid="site-footer"] .font-mono { overflow-wrap: anywhere; }
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "@/site/router";
 import { AnimatePresence, motion } from "framer-motion";
-import { CalendarClock, Footprints, HandHelping, HeartHandshake, Home, Menu, Search, Users, X } from "lucide-react";
+import { BookOpen, CalendarClock, Footprints, HandHelping, HeartHandshake, Home, Menu, Search, Users, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { SearchOverlay } from "./SearchOverlay";
@@ -136,6 +136,17 @@ export const Header = () => {
                 {l.label}
               </NavLink>
             ))}
+            <NavLink
+              to="/quem-somos"
+              data-testid="quick-nav-link-quem-somos"
+              className={({ isActive }) =>
+                `inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 font-sans text-[12px] font-medium transition-colors duration-300 md:hidden ${
+                  isActive ? "bg-gold/15 text-gold" : `${tone} hover:text-gold`
+                }`
+              }
+            >
+              <BookOpen size={13} strokeWidth={1.7} aria-hidden="true" /> Quem Somos
+            </NavLink>
           </div>
         </nav>
       </header>

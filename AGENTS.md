@@ -44,3 +44,4 @@ use the editor.
 - Reformed doctrine lives in `DoutrinaSection` after leadership in Quem Somos; `/nossa-fe` redirects to `/quem-somos#nossa-doutrina`. Why: preserves the complete doctrine content and old bookmarks without a separate page.
 - Events come live from the church public Google Calendar .ics via `/api/public/agenda` (5-min server cache), parsed in `src/site/utils/ical.ts` and shared through `useAgenda`. Why: avoids browser CORS and keeps calendar and home preview on one source.
 - The full agenda reuses the upcoming-event rows and renders only the selected page from the shared agenda; its native scroll area opts out of Lenis. Why: preserves visual consistency and avoids extra requests or mounting the entire list.
+- Site-wide compact mobile overrides live in one unlayered `max-width: 767px` block in `src/styles.css`; new mobile-only header links use `md:hidden`. Why: keeps all existing computed desktop styles and breakpoint classes untouched.

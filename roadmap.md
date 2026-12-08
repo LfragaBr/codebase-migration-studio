@@ -19,3 +19,5 @@
 
 - [x] Calendário e Próximos eventos ligados à agenda oficial do Google.
 - [x] Adicionar e verificar “Abrir tudo” com lista da agenda, filtro de mês e 15 eventos por página.
+- [ ] Revisar todas as páginas abaixo de 768px: navegação rápida, escala compacta, grades, mídias e janelas.
+- [ ] Verificar celulares de diferentes larguras e confirmar que a disposição no computador permanece intacta.
