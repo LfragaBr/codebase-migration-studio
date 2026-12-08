@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import dayjs from "dayjs";
 import "dayjs/locale/pt-br";
 import { ChevronLeft, ChevronRight, CalendarPlus, List, MapPin } from "lucide-react";
@@ -8,6 +8,7 @@ import { proximosEventos } from "@/site/utils/ical";
 import { site } from "@/site/data/site";
 import { baixarIcs } from "@/site/utils/ics";
 import { ContentModal } from "@/site/components/ContentModal";
+import { Button } from "@/components/ui/button";
 
 dayjs.locale("pt-br");
 
@@ -16,7 +17,7 @@ const EVENTOS_POR_PAGINA = 15;
 
 const EventoResumo = ({ evento: e, modal = false }) => (
   <li className="flex items-center gap-5 py-4 sm:gap-8" data-testid={modal ? "all-events-event-row" : "upcoming-event-row"}>
-    <div className="flex w-14 shrink-0 flex-col items-center border border-gold/40 py-2 text-noite" style={{ background: "rgb(var(--gold))" }}>
+    <div className="flex w-14 shrink-0 flex-col items-center border border-gold/40 bg-gold py-2 text-noite">
       <span className="font-display text-2xl font-bold leading-none">{e.data.date()}</span>
       <span className="font-mono text-[9px] uppercase tracking-widest">{e.data.format("MMM")}</span>
     </div>
@@ -28,16 +29,16 @@ const EventoResumo = ({ evento: e, modal = false }) => (
       <span className="hidden shrink-0 items-center gap-1.5 font-mono text-[11px] text-inkmute sm:flex">
         <MapPin size={12} aria-hidden="true" /> {e.local}
       </span>
-      <button
+      <Button variant="ghost" size="icon"
         type="button"
         data-testid={modal ? `all-events-ics-${e.id}` : `upcoming-ics-${e.id}`}
         onClick={() => baixarIcs(e, `${site.nomeCurto} — ${site.localidade}`)}
         aria-label={`Adicionar ${e.titulo} ao calendário`}
         title="Adicionar ao calendário (.ics)"
-        className="flex h-9 w-9 items-center justify-center border border-line text-inkmid transition-colors hover:border-gold hover:text-gold"
+        className="flex h-9 w-9 rounded-none items-center justify-center border border-line text-inkmid transition-colors hover:bg-transparent hover:border-gold hover:text-gold"
       >
         <CalendarPlus size={15} aria-hidden="true" />
-      </button>
+      </Button>
     </div>
   </li>
 );
@@ -53,6 +54,7 @@ export const EventsCalendar = ({ eventos: eventosFixos, agora: agoraFixo } = {})
   const [agendaAberta, setAgendaAberta] = useState(false);
   const [mesAgenda, setMesAgenda] = useState("todos");
   const [paginaAgenda, setPaginaAgenda] = useState(1);
+  const scrollAgenda = useRef(null);
 
   const doMes = useMemo(
     () =>
@@ -95,6 +97,10 @@ export const EventsCalendar = ({ eventos: eventosFixos, agora: agoraFixo } = {})
   useEffect(() => {
     setPaginaAgenda((pagina) => Math.min(pagina, totalPaginasAgenda));
   }, [totalPaginasAgenda]);
+
+  useEffect(() => {
+    if (scrollAgenda.current) scrollAgenda.current.scrollTop = 0;
+  }, [paginaAgenda, mesAgenda]);
 
   const abrirAgenda = () => {
     setMesAgenda("todos");
@@ -232,14 +238,14 @@ export const EventsCalendar = ({ eventos: eventosFixos, agora: agoraFixo } = {})
         <div className="mt-10">
           <div className="mb-4 flex items-center justify-between gap-4">
             <h3 className="font-display text-2xl font-semibold text-ink">Próximos eventos</h3>
-            <button
+            <Button variant="ghost"
               type="button"
               data-testid="open-all-events"
               onClick={abrirAgenda}
-              className="inline-flex shrink-0 items-center gap-2 border border-line px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-inkmid transition-colors hover:border-gold hover:text-gold"
+              className="inline-flex h-auto rounded-none shrink-0 items-center gap-2 border border-line px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-inkmid transition-colors hover:bg-transparent hover:border-gold hover:text-gold"
             >
               <List size={14} aria-hidden="true" /> Abrir tudo
-            </button>
+            </Button>
           </div>
           <ul className="divide-y divide-linesoft border-y border-linesoft">
             {proximos.length === 0 && (
@@ -288,11 +294,11 @@ export const EventsCalendar = ({ eventos: eventosFixos, agora: agoraFixo } = {})
           </p>
         </div>
 
-        <div className="max-h-[46vh] overflow-y-auto overscroll-contain pr-1" data-testid="all-events-scroll">
+        <div ref={scrollAgenda} data-lenis-prevent className="max-h-[46vh] overflow-y-auto overscroll-contain pr-1" data-testid="all-events-scroll">
           <ul className="divide-y divide-linesoft border-y border-linesoft">
             {eventosPaginaAgenda.length === 0 && (
               <li className="py-8 text-center text-sm text-inkmid" data-testid="all-events-empty">
-                {status === "carregando" ? "Carregando a agenda oficial…" : "Nenhum evento neste mês."}
+                {status === "carregando" ? "Carregando a agenda oficial…" : status === "erro" ? "Não foi possível carregar a agenda oficial agora. Tente novamente em alguns minutos." : "Nenhum evento neste mês."}
               </li>
             )}
             {eventosPaginaAgenda.map((e) => <EventoResumo key={e.id} evento={e} modal />)}
@@ -305,21 +311,21 @@ export const EventsCalendar = ({ eventos: eventosFixos, agora: agoraFixo } = {})
           </p>
           <nav className="flex flex-wrap gap-2" aria-label="Páginas da agenda">
             {Array.from({ length: totalPaginasAgenda }, (_, i) => i + 1).map((pagina) => (
-              <button
+              <Button variant="ghost" size="icon"
                 key={pagina}
                 type="button"
                 data-testid={`agenda-page-${pagina}`}
                 aria-label={`Página ${pagina}`}
                 aria-current={paginaAgenda === pagina ? "page" : undefined}
                 onClick={() => setPaginaAgenda(pagina)}
-                className={`flex h-9 w-9 items-center justify-center border font-mono text-[11px] transition-colors ${
+                className={`flex h-9 w-9 rounded-none items-center justify-center border font-mono text-[11px] transition-colors ${
                   paginaAgenda === pagina
-                    ? "border-gold bg-gold text-noite"
-                    : "border-line text-inkmid hover:border-gold hover:text-gold"
+                    ? "border-gold bg-gold text-noite hover:bg-gold hover:text-noite"
+                    : "border-line text-inkmid hover:bg-transparent hover:border-gold hover:text-gold"
                 }`}
               >
                 {pagina}
-              </button>
+              </Button>
             ))}
           </nav>
         </div>

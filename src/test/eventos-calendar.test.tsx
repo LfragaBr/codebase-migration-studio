@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { EventsCalendar } from "@/site/components/EventsCalendar";
 import { classificar, limparDescricao, parseAgenda, proximosEventos } from "@/site/utils/ical";
@@ -70,5 +70,59 @@ describe("Agenda oficial (.ics)", () => {
     fireEvent.click(screen.getByTestId("event-filter-mocidade"));
     expect(screen.getAllByTestId("upcoming-event-row")).toHaveLength(1);
     expect(screen.queryByText(/agenda de demonstração/i)).toBeNull();
+  });
+
+  it("divide a agenda em páginas de 15 eventos e monta apenas a página selecionada", () => {
+    const lista = parseAgenda([
+      "BEGIN:VCALENDAR",
+      ...Array.from({ length: 32 }, (_, i) => [
+        "BEGIN:VEVENT", `UID:pagina-${i}`, "DTSTART;VALUE=DATE:20260101",
+        `SUMMARY:Evento ${i + 1}`, "END:VEVENT",
+      ].join("\n")),
+      "END:VCALENDAR",
+    ].join("\n"));
+    render(<EventsCalendar eventos={lista} agora={agora} />);
+    fireEvent.click(screen.getByTestId("open-all-events"));
+    const modal = within(screen.getByTestId("all-events-modal"));
+    expect(modal.getAllByTestId("all-events-event-row")).toHaveLength(15);
+    expect(modal.queryByText("Evento 16")).toBeNull();
+    fireEvent.click(modal.getByTestId("agenda-page-2"));
+    expect(modal.getAllByTestId("all-events-event-row")).toHaveLength(15);
+    expect(modal.queryByText("Evento 1")).toBeNull();
+    expect(modal.getByText("Evento 16")).toBeTruthy();
+    fireEvent.click(modal.getByTestId("agenda-page-3"));
+    expect(modal.getAllByTestId("all-events-event-row")).toHaveLength(2);
+    expect(modal.getByText("Evento 32")).toBeTruthy();
+  });
+
+  it("permite todos os meses ou um mês incluindo eventos passados e de vários dias", () => {
+    render(<EventsCalendar eventos={eventos} agora={agora} />);
+    fireEvent.click(screen.getByTestId("open-all-events"));
+    const modal = within(screen.getByTestId("all-events-modal"));
+    expect(modal.getAllByTestId("all-events-event-row")).toHaveLength(3);
+    fireEvent.change(modal.getByTestId("all-events-month-filter"), { target: { value: "2026-01" } });
+    expect(modal.getAllByTestId("all-events-event-row")).toHaveLength(1);
+    expect(modal.getByText("Seminário antigo")).toBeTruthy();
+    fireEvent.change(modal.getByTestId("all-events-month-filter"), { target: { value: "2026-12" } });
+    expect(modal.getAllByTestId("all-events-event-row")).toHaveLength(2);
+    fireEvent.change(modal.getByTestId("all-events-month-filter"), { target: { value: "todos" } });
+    expect(modal.getAllByTestId("all-events-event-row")).toHaveLength(3);
+  });
+
+  it("volta à primeira página ao trocar o mês", () => {
+    const lista = parseAgenda([
+      "BEGIN:VCALENDAR",
+      ...Array.from({ length: 16 }, (_, i) => [
+        "BEGIN:VEVENT", `UID:mes-${i}`, `DTSTART;VALUE=DATE:${i === 15 ? "20260201" : "20260101"}`,
+        `SUMMARY:Encontro ${i + 1}`, "END:VEVENT",
+      ].join("\n")), "END:VCALENDAR",
+    ].join("\n"));
+    render(<EventsCalendar eventos={lista} agora={agora} />);
+    fireEvent.click(screen.getByTestId("open-all-events"));
+    const modal = within(screen.getByTestId("all-events-modal"));
+    fireEvent.click(modal.getByTestId("agenda-page-2"));
+    fireEvent.change(modal.getByTestId("all-events-month-filter"), { target: { value: "2026-01" } });
+    expect(modal.getAllByTestId("all-events-event-row")).toHaveLength(15);
+    expect(modal.queryByText("Encontro 16")).toBeNull();
   });
 });

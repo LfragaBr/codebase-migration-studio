@@ -18,3 +18,4 @@
 - [x] Integrar Nossa Doutrina Reformada abaixo de Liderança em Quem Somos, preservando conteúdo e links antigos.
 
 - [x] Calendário e Próximos eventos ligados à agenda oficial do Google.
+- [x] Adicionar e verificar “Abrir tudo” com lista da agenda, filtro de mês e 15 eventos por página.
