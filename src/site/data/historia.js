@@ -35,7 +35,7 @@ export const lideranca = {
   cargos: [
     {
       cargo: "Pastorado",
-      nome: "Nome do pastor — em confirmação",
+      nome: "Rev. Eduardo Machado",
       descricao:
         "Responsável pela pregação da Palavra, ensino, administração dos sacramentos e cuidado pastoral do rebanho.",
       provisorio: true,
@@ -43,8 +43,7 @@ export const lideranca = {
     {
       cargo: "Conselho da Igreja",
       nome: "Corpo de presbíteros — em confirmação",
-      descricao:
-        "Presbíteros, com o pastor, governam a igreja local, cuidando do ensino, da disciplina e do rebanho.",
+      descricao: "Presbíteros, com o pastor, governam a igreja local, cuidando do ensino, da disciplina e do rebanho.",
       provisorio: true,
     },
     {
