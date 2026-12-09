@@ -60,7 +60,7 @@ export const baixarIcs = (evento, local = "") => {
 
   if (!isIOS && typeof window !== "undefined") {
     const { inicio, fim } = calcularPeriodo(evento);
-    const url = new URL("https://google.com");
+    const url = new URL("https://google.com/calendar/render");
     url.searchParams.set("action", "TEMPLATE");
     url.searchParams.set("text", evento.titulo || "");
     url.searchParams.set("dates", `${inicio}/${fim}`);
