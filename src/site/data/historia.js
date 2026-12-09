@@ -59,7 +59,7 @@ export const lideranca = {
 export const missao = {
   nota: "Minuta para revisão e aprovação da liderança.",
   declaracao:
-    "Glorificar a Deus anunciando o evangelho de Jesus Cristo, edificando a igreja na Palavra e servindo ao próximo em Vilar dos Teles e na Baixada Fluminense.",
+    "Glorificar a Deus anunciando o evangelho de Jesus Cristo, edificando a igreja na Palavra e servindo ao próximo em Vilar dos Teles, na Baixada Fluminense e para o mundo.",
   valores: [
     { titulo: "Fidelidade às Escrituras", texto: "Pregamos e ensinamos a Bíblia como Palavra de Deus." },
     { titulo: "Adoração reverente", texto: "Cultos centrados na Palavra, na oração e nos sacramentos." },
