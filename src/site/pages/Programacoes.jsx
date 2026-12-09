@@ -12,7 +12,7 @@ import { pequenosGrupos } from "@/site/data/pequenos-grupos";
 export default function Programacoes() {
   usePageTitle(
     "Programações — IP Central de Vilar dos Teles",
-    "Programações da igreja: cultos, Café com Deus, Escola Bíblica Dominical, calendário de eventos e Pequenos Grupos."
+    "Programações da igreja: cultos, Café com Deus, Escola Bíblica Dominical, calendário de eventos e Pequenos Grupos.",
   );
 
   return (
@@ -35,8 +35,7 @@ export default function Programacoes() {
             </h2>
             <span className="mt-6 block h-px w-16 bg-gold" aria-hidden="true" />
             <p className="mt-6 max-w-xl text-sm leading-relaxed text-inkmid">
-              Um cartão para cada dia, com horário, nome e local de cada encontro já à vista — não
-              é preciso clicar para saber.
+              Um cartão para cada dia, com horário, nome e local de cada encontro já à vista.
             </p>
           </Reveal>
           <Reveal delay={0.1}>
@@ -70,22 +69,31 @@ export default function Programacoes() {
           <Reveal delay={0.1}>
             <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
               {pequenosGrupos.map((grupo) => (
-                <article key={grupo.id} className="rounded-lg border border-line bg-elevated p-7" data-testid={`pg-${grupo.id}`}>
+                <article
+                  key={grupo.id}
+                  className="rounded-lg border border-line bg-elevated p-7"
+                  data-testid={`pg-${grupo.id}`}
+                >
                   <Users size={22} strokeWidth={1.5} className="text-gold" aria-hidden="true" />
                   <h3 className="mt-4 font-display text-2xl font-semibold text-ink">{grupo.nome}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-inkmid">Sociedade Interna · {grupo.sociedade}</p>
                   <dl className="mt-6 space-y-3 text-sm text-inkmid">
                     <div className="flex items-center gap-3">
                       <CalendarDays size={16} className="shrink-0 text-gold" aria-hidden="true" />
-                      <dt className="sr-only">Frequência</dt><dd>{grupo.frequencia}</dd>
+                      <dt className="sr-only">Frequência</dt>
+                      <dd>{grupo.frequencia}</dd>
                     </div>
                     <div className="flex items-center gap-3">
                       <Clock size={16} className="shrink-0 text-gold" aria-hidden="true" />
-                      <dt className="sr-only">Horário</dt><dd>{grupo.hora}</dd>
+                      <dt className="sr-only">Horário</dt>
+                      <dd>{grupo.hora}</dd>
                     </div>
                     <div className="flex items-center gap-3">
                       <Video size={16} className="shrink-0 text-gold" aria-hidden="true" />
-                      <dt className="sr-only">Local</dt><dd>{grupo.formato} · {grupo.plataforma}</dd>
+                      <dt className="sr-only">Local</dt>
+                      <dd>
+                        {grupo.formato} · {grupo.plataforma}
+                      </dd>
                     </div>
                   </dl>
                   <div className="mt-6 border-t border-line pt-4">
@@ -96,7 +104,13 @@ export default function Programacoes() {
                         </a>
                       </Button>
                     ) : (
-                      <Button variant="link" size="sm" className="px-0 text-gold" disabled title="WhatsApp do PG em confirmação">
+                      <Button
+                        variant="link"
+                        size="sm"
+                        className="px-0 text-gold"
+                        disabled
+                        title="WhatsApp do PG em confirmação"
+                      >
                         <MessageCircle aria-hidden="true" /> Participe
                       </Button>
                     )}
