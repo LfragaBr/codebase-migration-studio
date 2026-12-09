@@ -7,11 +7,11 @@ import { sociedades } from "@/site/data/ministerios";
 const caminhos = [
   {
     numero: "01",
-    icone: DoorOpen,
-    titulo: "Quero visitar",
-    desc: "Horários dos cultos, endereço e um roteiro honesto do seu primeiro domingo conosco.",
-    to: "/quero-visitar",
-    testid: "intent-card-visitar",
+    icone: HeartHandshake,
+    titulo: "Quem Somos?",
+    desc: "Conheça a história da igreja, a denominação, a liderança e nossa missão.",
+    to: "/quem-somos",
+    testid: "intent-card-quem-somos",
   },
   {
     numero: "02",
@@ -23,11 +23,11 @@ const caminhos = [
   },
   {
     numero: "03",
-    icone: HeartHandshake,
-    titulo: "Quem Somos?",
-    desc: "Conheça a história da igreja, a denominação, a liderança e nossa missão.",
-    to: "/quem-somos",
-    testid: "intent-card-quem-somos",
+    icone: DoorOpen,
+    titulo: "Quero visitar",
+    desc: "Horários dos cultos, endereço e um roteiro honesto do seu primeiro domingo conosco.",
+    to: "/quero-visitar",
+    testid: "intent-card-visitar",
   },
 ];
 
