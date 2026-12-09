@@ -340,7 +340,6 @@
   [data-testid="event-filter-chips"] button { font-size: 0.5625rem; padding: 0.5rem 0.625rem; letter-spacing: 0.05em; }
   [data-testid="calendar-month-label"] { font-size: 1.25rem; }
   [data-testid="calendar-grid"] > * { height: 2.75rem; }
-  [data-testid="events-calendar"] .mb-4:has(#unused),
   [data-testid="events-calendar"] .mb-4:has([data-testid="open-all-events"]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; }
   [data-testid="open-all-events"] { padding: 0.5rem 0.625rem; font-size: 0.5625rem; letter-spacing: 0.05em; }
   :is([data-testid="upcoming-event-row"], [data-testid="all-events-event-row"]) { gap: 0.75rem; padding-block: 0.75rem; }
