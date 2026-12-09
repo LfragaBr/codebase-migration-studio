@@ -16,8 +16,7 @@ export const site = {
     cidade: "Vilar dos Teles, São João de Meriti — RJ",
     mapsQuery: "Igreja Presbiteriana Central em Vilar dos Teles",
     // Embed padrão do Google Maps (sem chave de API), fixado pelas coordenadas do local.
-    mapsEmbed:
-      "https://www.google.com/maps?q=-22.7734395,-43.3632182&z=17&hl=pt-BR&output=embed",
+    mapsEmbed: "https://www.google.com/maps?q=-22.7734395,-43.3632182&z=17&hl=pt-BR&output=embed",
     mapsUrl:
       "https://www.google.com/maps/place/Igreja+Presbiteriana+Central+em+Vilar+dos+Teles/@-22.7734395,-43.3657985,1155m/data=!3m2!1e3!4b1!4m6!3m5!1s0x9965094b237b83:0xa5f1986f374682e5!8m2!3d-22.7734395!4d-43.3632182!16s%2Fg%2F11b6hqslf0",
     provisorio: true,
@@ -61,7 +60,7 @@ export const site = {
             hora: "05h00",
             nome: "Café com Deus",
             descricao:
-              "Encontro de oração e comunhão bem cedo, antes do dia começar. Toda segunda-feira, na feira de Vilar dos Teles, atrás da igreja.",
+              "Encontro de oração e evangelhismo, antes do dia começar. Levando o evangelho aos feirantes locais",
             local: "Feira de Vilar dos Teles — atrás da igreja",
           },
         ],
@@ -72,8 +71,7 @@ export const site = {
           {
             hora: "08h00",
             nome: "Reunião de Oração da SAF",
-            descricao:
-              "Reunião de oração da Sociedade Auxiliadora Feminina, pela manhã. Toda terça-feira.",
+            descricao: "Reunião de oração da Sociedade Auxiliadora Feminina, pela manhã. Toda terça-feira.",
           },
         ],
       },
@@ -86,7 +84,11 @@ export const site = {
       {
         dia: "Quinta",
         itens: [
-          { hora: "—", nome: "PGs — Pequenos Grupos", descricao: "Encontros dos Pequenos Grupos nas casas, conforme a agenda de cada grupo." },
+          {
+            hora: "—",
+            nome: "PGs — Pequenos Grupos",
+            descricao: "Encontros dos Pequenos Grupos nas casas, conforme a agenda de cada grupo.",
+          },
         ],
       },
     ],
@@ -111,24 +113,17 @@ export const site = {
 
 export const imagens = {
   hero: "https://images.unsplash.com/photo-1761393971608-4aff0c24bf54?crop=entropy&cs=srgb&fm=jpg&q=85",
-  interior:
-    "https://images.unsplash.com/photo-1565571008567-59a4987d6646?crop=entropy&cs=srgb&fm=jpg&q=85",
-  comunidade:
-    "https://images.unsplash.com/photo-1759127481171-30a27de310ad?crop=entropy&cs=srgb&fm=jpg&q=85",
-  escritura:
-    "https://images.unsplash.com/photo-1749743185998-9366c6869c08?crop=entropy&cs=srgb&fm=jpg&q=85",
+  interior: "https://images.unsplash.com/photo-1565571008567-59a4987d6646?crop=entropy&cs=srgb&fm=jpg&q=85",
+  comunidade: "https://images.unsplash.com/photo-1759127481171-30a27de310ad?crop=entropy&cs=srgb&fm=jpg&q=85",
+  escritura: "https://images.unsplash.com/photo-1749743185998-9366c6869c08?crop=entropy&cs=srgb&fm=jpg&q=85",
   comunhao:
     "https://images.pexels.com/photos/39005127/pexels-photo-39005127.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  voluntarios1:
-    "https://images.unsplash.com/photo-1789387900302-4f60396e0706?crop=entropy&cs=srgb&fm=jpg&q=85",
+  voluntarios1: "https://images.unsplash.com/photo-1789387900302-4f60396e0706?crop=entropy&cs=srgb&fm=jpg&q=85",
   voluntarios2:
     "https://images.pexels.com/photos/6646926/pexels-photo-6646926.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
   voluntarios3:
     "https://images.pexels.com/photos/6994869/pexels-photo-6994869.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  cultoVigilia:
-    "https://images.unsplash.com/photo-1697490251788-21888514f669?crop=entropy&cs=srgb&fm=jpg&q=85",
-  cesta:
-    "https://images.unsplash.com/photo-1787013940939-3187b3a51cc0?crop=entropy&cs=srgb&fm=jpg&q=85",
-  servico:
-    "https://images.unsplash.com/photo-1697490251825-0d6f7f3f7254?crop=entropy&cs=srgb&fm=jpg&q=85",
+  cultoVigilia: "https://images.unsplash.com/photo-1697490251788-21888514f669?crop=entropy&cs=srgb&fm=jpg&q=85",
+  cesta: "https://images.unsplash.com/photo-1787013940939-3187b3a51cc0?crop=entropy&cs=srgb&fm=jpg&q=85",
+  servico: "https://images.unsplash.com/photo-1697490251825-0d6f7f3f7254?crop=entropy&cs=srgb&fm=jpg&q=85",
 };
