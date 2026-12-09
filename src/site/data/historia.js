@@ -42,13 +42,13 @@ export const lideranca = {
     },
     {
       cargo: "Conselho da Igreja",
-      nome: "Corpo de presbíteros — em confirmação",
+      nome: "Presbiterato",
       descricao: "Presbíteros, com o pastor, governam a igreja local, cuidando do ensino, da disciplina e do rebanho.",
       provisorio: true,
     },
     {
       cargo: "Junta Diaconal",
-      nome: "Corpo de diáconos — em confirmação",
+      nome: "diaconato",
       descricao:
         "Diáconos organizam a diaconia da igreja: a assistência aos necessitados e o cuidado prático com a comunidade.",
       provisorio: true,
