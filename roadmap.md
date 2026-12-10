@@ -21,3 +21,4 @@
 - [x] Adicionar e verificar “Abrir tudo” com lista da agenda, filtro de mês e 15 eventos por página.
 - [x] Revisar todas as páginas abaixo de 768px: navegação rápida, escala compacta, grades, mídias e janelas.
 - [x] Verificar celulares de diferentes larguras e confirmar que a disposição no computador permanece intacta.
+- [x] Buscar os últimos oito vídeos do canal, manter reserva local e verificar janela e link direto; no teste o YouTube pediu confirmação de acesso para reproduzir.

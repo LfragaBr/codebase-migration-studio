@@ -32,7 +32,7 @@ use the editor.
 - Imported church site lives in `src/site/` as JSX (pages, components, data); route files in `src/routes/` only wire head() + page. Why: keeps the original content files editable as-is.
 - `src/site/router.jsx` adapts react-router-style Link/NavLink to TanStack Router. Why: imported components keep their original API.
 - Society emblems share `SocietyEmblem.jsx` and inherit the semantic gold token through SVG currentColor. Why: both presentations stay consistent across themes without raster gradients or embedded labels.
-- Video previews live in a top-level editable array in `VideoCarousel.jsx`, with empty links inactive. Why: keeps provisional content easy to replace without fake playback.
+- VideoCarousel reads the official channel feed through the rss2json API, validates video IDs, and falls back to its local array with inactive empty links; playback mounts in a body portal. Why: keeps the latest videos automatic and the modal outside transformed page sections without fake fallback playback.
 - Video and photo strips share `useHorizontalScroll`, consuming wheel events only in range and retaining native mobile snapping. Why: keeps edge release and cleanup consistent without interfering with Lenis page scrolling.
 - Small groups use an editable array in `src/site/data/pequenos-grupos.ts`; empty participation URLs stay inactive. Why: adding groups stays straightforward without sending visitors to unconfirmed contacts.
 - Events live in the Programações calendar section; `/eventos` only redirects to `/programacoes#eventos`. Why: preserves one event source and existing bookmarks without a separate page.
