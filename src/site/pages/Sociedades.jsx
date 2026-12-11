@@ -6,45 +6,80 @@ import { Reveal } from "@/site/components/Reveal";
 import { ProvisionalBadge } from "@/site/components/ProvisionalBadge";
 import { ContentModal } from "@/site/components/ContentModal";
 import { SocietyInviteVideo } from "@/site/components/SocietyInviteVideo";
+import { SocietyEmblem } from "@/site/components/SocietyEmblem";
+import { MinistryPhotoCarousel } from "@/site/components/MinistryPhotoCarousel";
 import { imagens } from "@/site/data/site";
 import { sociedades } from "@/site/data/ministerios";
-import { SocietyEmblem } from "@/site/components/SocietyEmblem";
-import { Button } from "@/components/ui/button";
+import { fotosSociedades } from "@/site/data/fotos-sociedades";
 
 const Card = ({ item, onOpen, i }) => {
+  const fotos = fotosSociedades[item.slug] || [];
+
   return (
     <Reveal delay={(i % 3) * 0.08}>
-      <Button
-        variant="ghost"
-        type="button"
+      <article
         data-testid={`sociedade-card-${item.slug}`}
-        onClick={() => onOpen(item)}
-        className="group flex h-full w-full flex-col items-stretch gap-0 whitespace-normal rounded-none border border-line bg-elevated p-5 text-left transition-all duration-300 max-md:p-3 hover:-translate-y-1 hover:border-gold/60 hover:bg-elevated sm:p-7 [&_svg]:size-full"
+        className="flex h-full min-w-0 flex-col border border-line bg-elevated p-5 transition-colors duration-300 hover:border-gold/50 max-md:p-3 sm:p-7"
       >
         <div className="flex items-center justify-between gap-4">
-          <span className="flex h-16 w-16 shrink-0 items-center justify-center border border-gold/40 p-1 transition-colors group-hover:border-gold sm:h-20 sm:w-20">
+          <span className="flex h-16 w-16 shrink-0 items-center justify-center border border-gold/40 p-1 sm:h-20 sm:w-20">
             <SocietyEmblem slug={item.slug} name={item.tituloCompleto} />
           </span>
           <span className="border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-inkmid">
             Sociedade Interna
           </span>
         </div>
-        <h2 className="mt-4 font-display text-xl font-semibold text-ink transition-colors group-hover:text-gold sm:mt-5 sm:text-2xl max-md:mt-2 max-md:text-base">
+
+        <h2 className="mt-4 font-display text-xl font-semibold text-ink sm:mt-5 sm:text-2xl max-md:mt-2 max-md:text-base">
           {item.nome}
         </h2>
         <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-inkmute">
           {item.tituloCompleto}
         </p>
         {item.faixaEtaria && (
-          <p className="mt-2 inline-block border border-gold/30 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-gold">
+          <p className="mt-2 inline-block self-start border border-gold/30 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-gold">
             {item.faixaEtaria}
           </p>
         )}
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-inkmid max-md:text-xs">{item.descricaoCurta}</p>
-        <span className="mt-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
-          Detalhes <ArrowRight size={13} className="!size-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-        </span>
-      </Button>
+
+        <div className="mt-4 w-full max-w-md">
+          <SocietyInviteVideo nome={item.nome} />
+        </div>
+
+        <p className="mt-4 flex-1 text-sm leading-relaxed text-inkmid max-md:text-xs">
+          {item.descricaoCurta}
+        </p>
+
+        <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {fotos.slice(0, 4).map((foto, index) => (
+            <button
+              key={`${foto.url}-${index}`}
+              type="button"
+              onClick={() => onOpen(item)}
+              aria-label={`Abrir fotos de ${item.nome}, imagem ${index + 1}`}
+              className="group aspect-[4/3] min-w-0 overflow-hidden rounded-lg border border-line bg-noite focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+            >
+              <img
+                src={foto.url}
+                alt={foto.alt}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-5 flex justify-end">
+          <button
+            type="button"
+            onClick={() => onOpen(item)}
+            className="inline-flex items-center gap-2 border border-gold/50 bg-noite/70 px-4 py-2 font-mono text-xs uppercase tracking-wider text-gold transition-colors hover:bg-gold hover:text-noite focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          >
+            Ver mais
+            <ArrowRight size={14} aria-hidden="true" />
+          </button>
+        </div>
+      </article>
     </Reveal>
   );
 };
@@ -68,15 +103,18 @@ export default function Sociedades() {
       <section className="py-10 sm:py-16 lg:py-20 max-md:py-7" data-testid="sociedades-lista">
         <div className="container-x">
           <Reveal>
-            <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl sm:text-4xl">Sociedades Internas</h2>
+            <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl sm:text-4xl">
+              Sociedades Internas
+            </h2>
             <p className="mt-2 max-w-2xl text-sm text-inkmid sm:mt-3 sm:text-base">
-              Clique em uma sociedade para conhecer e descobrir como participar.
+              Conheça as sociedades, veja as imagens e descubra como participar.
             </p>
             <span className="mt-4 block h-px w-16 bg-gold sm:mt-5" aria-hidden="true" />
           </Reveal>
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8 max-md:grid-cols-2 max-md:mt-5 max-md:gap-2.5">
-            {sociedades.map((m, i) => (
-              <Card key={m.slug} item={m} onOpen={setAtivo} i={i} />
+
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8 max-md:mt-5 max-md:grid-cols-2 max-md:gap-2.5">
+            {sociedades.map((item, i) => (
+              <Card key={item.slug} item={item} onOpen={setAtivo} i={i} />
             ))}
           </div>
         </div>
@@ -86,20 +124,36 @@ export default function Sociedades() {
         open={!!ativo}
         onClose={() => setAtivo(null)}
         titulo={ativo?.nome || ""}
-        eyebrow={ativo ? `Sociedade Interna · ${ativo.tituloCompleto} · ${ativo.faixaEtaria}` : ""}
+        eyebrow={
+          ativo
+            ? `SOCIEDADE INTERNA • ${ativo.tituloCompleto} • ${ativo.faixaEtaria}`
+            : ""
+        }
         testid="sociedade-modal"
       >
         {ativo && (
           <div>
+            <p className="mb-2 font-mono text-sm uppercase tracking-[0.2em] text-gold">
+              {ativo.nome}
+            </p>
             <p className="font-sans text-base leading-relaxed text-inkmid max-md:text-sm">
               {ativo.descricaoCompleta}
             </p>
-            <SocietyInviteVideo nome={ativo.nome} />
+
+            <MinistryPhotoCarousel
+              key={ativo.slug}
+              fotos={fotosSociedades[ativo.slug] || []}
+              nome={ativo.tituloCompleto}
+              testid={`sociedade-${ativo.slug}`}
+            />
+
             <div className="mt-7 border-l-2 border-gold bg-surface p-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">Reunião</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
+                Reunião
+              </p>
               <p className="mt-1.5 font-sans text-sm text-inkmid">{ativo.reuniao}</p>
             </div>
-            <div className="mt-7 flex flex-wrap items-center gap-4">
+            <div className="mt-5 flex flex-wrap items-center gap-4">
               <ProvisionalBadge>horários em confirmação</ProvisionalBadge>
             </div>
           </div>
