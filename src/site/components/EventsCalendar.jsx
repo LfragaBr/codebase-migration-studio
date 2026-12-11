@@ -210,7 +210,7 @@ export const EventsCalendar = ({ eventos: eventosFixos, agora: agoraFixo } = {})
                 {doDia.map((e) => (
                   <li key={e.id} className="border border-line bg-elevated p-5 max-md:p-3" data-testid="calendar-event-card">
                     <p className="eyebrow mb-2">{e.categoria === "Agenda" ? "Agenda" : e.categoria} · {e.hora} · {e.local}</p>
-                    <p className="font-display text-xl font-semibold text-ink max-md:text-base">{e.titulo</p>
+                    <p className="font-display text-xl font-semibold text-ink max-md:text-base">{e.titulo}</p>
                     {e.descricao && <p className="mt-1 whitespace-pre-line text-sm text-inkmid">{e.descricao}</p>}
                     <button
                       type="button"
