@@ -1,9 +1,12 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import dayjs from "dayjs";
+import "dayjs/locale/pt-br";
+import { Link } from "@tanstack/react-router";
 import { usePageTitle } from "@/site/hooks/usePageTitle";
 import { PageHero } from "@/site/components/PageHero";
 import { Reveal } from "@/site/components/Reveal";
-import { ProvisionalBadge } from "@/site/components/ProvisionalBadge";
+import { useAgenda } from "@/site/hooks/useAgenda";
 import { ContentModal } from "@/site/components/ContentModal";
 import { SocietyInviteVideo } from "@/site/components/SocietyInviteVideo";
 import { SocietyEmblem } from "@/site/components/SocietyEmblem";
@@ -11,6 +14,33 @@ import { MinistryPhotoCarousel } from "@/site/components/MinistryPhotoCarousel";
 import { imagens } from "@/site/data/site";
 import { sociedades } from "@/site/data/ministerios";
 import { fotosSociedades } from "@/site/data/fotos-sociedades";
+
+const TERMOS_SOCIEDADES = {
+  ucp: ["ucp", "uniao de criancas"],
+  upa: ["upa", "uniao presbiteriana de adolescentes"],
+  ump: ["ump", "mocidade"],
+  saf: ["saf", "sociedade auxiliadora feminina"],
+  uph: ["uph", "uniao presbiteriana de homens"],
+};
+
+const normalizar = (valor) =>
+  String(valor || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+const pertenceASociedade = (evento, slug) => {
+  const termos = TERMOS_SOCIEDADES[slug] || [];
+  const texto = normalizar([
+    evento.titulo,
+    evento.descricao,
+    evento.categoria,
+    evento.organizacao,
+  ].filter(Boolean).join(" "));
+
+  return termos.some((termo) =>
+    ["ucp", "upa", "ump", "saf", "uph"].includes(termo)
+      ? new RegExp(`(^|[^a-z0-9])${termo}([^a-z0-9]|$)`).test(texto)
+      : texto.includes(termo)
+  );
+};
 
 const Card = ({ item, onOpen, i }) => {
   const fotos = fotosSociedades[item.slug] || [];
@@ -90,6 +120,14 @@ export default function Sociedades() {
     "Sociedades internas da igreja: UCP (crianças), UPA (adolescentes), UMP (mocidade), SAF (mulheres) e UPH (homens)."
   );
   const [ativo, setAtivo] = useState(null);
+  const agenda = useAgenda();
+  const proximaProgramacao = useMemo(() => {
+    if (!ativo) return null;
+
+    return agenda.eventos
+      .filter((evento) => evento.inicioMs >= agenda.agora && pertenceASociedade(evento, ativo.slug))
+      .sort((a, b) => a.inicioMs - b.inicioMs)[0] ?? null;
+  }, [ativo, agenda.eventos, agenda.agora]);
 
   return (
     <>
@@ -147,15 +185,38 @@ export default function Sociedades() {
               testid={`sociedade-${ativo.slug}`}
             />
 
-            <div className="mt-7 border-l-2 border-gold bg-surface p-5">
+            <div className="mt-7 border-l-2 border-gold bg-surface p-5" data-testid={`sociedade-proxima-programacao-${ativo.slug}`}>
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
-                Reunião
+                Próxima programação
               </p>
-              <p className="mt-1.5 font-sans text-sm text-inkmid">{ativo.reuniao}</p>
+              {proximaProgramacao ? (
+                <p className="mt-1.5 font-sans text-sm leading-relaxed text-inkmid">
+                  <span className="font-semibold text-ink">
+                    {dayjs(proximaProgramacao.inicioMs).locale("pt-br").format("DD MMM").replace(/\b[a-z]/, (letra) => letra.toUpperCase())}
+                    {!proximaProgramacao.diaTodo && proximaProgramacao.hora !== "Dia todo" ? ` · ${proximaProgramacao.hora}` : ""}
+                  </span>
+                  {" • "}{proximaProgramacao.titulo}
+                </p>
+              ) : (
+                <p className="mt-1.5 font-sans text-sm text-inkmid">
+                  {agenda.status === "carregando"
+                    ? "Carregando a agenda oficial…"
+                    : agenda.status === "erro"
+                      ? "Não foi possível consultar a agenda no momento."
+                      : "Nenhuma programação agendada no momento."}
+                </p>
+              )}
             </div>
-            <div className="mt-5 flex flex-wrap items-center gap-4">
-              <ProvisionalBadge>horários em confirmação</ProvisionalBadge>
-            </div>
+            {proximaProgramacao && (
+              <div className="mt-4 flex justify-end">
+                <Link
+                  to="/programacoes"
+                  className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-inkmute transition-colors hover:text-gold"
+                >
+                  Ver agenda completa <ArrowRight size={13} aria-hidden="true" />
+                </Link>
+              </div>
+            )}
           </div>
         )}
       </ContentModal>
