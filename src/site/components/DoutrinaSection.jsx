@@ -8,14 +8,14 @@ export function DoutrinaSection() {
   return (
     <div id="nossa-doutrina" className="scroll-mt-24" data-testid="quem-somos-doutrina">
       {/* 5 Solas */}
-      <section className="py-20 sm:py-28" data-testid="nossa-fe-solas">
+      <section className="py-20 sm:py-28 max-md:py-8" data-testid="nossa-fe-solas">
         <div className="container-x">
-          <Reveal className="mb-14">
+          <Reveal className="mb-14 max-md:mb-6">
             <p className="eyebrow mb-4">Nossa Doutrina Reformada</p>
-            <h2 className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+            <h2 className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl max-md:text-xl">
               A fé entregue aos santos.
             </h2>
-            <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-inkmid">
+            <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-inkmid max-md:mt-3 max-md:text-sm">
               Somos uma igreja da tradição reformada: a Escritura como fundamento, a graça como esperança e a glória de Deus como fim.
             </p>
             <span className="mt-6 block h-px w-16 bg-gold" aria-hidden="true" />
@@ -25,13 +25,13 @@ export function DoutrinaSection() {
             titulo="Cinco afirmações que resumem o coração reformado."
             desc="Textos resumidos, preparados para revisão teológica da liderança antes da versão final."
           />
-          <div className="mt-14 border-t border-line">
+          <div className="mt-14 border-t border-line max-md:mt-6">
             {solas.map((s, i) => (
               <Reveal key={s.latim} delay={i * 0.06}>
-                <div className="group grid grid-cols-1 gap-6 border-b border-line py-10 transition-colors md:grid-cols-12 md:gap-8" data-testid={`sola-${s.numero}`}>
+                <div className="group grid grid-cols-1 gap-6 border-b border-line py-10 transition-colors md:grid-cols-12 md:gap-8 max-md:gap-3 max-md:py-5" data-testid={`sola-${s.numero}`}>
                   <span className="font-mono text-sm text-gold md:col-span-1">{s.numero}</span>
                   <div className="md:col-span-4">
-                    <h3 className="font-display text-3xl font-semibold italic text-ink transition-colors duration-300 group-hover:text-gold">
+                    <h3 className="font-display text-3xl font-semibold italic text-ink max-md:text-xl transition-colors duration-300 group-hover:text-gold">
                       {s.latim}
                     </h3>
                     <p className="mt-1 font-sans text-sm font-semibold text-inkmid">{s.titulo}</p>
@@ -79,11 +79,11 @@ export function DoutrinaSection() {
         <div className="container-x">
           <SectionHeading eyebrow="Materiais de estudo" titulo="Documentos e guias." />
           <Reveal delay={0.1}>
-            <div className="mt-10 flex flex-col items-center gap-4 border border-dashed border-line bg-elevated px-8 py-14 text-center">
+            <div className="mt-10 flex flex-col items-center gap-4 border border-dashed border-line bg-elevated px-8 py-14 text-center max-md:px-4 max-md:py-7">
               <span className="flex h-14 w-14 items-center justify-center border border-gold/40 text-gold">
                 <BookOpen size={24} aria-hidden="true" />
               </span>
-              <p className="font-display text-2xl font-semibold text-ink">
+              <p className="font-display text-2xl font-semibold text-ink max-md:text-lg">
                 Materiais em preparação
               </p>
               <p className="max-w-md text-sm leading-relaxed text-inkmid">
@@ -108,7 +108,7 @@ export function DoutrinaSection() {
       <section className="bg-pine py-20 text-center sm:py-28" data-testid="nossa-fe-cta">
         <div className="container-x">
           <Reveal>
-            <h2 className="mx-auto max-w-2xl font-display text-3xl font-medium text-clara sm:text-4xl">
+            <h2 className="mx-auto max-w-2xl font-display text-3xl font-medium text-clara sm:text-4xl max-md:text-xl">
               Tem dúvidas sobre a fé reformada? Converse conosco.
             </h2>
             <div className="mt-8">

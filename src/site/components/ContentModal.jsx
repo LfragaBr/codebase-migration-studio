@@ -39,10 +39,10 @@ export const ContentModal = ({ open, onClose, titulo, eyebrow, children, testid 
             onClick={(e) => e.stopPropagation()}
             className="relative max-h-[86vh] w-[min(720px,100%)] overflow-y-auto border border-line bg-elevated shadow-2xl"
           >
-            <div className="sticky top-0 z-10 flex items-start justify-between gap-6 border-b border-line bg-elevated px-6 pb-5 pt-6 sm:px-9 sm:pt-8">
+            <div className="sticky top-0 z-10 flex items-start justify-between gap-6 border-b border-line bg-elevated px-6 pb-5 pt-6 sm:px-9 sm:pt-8 max-md:gap-3 max-md:px-4 max-md:pb-3 max-md:pt-4">
               <div>
                 {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
-                <h2 className="font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl">
+                <h2 className="font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl max-md:text-lg">
                   {titulo}
                 </h2>
               </div>
@@ -56,7 +56,7 @@ export const ContentModal = ({ open, onClose, titulo, eyebrow, children, testid 
                 <X size={17} />
               </button>
             </div>
-            <div className="px-6 py-7 sm:px-9 sm:py-9">{children}</div>
+            <div className="px-6 py-7 sm:px-9 sm:py-9 max-md:px-4 max-md:py-4">{children}</div>
           </motion.div>
         </motion.div>
       )}

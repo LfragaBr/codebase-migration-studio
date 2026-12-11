@@ -63,9 +63,9 @@ export const SearchOverlay = ({ open, onClose }) => {
             role="dialog"
             aria-modal="true"
             aria-label="Busca interna"
-            className="mx-auto mt-[10vh] w-[min(680px,94vw)] overflow-hidden border border-line bg-elevated shadow-2xl"
+            className="mx-auto mt-[10vh] w-[min(680px,94vw)] max-md:mt-[5vh] overflow-hidden border border-line bg-elevated shadow-2xl"
           >
-            <div className="flex items-center gap-3 border-b border-line px-5 py-4">
+            <div className="flex items-center gap-3 border-b border-line px-5 py-4 max-md:px-3 max-md:py-3">
               <Search size={18} className="shrink-0 text-gold" aria-hidden="true" />
               <input
                 ref={inputRef}
@@ -125,13 +125,13 @@ export const SearchOverlay = ({ open, onClose }) => {
                         hash={r.hash}
                         onClick={onClose}
                         data-testid={`search-result-${i}`}
-                        className="group flex items-center justify-between gap-4 border-b border-linesoft px-5 py-4 transition-colors last:border-0 hover:bg-surface"
+                        className="group flex items-center justify-between gap-4 border-b border-linesoft px-5 py-4 max-md:gap-2 max-md:px-3 max-md:py-3 transition-colors last:border-0 hover:bg-surface"
                       >
                         <span className="flex flex-col gap-0.5">
                           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
                             {r.tipo}
                           </span>
-                          <span className="font-display text-lg text-ink group-hover:text-gold">
+                          <span className="font-display text-lg text-ink group-hover:text-gold max-md:text-sm">
                             {r.titulo}
                           </span>
                           <span className="text-xs text-inkmid">{r.desc}</span>

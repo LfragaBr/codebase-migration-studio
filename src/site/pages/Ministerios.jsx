@@ -25,7 +25,7 @@ const Card = ({ item, onOpen, i }) => {
         type="button"
         data-testid={`ministry-card-${item.slug}`}
         onClick={() => onOpen(item)}
-        className="group flex h-full w-full flex-col border border-line bg-elevated p-7 text-left transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_20px_44px_-24px_rgba(27,59,43,0.4)]"
+        className="group flex h-full w-full flex-col border border-line bg-elevated p-7 text-left max-md:p-3 transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_20px_44px_-24px_rgba(27,59,43,0.4)]"
       >
         <div className="flex items-center justify-between">
           <Icone size={24} strokeWidth={1.5} className="text-gold" aria-hidden="true" />
@@ -33,7 +33,7 @@ const Card = ({ item, onOpen, i }) => {
             {item.categoria}
           </span>
         </div>
-        <h2 className="mt-5 font-display text-2xl font-semibold text-ink transition-colors group-hover:text-gold">
+        <h2 className="mt-5 font-display text-2xl font-semibold text-ink transition-colors group-hover:text-gold max-md:mt-2 max-md:text-base">
           {item.nome}
         </h2>
         {item.tituloCompleto && (
@@ -51,14 +51,14 @@ const Card = ({ item, onOpen, i }) => {
 };
 
 const Secao = ({ titulo, desc, itens, onOpen, testid }) => (
-  <section className="py-16 sm:py-20" data-testid={testid}>
+  <section className="py-16 sm:py-20 max-md:py-8" data-testid={testid}>
     <div className="container-x">
       <Reveal>
-        <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">{titulo}</h2>
+        <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl max-md:text-xl">{titulo}</h2>
         {desc && <p className="mt-3 max-w-2xl text-base text-inkmid">{desc}</p>}
         <span className="mt-5 block h-px w-16 bg-gold" aria-hidden="true" />
       </Reveal>
-      <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+      <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8 max-md:mt-5 max-md:grid-cols-2 max-md:gap-2.5">
         {itens.map((m, i) => (
           <Card key={m.slug} item={m} onOpen={onOpen} i={i} />
         ))}
@@ -100,7 +100,7 @@ export default function Ministerios() {
       >
         {ativo && (
           <div>
-            <p className="font-sans text-base leading-relaxed text-inkmid">
+            <p className="font-sans text-base leading-relaxed text-inkmid max-md:text-sm">
               {ativo.descricaoCompleta}
             </p>
             <MinistryPhotoCarousel key={ativo.slug} nome={ativo.nome} fotos={fotosMinisterios[ativo.slug] || []} />

@@ -15,14 +15,14 @@ const nav = [
 
 export const Footer = () => (
   <footer className="bg-pine text-clara" data-testid="site-footer">
-    <div className="container-x grid grid-cols-1 gap-8 py-10 sm:gap-12 sm:py-16 md:grid-cols-12 sm:py-20">
+    <div className="container-x grid grid-cols-1 gap-8 py-10 sm:gap-12 sm:py-16 md:grid-cols-12 sm:py-20 max-md:gap-5 max-md:py-7">
       <div className="md:col-span-5">
         <Logo tone="text-clara" />
-        <p className="mt-4 max-w-sm font-sans text-sm leading-relaxed text-clara/70 sm:mt-6">
+        <p className="mt-4 max-w-sm font-sans text-sm leading-relaxed text-clara/70 sm:mt-6 max-md:mt-3 max-md:text-xs">
           Uma igreja da tradição reformada em Vilar dos Teles, São João de Meriti — parte da Igreja
           Presbiteriana do Brasil, fiel às Escrituras desde a origem da denominação.
         </p>
-        <p className="mt-4 flex items-center gap-3 font-display text-lg italic text-gold sm:text-xl sm:mt-6">
+        <p className="mt-4 flex items-center gap-3 font-display text-lg italic text-gold sm:text-xl sm:mt-6 max-md:mt-3 max-md:text-base">
           <Cross size={16} aria-hidden="true" /> {site.lema}
         </p>
       </div>
@@ -46,7 +46,7 @@ export const Footer = () => (
 
       <div className="md:col-span-4">
         <p className="eyebrow mb-3 sm:mb-5">Cultos & contato</p>
-        <ul className="space-y-3 font-sans text-sm text-clara/80">
+        <ul className="space-y-3 font-sans text-sm text-clara/80 max-md:space-y-2 max-md:text-xs">
           <li className="flex justify-between gap-6 border-b border-clara/10 pb-3">
             <span>Domingo · Culto Matutino</span>
             <span className="font-mono text-gold">09h00</span>
@@ -67,7 +67,7 @@ export const Footer = () => (
         <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-clara/50">
           Programação provisória — confirmação em breve
         </p>
-        <div className="mt-6 flex flex-wrap items-center gap-4">
+        <div className="mt-6 flex flex-wrap items-center gap-4 max-md:mt-4">
           <span className="flex items-center gap-2 text-xs text-clara/60">
             <MapPin size={13} aria-hidden="true" /> {site.localidade}
           </span>
@@ -76,7 +76,7 @@ export const Footer = () => (
     </div>
 
     <div className="border-t border-clara/10">
-      <div className="container-x flex flex-col items-start justify-between gap-2 py-4 font-sans text-xs text-clara/50 sm:flex-row sm:items-center sm:py-6">
+      <div className="container-x flex flex-col items-start justify-between gap-2 py-4 font-sans text-xs max-md:py-3 max-md:text-[10px] text-clara/50 sm:flex-row sm:items-center sm:py-6">
         <p>© {new Date().getFullYear()} {site.nome} · {site.denominacao}</p>
         <p>Portal com conteúdos provisórios aguardando a revisão da liderança.</p>
       </div>

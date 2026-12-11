@@ -15,17 +15,17 @@ export const WeeklySchedule = ({ compacto = false, className = "", onItemClick =
           <ProvisionalBadge>programação provisória</ProvisionalBadge>
         </div>
       )}
-      <ul className={`space-y-5 ${compacto ? "" : "grid gap-5 md:grid-cols-2"}`}>
+      <ul className={`space-y-5 max-md:space-y-3 ${compacto ? "" : "grid gap-5 md:grid-cols-2"}`}>
         {visiveis.map((d) => (
           <li
             key={d.dia}
-            className="flex gap-5 border-b border-linesoft pb-5 last:border-0"
+            className="flex gap-5 border-b border-linesoft pb-5 last:border-0 max-md:gap-3 max-md:pb-3"
             data-testid={`schedule-day-${d.dia.toLowerCase()}`}
           >
-            <span className="w-24 shrink-0 font-display text-xl font-semibold text-ink sm:w-28">
+            <span className="w-24 shrink-0 font-display text-xl font-semibold text-ink sm:w-28 max-md:w-20 max-md:text-sm">
               {d.dia}
             </span>
-            <div className="flex-1 space-y-3">
+            <div className="flex-1 space-y-3 max-md:space-y-2">
               {d.itens.length === 0 ? (
                 <span className="font-mono text-xs text-inkmute">—</span>
               ) : (
@@ -37,7 +37,7 @@ export const WeeklySchedule = ({ compacto = false, className = "", onItemClick =
                     .replace(/[^a-z0-9]+/g, "-");
                   const conteudo = (
                     <>
-                      <p className="font-sans text-sm font-semibold text-ink">
+                      <p className="font-sans text-sm font-semibold text-ink max-md:text-xs">
                         <span className="mr-2 font-mono text-gold">{it.hora}</span>
                         {it.nome}
                       </p>
@@ -45,7 +45,7 @@ export const WeeklySchedule = ({ compacto = false, className = "", onItemClick =
                         <p className="mt-1 text-xs leading-relaxed text-inkmid">{it.descricao}</p>
                       )}
                       {it.local && (
-                        <p className="mt-1 flex items-start gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-inkmute">
+                        <p className="mt-1 flex items-start gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-inkmute max-md:text-[9px]">
                           <MapPin size={12} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
                           {it.local}
                         </p>

@@ -45,7 +45,7 @@ const Icone99 = () => (
 );
 
 const estiloBotao =
-  "inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-noite/70 px-3 text-xs font-medium text-clara transition-colors hover:border-gold hover:text-gold cursor-pointer";
+  "inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-noite/70 px-3 text-xs font-medium text-clara max-md:px-2 max-md:text-[11px] transition-colors hover:border-gold hover:text-gold cursor-pointer";
 
 export function RouteButtons() {
   const [aviso99, setAviso99] = useState(false);
@@ -72,7 +72,7 @@ export function RouteButtons() {
       <span className="block font-mono text-[11px] uppercase tracking-wider text-gold">
         Ver Rotas
       </span>
-      <div className="mt-2.5 flex flex-wrap items-center gap-2">
+      <div className="mt-2.5 flex flex-wrap items-center gap-2 max-md:gap-1.5">
         <a
           href={destinos.googleMaps}
           target="_blank"

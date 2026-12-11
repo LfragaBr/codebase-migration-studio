@@ -76,8 +76,8 @@ export const VideoCarousel = () => {
   };
 
   return (
-    <div className="mb-10 w-full min-w-0" data-testid="video-carousel">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+    <div className="mb-10 w-full min-w-0 max-md:mb-6" data-testid="video-carousel">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 max-md:mb-3">
         <ProvisionalBadge>Últimos vídeos do canal</ProvisionalBadge>
         <div className="flex gap-2">
           <Button variant="outline" size="icon" title="Prévias anteriores" aria-label="Prévias anteriores" disabled={edges.start} onClick={() => move(-1)}><ArrowLeft aria-hidden="true" /></Button>
@@ -89,13 +89,13 @@ export const VideoCarousel = () => {
           const linked = Boolean(video.youtubeId);
           const Card = linked ? Button : "article";
           return (
-            <Card key={video.id} {...(linked ? { variant: "ghost", onClick: () => setAtivo(video), "aria-label": `Assistir: ${video.title}` } : {})} className="group relative h-auto aspect-square w-[78%] shrink-0 snap-center overflow-hidden whitespace-normal rounded-lg border border-line bg-noite p-0 text-left hover:bg-noite sm:w-[44%] md:w-[31%] lg:w-[27%]">
+            <Card key={video.id} {...(linked ? { variant: "ghost", onClick: () => setAtivo(video), "aria-label": `Assistir: ${video.title}` } : {})} className="group relative h-auto aspect-square w-[78%] shrink-0 snap-center max-md:w-[68%] overflow-hidden whitespace-normal rounded-lg border border-line bg-noite p-0 text-left hover:bg-noite sm:w-[44%] md:w-[31%] lg:w-[27%]">
               <img src={video.thumbnailUrl} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-noite/95 via-noite/10 to-transparent" />
               <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true"><span className="flex h-11 w-11 items-center justify-center rounded-full border border-clara/50 bg-noite/35 text-clara backdrop-blur-sm"><Play size={18} strokeWidth={1.5} fill="currentColor" /></span></span>
-              <div className="absolute inset-x-0 bottom-0 p-5">
+              <div className="absolute inset-x-0 bottom-0 p-5 max-md:p-3">
                 <span className="font-mono text-[10px] text-gold">{String(index + 1).padStart(2, "0")}</span>
-                <h3 className="mt-1 font-display text-2xl font-semibold leading-tight text-clara">{video.title}</h3>
+                <h3 className="mt-1 font-display text-2xl font-semibold leading-tight text-clara max-md:text-lg">{video.title}</h3>
               </div>
             </Card>
           );

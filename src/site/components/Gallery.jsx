@@ -39,7 +39,7 @@ export const Gallery = ({ fotos, strip = false, comBadge = false }) => {
         aria-label={strip ? "Fotos da nossa comunidade" : undefined}
         className={
           strip
-            ? "scrollbar-hide flex w-full snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:snap-none"
+            ? "scrollbar-hide flex w-full snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:snap-none max-md:gap-2"
             : "columns-2 gap-4 md:columns-3"
         }
         data-testid={strip ? "gallery-strip" : "gallery-grid"}
@@ -52,7 +52,7 @@ export const Gallery = ({ fotos, strip = false, comBadge = false }) => {
             onClick={() => abrir(i)}
             aria-label={`Ampliar foto: ${f.alt}`}
             className={`group relative overflow-hidden border border-line bg-surface ${
-              strip ? "h-64 w-72 shrink-0 snap-center sm:h-72 sm:w-96" : "mb-4 block w-full"
+              strip ? "h-64 w-72 shrink-0 snap-center sm:h-72 sm:w-96 max-md:h-44 max-md:w-[68vw]" : "mb-4 block w-full"
             }`}
           >
             <img
@@ -80,7 +80,7 @@ export const Gallery = ({ fotos, strip = false, comBadge = false }) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-noite/95 p-4 sm:p-10"
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-noite/95 p-4 sm:p-10 max-md:p-2"
             onClick={() => setAtiva(null)}
           >
             <motion.figure

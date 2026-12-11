@@ -32,13 +32,13 @@ const caminhos = [
 ];
 
 export const IntentCards = () => (
-  <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8" data-testid="intent-cards">
+  <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8 max-md:grid-cols-2 max-md:gap-2.5" data-testid="intent-cards">
     {caminhos.map((c, i) => (
       <Reveal key={c.to} delay={i * 0.12}>
         <Link
           to={c.to}
           data-testid={c.testid}
-          className="group relative flex h-full flex-col border border-line bg-elevated p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/60 hover:shadow-[0_24px_50px_-24px_rgba(27,59,43,0.45)]"
+          className="group relative flex h-full flex-col border border-line bg-elevated p-8 transition-all max-md:p-3 duration-300 hover:-translate-y-1.5 hover:border-gold/60 hover:shadow-[0_24px_50px_-24px_rgba(27,59,43,0.45)]"
         >
           <span className="absolute left-0 top-0 h-0 w-full bg-gold transition-all duration-300 group-hover:h-[3px]" aria-hidden="true" />
           <div className="flex items-center justify-between gap-4">

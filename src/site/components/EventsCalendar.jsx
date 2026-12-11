@@ -16,9 +16,9 @@ const semana = ["D", "S", "T", "Q", "Q", "S", "S"];
 const EVENTOS_POR_PAGINA = 15;
 
 const EventoResumo = ({ evento: e, modal = false }) => (
-  <li className="flex items-center gap-5 py-4 sm:gap-8" data-testid={modal ? "all-events-event-row" : "upcoming-event-row"}>
-    <div className="flex w-14 shrink-0 flex-col items-center border border-gold/40 bg-gold py-2 text-noite">
-      <span className="font-display text-2xl font-bold leading-none">{e.data.date()}</span>
+  <li className="flex items-center gap-5 py-4 sm:gap-8 max-md:gap-2 max-md:py-2" data-testid={modal ? "all-events-event-row" : "upcoming-event-row"}>
+    <div className="flex w-14 shrink-0 flex-col items-center border border-gold/40 max-md:w-10 bg-gold py-2 text-noite">
+      <span className="font-display text-2xl font-bold leading-none max-md:text-base">{e.data.date()}</span>
       <span className="font-mono text-[9px] uppercase tracking-widest">{e.data.format("MMM")}</span>
     </div>
     <div className="min-w-0 flex-1">
@@ -111,7 +111,7 @@ export const EventsCalendar = ({ eventos: eventosFixos, agora: agoraFixo } = {})
   return (
     <>
       <div data-testid="events-calendar">
-        <div className="mb-6 flex flex-wrap items-center gap-2" data-testid="event-filter-chips">
+        <div className="mb-6 flex flex-wrap items-center gap-2 max-md:mb-3 max-md:gap-1" data-testid="event-filter-chips">
           {categorias.map((c) => (
             <button
               key={c}
@@ -119,7 +119,7 @@ export const EventsCalendar = ({ eventos: eventosFixos, agora: agoraFixo } = {})
               data-testid={`event-filter-${c.toLowerCase().replace(/\s/g, "-")}`}
               aria-pressed={cat === c}
               onClick={() => setCat(c)}
-              className={`border px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-all duration-300 ${
+              className={`border px-4 py-1.5 font-mono text-[11px] max-md:px-2 max-md:py-1 max-md:text-[9px] uppercase tracking-[0.14em] transition-all duration-300 ${
                 cat === c
                   ? "border-gold bg-gold text-noite"
                   : "border-line text-inkmid hover:border-gold hover:text-gold"
@@ -131,8 +131,8 @@ export const EventsCalendar = ({ eventos: eventosFixos, agora: agoraFixo } = {})
         </div>
 
         <div className="border border-line bg-elevated">
-          <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-7">
-            <span className="font-display text-2xl font-semibold first-letter:uppercase text-ink" data-testid="calendar-month-label">
+          <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-7 max-md:px-3 max-md:py-2">
+            <span className="font-display text-2xl font-semibold first-letter:uppercase text-ink max-md:text-base" data-testid="calendar-month-label">
               {mes.format("MMMM [de] YYYY")}
             </span>
             <div className="flex gap-2">
@@ -167,7 +167,7 @@ export const EventsCalendar = ({ eventos: eventosFixos, agora: agoraFixo } = {})
 
           <div className="grid grid-cols-7" data-testid="calendar-grid">
             {celulas.map((dia, i) => {
-              if (dia === null) return <div key={`v-${i}`} className="h-14 border-b border-r border-linesoft sm:h-16" />;
+              if (dia === null) return <div key={`v-${i}`} className="h-14 border-b border-r border-linesoft sm:h-16 max-md:h-10" />;
               const data = mes.date(dia);
               const evs = doMes.filter((e) => e.dias.includes(data.format("YYYY-MM-DD")));
               const selecionado = diaSelecionado && data.isSame(diaSelecionado, "day");
@@ -178,7 +178,7 @@ export const EventsCalendar = ({ eventos: eventosFixos, agora: agoraFixo } = {})
                   type="button"
                   data-testid={`calendar-day-${dia}`}
                   onClick={() => setDiaSelecionado(selecionado ? null : data)}
-                  className={`relative flex h-14 flex-col items-center justify-center border-b border-r border-linesoft font-sans text-sm transition-colors sm:h-16 ${
+                  className={`relative flex h-14 flex-col items-center justify-center border-b border-r border-linesoft font-sans text-sm sm:h-16 max-md:h-10 max-md:text-xs transition-colors sm:h-16 ${
                     selecionado
                       ? "bg-pine text-clara"
                       : evs.length
@@ -208,9 +208,9 @@ export const EventsCalendar = ({ eventos: eventosFixos, agora: agoraFixo } = {})
             doDia.length ? (
               <ul className="space-y-3">
                 {doDia.map((e) => (
-                  <li key={e.id} className="border border-line bg-elevated p-5" data-testid="calendar-event-card">
+                  <li key={e.id} className="border border-line bg-elevated p-5 max-md:p-3" data-testid="calendar-event-card">
                     <p className="eyebrow mb-2">{e.categoria === "Agenda" ? "Agenda" : e.categoria} · {e.hora} · {e.local}</p>
-                    <p className="font-display text-xl font-semibold text-ink">{e.titulo}</p>
+                    <p className="font-display text-xl font-semibold text-ink max-md:text-base">{e.titulo</p>
                     {e.descricao && <p className="mt-1 whitespace-pre-line text-sm text-inkmid">{e.descricao}</p>}
                     <button
                       type="button"

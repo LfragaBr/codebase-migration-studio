@@ -32,7 +32,7 @@ export const MinistryPhotoCarousel = ({ fotos, nome, testid = "ministry-photo" }
       </div>
       <div ref={ref} role="region" tabIndex={0} aria-label={`Fotos — ${nome}`} data-testid={`${testid}-track`} className="scrollbar-hide flex w-full snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain md:snap-none">
         {fotos.map((foto, index) => (
-          <figure key={`${foto.url}-${index}`} className="aspect-[4/3] w-[84%] shrink-0 snap-center overflow-hidden rounded-lg border border-line bg-surface sm:w-[65%]">
+          <figure key={`${foto.url}-${index}`} className="aspect-[4/3] w-[84%] shrink-0 snap-center max-md:w-[68vw] overflow-hidden rounded-lg border border-line bg-surface sm:w-[65%]">
             <img src={foto.url} alt={foto.alt} loading="lazy" className="h-full w-full object-cover" />
           </figure>
         ))}

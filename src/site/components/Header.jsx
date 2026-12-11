@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "@/site/router";
 import { AnimatePresence, motion } from "framer-motion";
-import { BookOpen, CalendarClock, Footprints, HandHelping, HeartHandshake, Home, Menu, Search, Users, X } from "lucide-react";
+import { BookOpen, CalendarClock, Footprints, HandHelping, HeartHandshake, Home, Menu, Play, Search, Users, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { SearchOverlay } from "./SearchOverlay";
@@ -55,7 +55,7 @@ export const Header = () => {
             : "border-b border-transparent bg-transparent"
         }`}
       >
-        <div className="container-x flex h-14 items-center justify-between gap-4 sm:h-20">
+        <div className="container-x flex h-14 items-center justify-between gap-4 sm:h-20 max-md:h-12">
           <Link to="/" data-testid="logo-link" aria-label="Ir para a página inicial" className={tone}>
             <Logo comNome={false} />
           </Link>
@@ -117,9 +117,9 @@ export const Header = () => {
         <nav
           aria-label="Navegação rápida"
           data-testid="mobile-quick-nav"
-          className="scrollbar-hide overflow-x-auto whitespace-nowrap border-t border-current/10 xl:hidden"
+          className="scrollbar-hide overflow-x-auto whitespace-nowrap border-t border-current/10 px-4 py-2 md:px-0 md:py-0 xl:hidden"
         >
-          <div className="container-x flex w-max items-center gap-1 py-1.5">
+          <div className="container-x flex w-max items-center gap-2 py-2 md:gap-1 md:py-1.5">
             {links.map((l) => (
               <NavLink
                 key={l.to}
@@ -127,7 +127,7 @@ export const Header = () => {
                 end={l.end}
                 data-testid={`quick-nav-link-${l.to.replace("/", "") || "inicio"}`}
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 font-sans text-[12px] font-medium transition-colors duration-300 ${
+                  `inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 font-sans text-[12px] max-md:px-2.5 max-md:py-1 max-md:text-[11px] font-medium transition-colors duration-300 ${
                     isActive ? "bg-gold/15 text-gold" : `${tone} hover:text-gold`
                   }`
                 }
@@ -146,6 +146,18 @@ export const Header = () => {
               }
             >
               <BookOpen size={13} strokeWidth={1.7} aria-hidden="true" /> Quem Somos
+            </NavLink>
+            <NavLink
+              to="/"
+              hash="videos"
+              data-testid="quick-nav-link-midia"
+              className={({ isActive }) =>
+                `inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 font-sans text-[12px] font-medium transition-colors duration-300 md:hidden max-md:px-2.5 max-md:py-1 max-md:text-[11px] ${
+                  isActive ? "bg-gold/15 text-gold" : `${tone} hover:text-gold`
+                }`
+              }
+            >
+              <Play size={13} strokeWidth={1.7} aria-hidden="true" /> Mídia
             </NavLink>
           </div>
         </nav>

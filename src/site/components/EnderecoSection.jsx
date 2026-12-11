@@ -8,16 +8,16 @@ const redesIcones = { Instagram, Facebook, YouTube: Youtube };
 
 // Antiga página Endereço, agora seção de Quero Visitar (o mapa fica só na Localização).
 export const EnderecoSection = () => (
-  <section id="endereco" className="scroll-mt-24 pb-20 sm:pb-28" data-testid="contato-canais">
+  <section id="endereco" className="scroll-mt-24 pb-20 sm:pb-28 max-md:pb-8" data-testid="contato-canais">
     <div className="container-x">
       <SectionHeading eyebrow="Endereço" titulo="Fale conosco." />
-      <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-12 lg:gap-8">
+      <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-12 lg:gap-8 max-md:mt-5 max-md:gap-3">
       <Reveal className="md:col-span-7">
-        <div className="flex h-full flex-col justify-between bg-pine p-8 text-clara sm:p-10" data-testid="contato-whatsapp-card">
+        <div className="flex h-full flex-col justify-between bg-pine p-8 text-clara sm:p-10 max-md:p-4" data-testid="contato-whatsapp-card">
           <div>
             <p className="eyebrow mb-4">WhatsApp oficial</p>
-            <p className="font-display text-4xl font-semibold sm:text-5xl">{site.whatsapp.display}</p>
-            <p className="mt-4 max-w-md font-sans text-sm leading-relaxed text-clara/75">
+            <p className="font-display text-4xl font-semibold sm:text-5xl max-md:text-2xl">{site.whatsapp.display}</p>
+            <p className="mt-4 max-w-md font-sans text-sm leading-relaxed text-clara/75 max-md:mt-2 max-md:text-xs">
               Fale com a secretaria da igreja para visitas, dúvidas sobre os cultos, participação
               nos ministérios e ações sociais.
             </p>
@@ -32,7 +32,7 @@ export const EnderecoSection = () => (
 
       <div className="flex flex-col gap-6 md:col-span-5">
         <Reveal delay={0.18}>
-          <div className="border border-line bg-elevated p-8" data-testid="contato-redes">
+          <div className="border border-line bg-elevated p-8 max-md:p-3" data-testid="contato-redes">
             <p className="eyebrow mb-4">Canais digitais</p>
             <div className="flex flex-wrap gap-3">
               {site.redes.map((r) => {
@@ -64,7 +64,7 @@ export const EnderecoSection = () => (
         </Reveal>
 
         <Reveal delay={0.24}>
-          <div className="flex items-start gap-3 border border-gold/30 bg-surface p-6" data-testid="contato-privacidade">
+          <div className="flex items-start gap-3 border border-gold/30 bg-surface p-6 max-md:p-3" data-testid="contato-privacidade">
             <ShieldCheck size={20} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
             <p className="text-xs leading-relaxed text-inkmid">
               <span className="font-semibold text-ink">Sua privacidade: </span>

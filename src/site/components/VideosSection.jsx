@@ -44,14 +44,14 @@ export const VideosSection = ({ titulo = "Vídeos e pregações" }) => {
       <Reveal>
         <div className="overflow-hidden border border-line bg-elevated">
           {/* Card do canal */}
-          <div className="flex flex-col items-center gap-6 bg-pine px-8 py-12 text-center text-clara sm:px-12">
-            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gold text-noite">
+          <div className="flex flex-col items-center gap-6 bg-pine px-8 py-12 text-center text-clara sm:px-12 max-md:gap-3 max-md:px-4 max-md:py-6">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full max-md:h-11 max-md:w-11 bg-gold text-noite">
               <Youtube size={28} aria-hidden="true" />
             </span>
             <div>
               <p className="eyebrow mb-2">Canal oficial</p>
-              <p className="font-display text-3xl font-semibold sm:text-4xl">IPCVT — Igreja Presbiteriana</p>
-              <p className="mt-3 max-w-md font-sans text-sm leading-relaxed text-clara/75">
+              <p className="font-display text-3xl font-semibold sm:text-4xl max-md:text-xl">IPCVT — Igreja Presbiteriana</p>
+              <p className="mt-3 max-w-md font-sans text-sm leading-relaxed text-clara/75 max-md:mt-2 max-md:text-xs">
                 Assista aos cultos, pregações e transmissões ao vivo no nosso canal oficial no YouTube.
               </p>
             </div>
@@ -75,7 +75,7 @@ export const VideosSection = ({ titulo = "Vídeos e pregações" }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="videos-channel-cta"
-                className="inline-flex items-center gap-2.5 border border-clara/30 px-6 py-3 font-sans text-sm font-semibold text-clara transition-all duration-300 hover:border-gold hover:bg-gold hover:text-noite"
+                className="inline-flex items-center gap-2.5 border border-clara/30 px-6 py-3 font-sans text-sm max-md:px-3 max-md:py-2 max-md:text-xs font-semibold text-clara transition-all duration-300 hover:border-gold hover:bg-gold hover:text-noite"
               >
                 Acessar canal no YouTube <ArrowRight size={15} aria-hidden="true" />
               </a>
@@ -88,7 +88,7 @@ export const VideosSection = ({ titulo = "Vídeos e pregações" }) => {
               <p className="border-b border-line bg-surface px-6 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-inkmid">
                 Últimos vídeos
               </p>
-              <div className="grid gap-px bg-line sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-px bg-line sm:grid-cols-3">
                 {recentes.slice(0, 3).map((v, i) => (
                   <a
                     key={v.id}
@@ -96,7 +96,7 @@ export const VideosSection = ({ titulo = "Vídeos e pregações" }) => {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-testid={`video-card-${i}`}
-                    className="group bg-elevated p-5 transition-colors hover:bg-surface"
+                    className="group bg-elevated p-5 transition-colors max-md:p-2 hover:bg-surface"
                   >
                     <div className="relative aspect-video overflow-hidden bg-surface">
                       <img

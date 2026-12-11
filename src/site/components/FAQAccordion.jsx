@@ -15,10 +15,10 @@ export const FAQAccordion = ({ itens }) => {
               data-testid={`faq-question-${i}`}
               aria-expanded={ativa}
               onClick={() => setAberta(ativa ? -1 : i)}
-              className="flex w-full items-center justify-between gap-6 py-6 text-left"
+              className="flex w-full items-center justify-between gap-6 py-6 text-left max-md:gap-3 max-md:py-3"
             >
               <span
-                className={`font-display text-lg font-semibold transition-colors duration-300 sm:text-xl ${
+                className={`font-display text-lg font-semibold transition-colors duration-300 sm:text-xl max-md:text-sm ${
                   ativa ? "text-gold" : "text-ink"
                 }`}
               >
@@ -40,7 +40,7 @@ export const FAQAccordion = ({ itens }) => {
                   className="overflow-hidden"
                   data-testid={`faq-answer-${i}`}
                 >
-                  <p className="max-w-3xl pb-7 font-sans text-sm leading-relaxed text-inkmid sm:text-base">
+                  <p className="max-w-3xl pb-7 font-sans text-sm leading-relaxed text-inkmid sm:text-base max-md:pb-4 max-md:text-xs">
                     {f.resposta}
                   </p>
                 </motion.div>

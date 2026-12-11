@@ -27,13 +27,13 @@ const Hero = () => {
   const fade = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
 
   return (
-    <section ref={ref} className="relative flex min-h-[85vh] max-h-[760px] items-center overflow-hidden bg-noite sm:min-h-screen sm:max-h-none" data-testid="home-hero">
+    <section ref={ref} className="relative flex min-h-[85vh] max-h-[760px] items-center overflow-hidden bg-noite sm:min-h-screen sm:max-h-none max-md:min-h-[62vh] max-md:max-h-[560px]" data-testid="home-hero">
       <motion.div style={{ y, scale }} className="absolute inset-0" aria-hidden="true">
         <img src={imagens.hero} alt="" className="h-full w-full object-cover opacity-55" loading="eager" />
         <div className="absolute inset-0 bg-gradient-to-b from-noite/80 via-noite/45 to-noite/85" />
       </motion.div>
 
-      <motion.div style={{ opacity: fade }} className="container-x relative z-10 pb-24 pt-20 sm:pb-20 sm:pt-24">
+      <motion.div style={{ opacity: fade }} className="container-x relative z-10 pb-24 pt-20 sm:pb-20 sm:pt-24 max-md:pb-16 max-md:pt-16">
         <motion.p
           initial={reduce ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -63,7 +63,7 @@ const Hero = () => {
           initial={reduce ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.15 }}
-          className="mt-6 grid grid-cols-1 gap-3 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-4"
+          className="mt-6 grid grid-cols-1 gap-3 sm:mt-9 md:flex md:flex-wrap md:items-center md:gap-4 max-md:grid-cols-2 max-md:gap-2"
         >
           <Link to="/quero-visitar" data-testid="hero-cta-visite" className="btn-primary !bg-gold !text-noite hover:!bg-gold-deep hover:!border-gold-deep">
             Planeje sua visita <ArrowRight size={16} aria-hidden="true" />
@@ -110,7 +110,7 @@ export default function Home() {
       <Hero />
       <Marquee />
 
-      <section className="py-12 sm:py-20 lg:py-28" data-testid="home-intents-section">
+      <section className="py-12 sm:py-20 lg:py-28 max-md:py-8" data-testid="home-intents-section">
         <div className="container-x">
           <SectionHeading
             eyebrow="Por onde começar?"
@@ -130,14 +130,14 @@ export default function Home() {
             titulo="A igreja reunida, semana a semana."
             desc="Nossa adoração é centrada na Palavra: leitura bíblica, pregação, oração, salmos e hinos."
           />
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-14 sm:gap-6 md:grid-cols-12 lg:gap-8">
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-14 sm:gap-6 md:grid-cols-12 lg:gap-8 max-md:mt-5 max-md:gap-3">
             <Reveal className="md:col-span-7" delay={0.05}>
-              <Link to="/programacoes" data-testid="bento-culto-card" className="group relative block h-52 max-h-[380px] overflow-hidden border border-line sm:h-96">
+              <Link to="/programacoes" data-testid="bento-culto-card" className="group relative block h-52 max-h-[380px] overflow-hidden border border-line sm:h-96 max-md:h-44">
                 <img src={imagens.comunidade} alt="Comunidade reunida em adoração dominical" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-noite/90 via-noite/30 to-transparent" />
-                <div className="absolute bottom-0 left-0 p-5 sm:p-9">
+                <div className="absolute bottom-0 left-0 p-5 sm:p-9 max-md:p-3">
                   <p className="eyebrow mb-2">Domingo · 9h e 18h</p>
-                  <p className="font-display text-2xl font-semibold text-clara sm:text-4xl">Cultos de domingo</p>
+                  <p className="font-display text-2xl font-semibold text-clara sm:text-4xl max-md:text-lg">Cultos de domingo</p>
                   <span className="mt-3 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
                     Ver programação completa <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true" />
                   </span>
@@ -146,7 +146,7 @@ export default function Home() {
             </Reveal>
 
             <Reveal className="md:col-span-5" delay={0.15}>
-              <div className="h-full border border-line bg-elevated p-5 sm:p-9">
+              <div className="h-full border border-line bg-elevated p-5 sm:p-9 max-md:p-3">
                 <h3 className="mb-4 font-display text-xl font-semibold text-ink sm:mb-6 sm:text-2xl">Programação semanal</h3>
                 <WeeklySchedule compacto />
                 <Link to="/programacoes" data-testid="bento-ver-programacao" className="link-sub mt-5 sm:mt-7">
@@ -177,9 +177,9 @@ export default function Home() {
                   loading="lazy"
                   allowFullScreen
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="h-48 w-full rounded-lg grayscale-[0.35] sm:h-64"
+                  className="h-48 w-full rounded-lg grayscale-[0.35] sm:h-64 max-md:h-36"
                 />
-                <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:gap-4 sm:p-7">
+                <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:gap-4 sm:p-7 max-md:gap-2 max-md:p-3">
                   <div>
                     <p className="font-display text-lg font-semibold text-ink sm:text-xl">{site.endereco.linha1}</p>
                     <p className="mt-1 text-xs text-inkmid">{site.endereco.cidade}</p>
@@ -213,7 +213,7 @@ export default function Home() {
               </Link>
             </Reveal>
           </div>
-          <ul className="mt-6 divide-y divide-linesoft border-y border-linesoft sm:mt-12">
+          <ul className="mt-6 divide-y divide-linesoft border-y border-linesoft sm:mt-12 max-md:mt-4">
             {eventosProximos.map((e, i) => (
               <Reveal key={e.id} delay={i * 0.08}>
                 <li className="flex items-center gap-3 py-3 sm:gap-8 sm:py-5" data-testid="home-event-row">
@@ -255,14 +255,14 @@ export default function Home() {
               </Link>
             </Reveal>
           </div>
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-6 md:grid-cols-3 lg:grid-cols-6 lg:gap-5">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-6 md:grid-cols-3 lg:grid-cols-6 lg:gap-5 max-md:mt-5 max-md:gap-2">
             {previaMinisterios.map((m, i) => (
               <Reveal key={m.slug} delay={i * 0.06}>
                 <button
                   type="button"
                   data-testid={`home-ministry-${m.slug}`}
                   onClick={() => setPrevia(m)}
-                  className="group flex w-full flex-col items-center gap-2 border border-line bg-elevated px-3 py-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 sm:gap-3 sm:px-4 sm:py-8"
+                  className="group flex w-full flex-col items-center gap-2 border border-line bg-elevated px-3 py-5 text-center transition-all max-md:px-2 max-md:py-3 duration-300 hover:-translate-y-1 hover:border-gold/60 sm:gap-3 sm:px-4 sm:py-8"
                 >
                   <span className="flex h-10 w-10 items-center justify-center border border-gold/40 text-gold transition-colors group-hover:bg-gold group-hover:text-noite sm:h-12 sm:w-12">
                     <m.icone size={18} strokeWidth={1.5} aria-hidden="true" className="sm:hidden" />
@@ -283,12 +283,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-noite py-16 sm:py-24 lg:py-32" data-testid="home-confession-banner">
+      <section className="relative overflow-hidden bg-noite py-16 sm:py-24 lg:py-32 max-md:py-9" data-testid="home-confession-banner">
         <ParallaxBg img={imagens.escritura} />
         <div className="container-x relative z-10 text-center">
           <Reveal>
             <p className="eyebrow mb-5 sm:mb-8">O que confessamos</p>
-            <blockquote className="mx-auto max-w-4xl font-display text-2xl italic leading-snug text-clara sm:text-4xl lg:text-5xl">
+            <blockquote className="mx-auto max-w-4xl font-display text-2xl italic leading-snug text-clara sm:text-4xl lg:text-5xl max-md:text-xl">
               “A Escritura é a única regra infalível de fé e prática.”
             </blockquote>
             <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.22em] text-gold sm:mt-8">
@@ -311,14 +311,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-pine py-12 text-center sm:py-20 lg:py-28" data-testid="home-final-cta">
+      <section className="bg-pine py-12 text-center sm:py-20 lg:py-28 max-md:py-8" data-testid="home-final-cta">
         <div className="container-x">
           <Reveal>
             <p className="eyebrow mb-4 sm:mb-6">Você é bem-vindo</p>
-            <h2 className="mx-auto max-w-3xl font-display text-2xl font-medium leading-tight text-clara sm:text-5xl">
+            <h2 className="mx-auto max-w-3xl font-display text-2xl font-medium leading-tight text-clara sm:text-5xl max-md:text-xl">
               Venha ouvir a Palavra conosco, neste domingo.
             </h2>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-10 sm:gap-4">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-10 sm:gap-4 max-md:grid max-md:grid-cols-2 max-md:gap-2">
               <Link to="/quero-visitar" data-testid="final-cta-visite" className="btn-ghost !border-clara/40 !text-clara hover:!border-gold hover:!text-gold">
                 Como funciona sua primeira visita
               </Link>

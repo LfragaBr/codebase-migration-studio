@@ -28,14 +28,14 @@ export default function AcoesSociais() {
         desc="A diaconia organiza o serviço prático da igreja em favor da comunidade de Vilar dos Teles."
       />
 
-      <section className="bg-surface py-20 sm:py-28" data-testid="acoes-projetos">
+      <section className="bg-surface py-20 sm:py-28 max-md:py-8 max-md:py-8" data-testid="acoes-projetos">
         <div className="container-x">
           <SectionHeading
             eyebrow="Projetos"
             titulo="Frentes de serviço ao bairro."
             desc="Clique em um projeto para conhecer e descobrir como participar."
           />
-          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8 max-md:mt-5 max-md:grid-cols-2 max-md:gap-2.5">
             {projetos.map((p, i) => {
               const Icone = icones[p.icone] || HandHeart;
               return (
@@ -44,13 +44,13 @@ export default function AcoesSociais() {
                     type="button"
                     data-testid={`projeto-card-${p.slug}`}
                     onClick={() => setAtivo(p)}
-                    className="group flex h-full w-full flex-col border border-line bg-elevated p-8 text-left transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_20px_44px_-24px_rgba(27,59,43,0.4)]"
+                    className="group flex h-full w-full flex-col border border-line bg-elevated p-8 text-left max-md:p-3 transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_20px_44px_-24px_rgba(27,59,43,0.4)]"
                   >
                     <div className="flex items-center justify-between">
                       <Icone size={26} strokeWidth={1.5} className="text-gold" aria-hidden="true" />
                       <span className="font-mono text-xs text-inkmute">0{i + 1}</span>
                     </div>
-                    <h3 className="mt-6 font-display text-2xl font-semibold text-ink transition-colors group-hover:text-gold">
+                    <h3 className="mt-6 font-display text-2xl font-semibold text-ink transition-colors group-hover:text-gold max-md:text-base">
                       {p.titulo}
                     </h3>
                     <p className="mt-3 flex-1 text-sm leading-relaxed text-inkmid">{p.descricaoCurta}</p>
@@ -68,13 +68,13 @@ export default function AcoesSociais() {
       <section className="py-20 sm:py-28" data-testid="acoes-como-ajudar">
         <div className="container-x">
           <SectionHeading eyebrow="Participe" titulo="Três formas de ajudar, hoje." />
-          <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-3">
+          <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-3 max-md:mt-5 max-md:grid-cols-2 max-md:gap-3">
             {comoAjudar.map((c, i) => (
               <Reveal key={c.numero} delay={i * 0.1}>
                 <div className="border-t-2 border-gold pt-6" data-testid={`ajudar-step-${i}`}>
                   <span className="font-mono text-sm text-gold">{c.numero}</span>
-                  <h3 className="mt-3 font-display text-2xl font-semibold text-ink">{c.titulo}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-inkmid">{c.texto}</p>
+                  <h3 className="mt-3 font-display text-2xl font-semibold text-ink max-md:text-base">{c.titulo</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-inkmid max-md:text-xs">{c.texto}</p>
                 </div>
               </Reveal>
             ))}

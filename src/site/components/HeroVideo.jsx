@@ -14,7 +14,7 @@ export const HeroVideo = () => {
   return (
     <div
       data-testid="hero-video"
-      className="relative mx-auto aspect-video max-h-[52vh] w-full max-w-5xl overflow-hidden rounded-xl border border-clara/20 bg-noite/35 shadow-[0_24px_60px_-30px_rgb(0_0_0/0.8)] backdrop-blur-md"
+      className="relative mx-auto aspect-video max-h-[52vh] w-full max-w-5xl max-md:max-h-[32vh] overflow-hidden rounded-xl border border-clara/20 bg-noite/35 shadow-[0_24px_60px_-30px_rgb(0_0_0/0.8)] backdrop-blur-md"
     >
       {arquivo ? (
         <video
@@ -34,8 +34,8 @@ export const HeroVideo = () => {
           className="h-full w-full"
         />
       ) : (
-        <div className="flex h-full w-full flex-col items-center justify-center gap-5 px-6 text-center">
-          <span className="flex h-16 w-16 items-center justify-center rounded-full border border-gold/50 bg-gold/10 text-gold">
+        <div className="flex h-full w-full flex-col items-center justify-center gap-5 px-6 text-center max-md:gap-3 max-md:px-3">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full max-md:h-11 max-md:w-11 border border-gold/50 bg-gold/10 text-gold">
             <Play size={22} fill="currentColor" aria-hidden="true" />
           </span>
           <div>

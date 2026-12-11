@@ -24,17 +24,17 @@ export default function Programacoes() {
         desc="Os eventos fixos da vida da igreja: Café com Deus na feira, cultos de domingo, Escola Bíblica Dominical, Culto da Família e Pequenos Grupos (PGs)."
       />
 
-      <section className="py-20 sm:py-28" data-testid="programacoes-semanal">
+      <section className="py-20 sm:py-28 max-md:py-8" data-testid="programacoes-semanal">
         <div className="container-x">
           <Reveal>
             <p className="eyebrow mb-4 flex items-center gap-2">
               <CalendarDays size={14} aria-hidden="true" /> Semana
             </p>
-            <h2 className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+            <h2 className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl max-md:text-xl">
               Cultos e atividades fixas.
             </h2>
             <span className="mt-6 block h-px w-16 bg-gold" aria-hidden="true" />
-            <p className="mt-6 max-w-xl text-sm leading-relaxed text-inkmid">
+            <p className="mt-6 max-w-xl text-sm leading-relaxed text-inkmid max-md:mt-3 max-md:text-xs">
               Um cartão para cada dia, com horário, nome e local de cada encontro já à vista.
             </p>
           </Reveal>
@@ -52,7 +52,7 @@ export default function Programacoes() {
             desc="Selecione um dia marcado com ponto dourado para ver os detalhes do evento."
           />
           <Reveal delay={0.1}>
-            <div className="mt-14">
+            <div className="mt-14 max-md:mt-6">
               <EventsCalendar />
             </div>
           </Reveal>
@@ -67,17 +67,17 @@ export default function Programacoes() {
             desc="Encontros dos Pequenos Grupos para comunhão, estudo e oração."
           />
           <Reveal delay={0.1}>
-            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3 max-md:mt-5 max-md:grid-cols-2 max-md:gap-2.5">
               {pequenosGrupos.map((grupo) => (
                 <article
                   key={grupo.id}
-                  className="rounded-lg border border-line bg-elevated p-7"
+                  className="rounded-lg border border-line bg-elevated p-7 max-md:p-3"
                   data-testid={`pg-${grupo.id}`}
                 >
                   <Users size={22} strokeWidth={1.5} className="text-gold" aria-hidden="true" />
-                  <h3 className="mt-4 font-display text-2xl font-semibold text-ink">{grupo.nome}</h3>
+                  <h3 className="mt-4 font-display text-2xl font-semibold text-ink max-md:text-base">{grupo.nome</h3>
                   <p className="mt-2 text-sm leading-relaxed text-inkmid">Sociedade Interna · {grupo.sociedade}</p>
-                  <dl className="mt-6 space-y-3 text-sm text-inkmid">
+                  <dl className="mt-6 space-y-3 text-sm text-inkmid max-md:mt-3 max-md:space-y-2 max-md:text-xs">
                     <div className="flex items-center gap-3">
                       <CalendarDays size={16} className="shrink-0 text-gold" aria-hidden="true" />
                       <dt className="sr-only">Frequência</dt>

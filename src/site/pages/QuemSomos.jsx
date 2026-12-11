@@ -26,18 +26,18 @@ export default function QuemSomos() {
       />
 
       {/* História + denominação */}
-      <section className="py-12 sm:py-20 lg:py-28" data-testid="quem-somos-historia">
-        <div className="container-x grid grid-cols-1 gap-8 md:grid-cols-12 sm:gap-12 lg:gap-16">
+      <section className="py-12 sm:py-20 lg:py-28 max-md:py-8" data-testid="quem-somos-historia">
+        <div className="container-x grid grid-cols-1 gap-8 md:grid-cols-12 sm:gap-12 lg:gap-16 max-md:gap-4">
           <Reveal className="md:col-span-5">
             <p className="eyebrow mb-3 sm:mb-4">Nossa história</p>
-            <h2 className="font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl sm:text-4xl">
+            <h2 className="font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl sm:text-4xl max-md:text-xl">
               Uma igreja local com raízes profundas.
             </h2>
             <span className="mt-4 block h-px w-16 bg-gold sm:mt-6" aria-hidden="true" />
           </Reveal>
-          <div className="space-y-6 md:col-span-7">
+          <div className="space-y-6 md:col-span-7 max-md:space-y-3">
             <Reveal delay={0.1}>
-              <p className="font-sans text-base leading-relaxed text-inkmid sm:text-lg">
+              <p className="font-sans text-base leading-relaxed text-inkmid sm:text-lg max-md:text-sm">
                 {historiaDenominacao.texto}
               </p>
             </Reveal>
@@ -48,7 +48,7 @@ export default function QuemSomos() {
               </p>
             </Reveal>
             <Reveal delay={0.24}>
-              <div className="border-l-2 border-gold bg-surface p-6" data-testid="denominacao-fatos">
+              <div className="border-l-2 border-gold bg-surface p-6 max-md:p-3" data-testid="denominacao-fatos">
                 <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
                   <Landmark size={14} aria-hidden="true" /> {denominacaoInfo.titulo}
                 </p>
@@ -68,7 +68,7 @@ export default function QuemSomos() {
       </section>
 
       {/* Linha do tempo */}
-      <section className="bg-surface py-12 sm:py-20 lg:py-28" data-testid="quem-somos-timeline">
+      <section className="bg-surface py-12 sm:py-20 lg:py-28 max-md:py-8" data-testid="quem-somos-timeline">
         <div className="container-x">
           <SectionHeading eyebrow="Linha do tempo" titulo="Marcos da nossa caminhada." />
           <div className="mt-8 space-y-0 border-l border-line pl-6 sm:mt-14 sm:pl-12">
@@ -99,12 +99,12 @@ export default function QuemSomos() {
             titulo="Servos chamados para cuidar do rebanho."
             desc={lideranca.nota}
           />
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-14 sm:gap-6 md:grid-cols-3 lg:gap-8">
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-14 sm:gap-6 md:grid-cols-3 lg:gap-8 max-md:grid-cols-2 max-md:mt-5 max-md:gap-2.5">
             {lideranca.cargos.map((c, i) => (
               <Reveal key={c.cargo} delay={i * 0.1}>
-                <div className="h-full border border-line bg-elevated p-5 sm:p-8" data-testid={`lideranca-card-${i}`}>
+                <div className="h-full border border-line bg-elevated p-5 sm:p-8 max-md:p-3" data-testid={`lideranca-card-${i}`}>
                   <ScrollText size={22} strokeWidth={1.5} className="text-gold sm:!h-6 sm:!w-6" aria-hidden="true" />
-                  <h3 className="mt-4 font-display text-xl font-semibold text-ink sm:mt-6 sm:text-2xl">{c.cargo}</h3>
+                  <h3 className="mt-4 font-display text-xl font-semibold text-ink sm:mt-6 sm:text-2xl max-md:mt-2 max-md:text-base">{c.cargo}</h3>
                   <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-inkmute">{c.nome}</p>
                   <p className="mt-3 text-sm leading-relaxed text-inkmid sm:mt-4">{c.descricao}</p>
                   {c.provisorio && (
@@ -132,10 +132,10 @@ export default function QuemSomos() {
               </blockquote>
             </Reveal>
           </div>
-          <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden border border-line bg-line sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden border border-line bg-line sm:mt-16 sm:grid-cols-2 lg:grid-cols-4 max-md:mt-5">
             {missao.valores.map((v, i) => (
               <Reveal key={v.titulo} delay={i * 0.08} className="bg-elevated">
-                <div className="h-full p-4 sm:p-8" data-testid={`valor-card-${i}`}>
+                <div className="h-full p-4 sm:p-8 max-md:p-3" data-testid={`valor-card-${i}`}>
                   <span className="font-mono text-xs text-gold">0{i + 1}</span>
                   <h3 className="mt-2 font-display text-base font-semibold text-ink sm:mt-4 sm:text-xl">{v.titulo}</h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-inkmid sm:mt-2 sm:text-sm">{v.texto}</p>

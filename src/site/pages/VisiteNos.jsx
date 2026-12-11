@@ -52,22 +52,22 @@ export default function VisiteNos() {
         desc="Um roteiro honesto do seu primeiro culto — sem surpresas e sem constrangimentos."
       />
 
-      <section className="py-12 sm:py-20 lg:py-28" data-testid="visite-roteiro">
+      <section className="py-12 sm:py-20 lg:py-28 max-md:py-8" data-testid="visite-roteiro">
         <div className="container-x">
           <SectionHeading
             eyebrow="O que esperar"
             titulo="Do portão ao café: seu primeiro domingo."
           />
-          <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden border border-line bg-line sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden border border-line bg-line sm:mt-14 sm:grid-cols-2 lg:grid-cols-4 max-md:mt-5">
             {roteiro.map((r, i) => (
               <Reveal key={r.titulo} delay={i * 0.08} className="bg-elevated">
-                <div className="h-full p-4 sm:p-8" data-testid={`roteiro-step-${i}`}>
+                <div className="h-full p-4 sm:p-8 max-md:p-3" data-testid={`roteiro-step-${i}`}>
                   <div className="flex items-center justify-between">
                     <r.icone size={20} strokeWidth={1.5} className="text-gold sm:!h-6 sm:!w-6" aria-hidden="true" />
                     <span className="font-mono text-xs text-inkmute">0{i + 1}</span>
                   </div>
-                  <h3 className="mt-3 font-display text-base font-semibold text-ink sm:mt-6 sm:text-xl">{r.titulo}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-inkmid sm:mt-2 sm:text-sm">{r.texto}</p>
+                  <h3 className="mt-3 font-display text-base font-semibold text-ink sm:mt-6 sm:text-xl max-md:mt-2 max-md:text-sm">{r.titulo}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-inkmid sm:mt-2 sm:text-sm max-md:text-[11px]">{r.texto}</p>
                 </div>
               </Reveal>
             ))}
@@ -79,7 +79,7 @@ export default function VisiteNos() {
         <div className="container-x">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-0">
             <Reveal className="lg:col-span-5">
-              <div className="flex h-full flex-col justify-between border border-line bg-elevated p-5 sm:p-8 lg:p-10">
+              <div className="flex h-full flex-col justify-between border border-line bg-elevated p-5 sm:p-8 lg:p-10 max-md:p-3">
                 <div>
                   <p className="eyebrow mb-3 sm:mb-4">Localização</p>
                   <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
@@ -116,16 +116,16 @@ export default function VisiteNos() {
                 loading="lazy"
                 allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"
-                className="h-64 w-full rounded-lg border border-line grayscale-[0.2] max-h-[420px] lg:h-full lg:max-h-none lg:min-h-[480px]"
+                className="h-64 w-full rounded-lg border border-line grayscale-[0.2] max-h-[420px] lg:h-full max-md:h-48 max-md:max-h-[240px] lg:max-h-none lg:min-h-[480px]"
               />
             </Reveal>
           </div>
-          <Reveal className="mx-auto mt-8 w-full max-w-4xl sm:mt-12">
+          <Reveal className="mx-auto mt-8 w-full max-w-4xl sm:mt-12 max-md:mt-5">
             <div
               data-testid="visite-video-trajeto"
               role="img"
               aria-label="Espaço reservado para o vídeo guia do trajeto até a igreja"
-              className="flex aspect-video max-h-[380px] w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-lg border border-gold/30 bg-surface/80 px-4 text-center backdrop-blur-sm sm:gap-4"
+              className="flex aspect-video max-h-[380px] w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-lg border border-gold/30 bg-surface/80 px-4 text-center backdrop-blur-sm sm:gap-4 max-md:max-h-[220px] max-md:gap-2"
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-gold/10 text-gold sm:h-14 sm:w-14" aria-hidden="true">
                 <Play size={20} strokeWidth={1.5} />
