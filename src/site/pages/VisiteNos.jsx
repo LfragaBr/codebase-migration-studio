@@ -8,6 +8,7 @@ import { FAQAccordion } from "@/site/components/FAQAccordion";
 import { site, imagens } from "@/site/data/site";
 import { faqs } from "@/site/data/faq";
 import { EnderecoSection } from "@/site/components/EnderecoSection";
+import { RouteButtons } from "@/site/components/RouteButtons";
 
 const roteiro = [
   {
@@ -89,15 +90,7 @@ export default function VisiteNos() {
                     {site.endereco.linha1} — {site.endereco.cidade}
                   </p>
                   <div className="mt-4 sm:mt-5">
-                    <a
-                      href={site.endereco.mapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-testid="visite-maps-link"
-                      className="link-sub !text-base"
-                    >
-                      Abrir no Google Maps <ArrowRight size={14} aria-hidden="true" />
-                    </a>
+                    <RouteButtons />
                   </div>
                   <div className="mt-6 space-y-2 text-sm text-inkmid sm:mt-8 sm:space-y-3" data-testid="visite-acesso">
                     <p className="font-sans font-semibold text-ink">Acesso</p>
