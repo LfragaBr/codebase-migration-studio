@@ -1,5 +1,6 @@
 // História e liderança — MARCOS LOCAIS SÃO PROVISÓRIOS.
 // A liderança deve fornecer a história oficial, anos reais e nomes.
+import { imagensLideranca } from "@/site/data/site";
 
 export const historiaDenominacao = {
   titulo: "A história da nossa denominação",
@@ -36,6 +37,9 @@ export const lideranca = {
     {
       cargo: "Pastorado",
       nome: "Rev. Eduardo Machado",
+      imagemUrl: imagensLideranca.pastorado,
+      imagemAlt: "Rev. Eduardo Machado — Pastorado",
+      imagemLegenda: "Foto do Pastorado",
       descricao:
         "Responsável pela pregação da Palavra, ensino, administração dos sacramentos e cuidado pastoral do rebanho.",
       provisorio: true,
@@ -43,12 +47,18 @@ export const lideranca = {
     {
       cargo: "Conselho da Igreja",
       nome: "Presbiterato",
+      imagemUrl: imagensLideranca.presbiterato,
+      imagemAlt: "Conselho da Igreja — Presbiterato",
+      imagemLegenda: "Foto do Presbiterato",
       descricao: "Presbíteros, com o pastor, governam a igreja local, cuidando do ensino, da disciplina e do rebanho.",
       provisorio: true,
     },
     {
       cargo: "Junta Diaconal",
       nome: "diaconato",
+      imagemUrl: imagensLideranca.diaconato,
+      imagemAlt: "Junta Diaconal — Diaconato",
+      imagemLegenda: "Foto do Diaconato",
       descricao:
         "Diáconos organizam a diaconia da igreja: a assistência aos necessitados e o cuidado prático com a comunidade.",
       provisorio: true,

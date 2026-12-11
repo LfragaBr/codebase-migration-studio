@@ -127,3 +127,10 @@ export const imagens = {
   cesta: "https://images.unsplash.com/photo-1787013940939-3187b3a51cc0?crop=entropy&cs=srgb&fm=jpg&q=85",
   servico: "https://images.unsplash.com/photo-1697490251825-0d6f7f3f7254?crop=entropy&cs=srgb&fm=jpg&q=85",
 };
+
+// Retratos da liderança — arquivos enviados para public/images/lideranca/.
+export const imagensLideranca = {
+  pastorado: "/images/lideranca/pastorado.jpg",
+  presbiterato: "/images/lideranca/presbiterato.jpg",
+  diaconato: "/images/lideranca/diaconato.jpg",
+};

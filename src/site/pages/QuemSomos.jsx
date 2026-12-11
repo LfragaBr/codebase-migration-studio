@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { Link } from "@/site/router";
-import { ArrowRight, Landmark, ScrollText } from "lucide-react";
+import { ArrowRight, Camera, Landmark, ScrollText } from "lucide-react";
 import { usePageTitle } from "@/site/hooks/usePageTitle";
 import { PageHero } from "@/site/components/PageHero";
 import { Reveal } from "@/site/components/Reveal";
@@ -9,6 +10,31 @@ import { imagens } from "@/site/data/site";
 import { historiaDenominacao, linhaDoTempo, lideranca, missao } from "@/site/data/historia";
 import { DoutrinaSection } from "@/site/components/DoutrinaSection";
 import { denominacaoInfo } from "@/site/data/fe";
+
+function LiderancaImagem({ src, alt, legenda }) {
+  const [falhou, setFalhou] = useState(false);
+
+  return (
+    <div className="my-4 aspect-[4/3] w-full overflow-hidden rounded-lg border border-line bg-noite/80">
+      {src && !falhou ? (
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          onError={() => setFalhou(true)}
+          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+        />
+      ) : (
+        <div className="flex h-full w-full flex-col items-center justify-center gap-2 border border-dashed border-gold/30 bg-pine/40">
+          <Camera size={25} strokeWidth={1.4} className="text-gold/70" aria-hidden="true" />
+          <span className="px-2 text-center font-mono text-[10px] uppercase tracking-wider text-gold/70">
+            {legenda}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function QuemSomos() {
   usePageTitle(
@@ -99,13 +125,14 @@ export default function QuemSomos() {
             titulo="Servos chamados para cuidar do rebanho."
             desc={lideranca.nota}
           />
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-14 sm:gap-6 md:grid-cols-3 lg:gap-8 max-md:grid-cols-2 max-md:mt-5 max-md:gap-2.5">
+          <div className="mt-8 grid grid-cols-1 items-stretch gap-4 sm:mt-14 sm:gap-6 md:grid-cols-3 lg:gap-8 max-md:grid-cols-2 max-md:mt-5 max-md:gap-2.5">
             {lideranca.cargos.map((c, i) => (
               <Reveal key={c.cargo} delay={i * 0.1}>
-                <div className="h-full border border-line bg-elevated p-5 sm:p-8 max-md:p-3" data-testid={`lideranca-card-${i}`}>
+                <div className="group h-full border border-line bg-elevated p-5 sm:p-8 max-md:p-3" data-testid={`lideranca-card-${i}`}>
                   <ScrollText size={22} strokeWidth={1.5} className="text-gold sm:!h-6 sm:!w-6" aria-hidden="true" />
                   <h3 className="mt-4 font-display text-xl font-semibold text-ink sm:mt-6 sm:text-2xl max-md:mt-2 max-md:text-base">{c.cargo}</h3>
                   <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-inkmute">{c.nome}</p>
+                  <LiderancaImagem src={c.imagemUrl} alt={c.imagemAlt} legenda={c.imagemLegenda} />
                   <p className="mt-3 text-sm leading-relaxed text-inkmid sm:mt-4">{c.descricao}</p>
                   {c.provisorio && (
                     <div className="mt-4 sm:mt-5">
