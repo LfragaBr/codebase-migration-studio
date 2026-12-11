@@ -10,9 +10,23 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  vite: {
+    // GitHub Pages publica este projeto em um subdiretório; no preview local, mantém "/".
+    base: process.env.GITHUB_ACTIONS ? "/codebase-migration-studio/" : "/",
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
     server: { entry: "server" },
+    // GitHub Pages é hospedagem estática: a aplicação navega no cliente.
+    spa: { enabled: true },
+  },
+  // Mantém os arquivos públicos do build em dist/client para publicação estática.
+  nitro: {
+    preset: "cloudflare-module",
+    output: {
+      dir: "dist",
+      serverDir: "dist/server",
+      publicDir: "dist/client",
+    },
   },
 });
