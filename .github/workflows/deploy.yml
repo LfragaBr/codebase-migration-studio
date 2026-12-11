@@ -28,6 +28,15 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Fetch official Google Calendar feed
+        run: |
+          set -euo pipefail
+          ICS_URL="https://calendar.google.com/calendar/ical/ipbcentralvilar.calendario%40gmail.com/public/basic.ics"
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors --max-time 45 "$ICS_URL" -o /tmp/agenda.ics
+          grep -qi "BEGIN:VCALENDAR" /tmp/agenda.ics
+          grep -qi "BEGIN:VEVENT" /tmp/agenda.ics
+          cp /tmp/agenda.ics public/agenda.ics
+
       - name: Install dependencies
         run: npm ci
 

@@ -60,6 +60,23 @@ describe("Agenda oficial (.ics)", () => {
     expect(classificar("Encontro", "Organização: SAF.")).toBe("Família");
   });
 
+  it("expande eventos recorrentes semanais até a janela futura", () => {
+    const recorrente = parseAgenda([
+      "BEGIN:VCALENDAR",
+      "BEGIN:VEVENT",
+      "UID:domingo-semanal",
+      "DTSTART;TZID=America/Sao_Paulo:20261206T180000",
+      "DTEND;TZID=America/Sao_Paulo:20261206T190000",
+      "RRULE:FREQ=WEEKLY;BYDAY=SU;COUNT=8",
+      "SUMMARY:Culto recorrente",
+      "END:VEVENT",
+      "END:VCALENDAR",
+    ].join("\\r\\n"));
+    expect(recorrente.length).toBeGreaterThan(1);
+    expect(new Set(recorrente.map((evento) => evento.id)).size).toBe(recorrente.length);
+    expect(recorrente.every((evento) => evento.hora === "18:00")).toBe(true);
+  });
+
   it("lista só eventos futuros em ordem", () => {
     expect(proximosEventos(eventos, agora, 5).map((e) => e.id)).toEqual(["a", "b"]);
   });
