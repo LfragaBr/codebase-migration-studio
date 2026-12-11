@@ -112,7 +112,7 @@ export default function Sociedades() {
             <span className="mt-4 block h-px w-16 bg-gold sm:mt-5" aria-hidden="true" />
           </Reveal>
 
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8 max-md:mt-5 max-md:grid-cols-2 max-md:gap-2.5">
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8 max-md:mt-5 max-md:grid-cols-1 max-md:gap-4">
             {sociedades.map((item, i) => (
               <Card key={item.slug} item={item} onOpen={setAtivo} i={i} />
             ))}
