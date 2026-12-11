@@ -73,7 +73,7 @@ export default function AcoesSociais() {
               <Reveal key={c.numero} delay={i * 0.1}>
                 <div className="border-t-2 border-gold pt-6" data-testid={`ajudar-step-${i}`}>
                   <span className="font-mono text-sm text-gold">{c.numero}</span>
-                  <h3 className="mt-3 font-display text-2xl font-semibold text-ink max-md:text-base">{c.titulo</h3>
+                  <h3 className="mt-3 font-display text-2xl font-semibold text-ink max-md:text-base">{c.titulo}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-inkmid max-md:text-xs">{c.texto}</p>
                 </div>
               </Reveal>
