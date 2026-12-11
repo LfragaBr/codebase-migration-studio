@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link } from "@/site/router";
 import { ArrowRight, Camera, Landmark, ScrollText } from "lucide-react";
 import { usePageTitle } from "@/site/hooks/usePageTitle";
@@ -11,34 +10,18 @@ import { historiaDenominacao, linhaDoTempo, lideranca, missao } from "@/site/dat
 import { DoutrinaSection } from "@/site/components/DoutrinaSection";
 import { denominacaoInfo } from "@/site/data/fe";
 
-function LiderancaImagem({ src, alt, legenda }) {
-  const [carregada, setCarregada] = useState(false);
-
+function LiderancaImagem({ src, alt }) {
   return (
-    <div
-      className={`relative my-4 aspect-[4/3] w-full overflow-hidden rounded-lg bg-noite/80 ${
-        carregada ? "border border-line" : "border border-dashed border-gold/40 bg-pine/50"
-      }`}
-    >
-      {!carregada && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center">
-          <Camera size={25} strokeWidth={1.4} className="text-gold" aria-hidden="true" />
-          <span className="font-mono text-[10px] uppercase tracking-wider text-gold/80">
-            {legenda}
+    <div className="my-4 aspect-[4/3] w-full overflow-hidden rounded-lg border border-dashed border-gold/40 bg-noite/60 flex flex-col items-center justify-center gap-2 p-4 text-center">
+      {src ? (
+        <img src={src} alt={alt} loading="lazy" className="h-full w-full object-cover object-top" />
+      ) : (
+        <>
+          <Camera size={25} strokeWidth={1.4} className="text-gold/80" aria-hidden="true" />
+          <span className="font-mono text-[11px] uppercase tracking-wider text-gold/80">
+            Retrato em breve
           </span>
-        </div>
-      )}
-      {src && (
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          onLoad={() => setCarregada(true)}
-          onError={() => setCarregada(false)}
-          className={`absolute inset-0 h-full w-full object-cover object-top transition-all duration-500 group-hover:scale-105 ${
-            carregada ? "opacity-100" : "opacity-0"
-          }`}
-        />
+        </>
       )}
     </div>
   );
@@ -140,7 +123,7 @@ export default function QuemSomos() {
                   <ScrollText size={22} strokeWidth={1.5} className="text-gold sm:!h-6 sm:!w-6" aria-hidden="true" />
                   <h3 className="mt-4 font-display text-xl font-semibold text-ink sm:mt-6 sm:text-2xl max-md:mt-2 max-md:text-base">{c.cargo}</h3>
                   <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-inkmute">{c.nome}</p>
-                  <LiderancaImagem src={c.imagemUrl} alt={c.imagemAlt} legenda={c.imagemLegenda} />
+                  <LiderancaImagem src={c.imagemUrl} alt={c.imagemAlt} />
                   <p className="mt-3 text-sm leading-relaxed text-inkmid sm:mt-4">{c.descricao}</p>
                   {c.provisorio && (
                     <div className="mt-4 sm:mt-5">

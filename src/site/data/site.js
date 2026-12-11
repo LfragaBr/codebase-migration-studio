@@ -130,7 +130,7 @@ export const imagens = {
 
 // Retratos da liderança — arquivos enviados para public/images/lideranca/.
 export const imagensLideranca = {
-  pastorado: "/images/lideranca/pastorado.jpg",
-  presbiterato: "/images/lideranca/presbiterato.jpg",
-  diaconato: "/images/lideranca/diaconato.jpg",
+  pastorado: "",
+  presbiterato: "",
+  diaconato: "",
 };
