@@ -28,36 +28,74 @@ export default function AcoesSociais() {
         desc="A diaconia organiza o serviço prático da igreja em favor da comunidade de Vilar dos Teles."
       />
 
-      <section className="bg-surface py-20 sm:py-28 max-md:py-8 max-md:py-8" data-testid="acoes-projetos">
+      <section className="bg-surface py-20 sm:py-28 max-md:py-8" data-testid="acoes-projetos">
         <div className="container-x">
           <SectionHeading
             eyebrow="Projetos"
             titulo="Frentes de serviço ao bairro."
-            desc="Clique em um projeto para conhecer e descobrir como participar."
+            desc="Conheça as iniciativas da diaconia e veja como fazer parte de cada uma delas."
           />
-          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8 max-md:mt-5 max-md:grid-cols-2 max-md:gap-2.5">
+          <div className="mt-14 flex flex-col gap-8 max-md:mt-5 max-md:gap-4">
             {projetos.map((p, i) => {
               const Icone = icones[p.icone] || HandHeart;
+              const fotos = fotosProjetos[p.slug] || [];
               return (
                 <Reveal key={p.slug} delay={i * 0.1}>
-                  <button
-                    type="button"
+                  <article
                     data-testid={`projeto-card-${p.slug}`}
-                    onClick={() => setAtivo(p)}
-                    className="group flex h-full w-full flex-col border border-line bg-elevated p-8 text-left max-md:p-3 transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_20px_44px_-24px_rgba(27,59,43,0.4)]"
+                    className="border border-line bg-elevated p-8 transition-colors duration-300 hover:border-gold/50 max-md:p-4"
                   >
-                    <div className="flex items-center justify-between">
-                      <Icone size={26} strokeWidth={1.5} className="text-gold" aria-hidden="true" />
-                      <span className="font-mono text-xs text-inkmute">0{i + 1}</span>
+                    <div className="flex items-start gap-5 max-md:gap-3">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-gold/30 bg-noite/70 text-gold max-md:h-10 max-md:w-10">
+                        <Icone size={23} strokeWidth={1.5} aria-hidden="true" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="mb-2 flex items-center gap-3">
+                          <span className="font-mono text-xs tracking-wider text-gold">0{i + 1}</span>
+                          <span className="h-px flex-1 bg-line" />
+                        </div>
+                        <h3 className="font-display text-2xl font-semibold text-ink max-md:text-lg">
+                          {p.titulo}
+                        </h3>
+                        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-inkmid max-md:text-xs">
+                          {p.descricaoCurta}
+                        </p>
+                      </div>
                     </div>
-                    <h3 className="mt-6 font-display text-2xl font-semibold text-ink transition-colors group-hover:text-gold max-md:text-base">
-                      {p.titulo}
-                    </h3>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-inkmid">{p.descricaoCurta}</p>
-                    <span className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
-                      Conhecer <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-                    </span>
-                  </button>
+
+                    {fotos.length > 0 && (
+                      <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 max-md:mt-4 max-md:gap-2">
+                        {fotos.slice(0, 4).map((foto, index) => (
+                          <button
+                            key={`${foto.url}-preview-${index}`}
+                            type="button"
+                            onClick={() => setAtivo(p)}
+                            aria-label={`Abrir galeria de ${p.titulo}, foto ${index + 1}`}
+                            className="group relative aspect-[4/3] overflow-hidden rounded-lg border border-line bg-noite/70 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+                          >
+                            <img
+                              src={foto.url}
+                              alt={foto.alt}
+                              loading="lazy"
+                              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                            <span className="pointer-events-none absolute inset-0 bg-noite/0 transition-colors group-hover:bg-noite/15" />
+                          </button>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="mt-6 flex justify-end max-md:mt-4">
+                      <button
+                        type="button"
+                        onClick={() => setAtivo(p)}
+                        className="inline-flex items-center gap-2 border border-gold/50 bg-noite/70 px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-gold transition-colors hover:bg-gold hover:text-noite focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                      >
+                        Ver mais
+                        <ArrowRight size={14} aria-hidden="true" />
+                      </button>
+                    </div>
+                  </article>
                 </Reveal>
               );
             })}
@@ -93,7 +131,7 @@ export default function AcoesSociais() {
         open={!!ativo}
         onClose={() => setAtivo(null)}
         titulo={ativo?.titulo || ""}
-        eyebrow="Ação Social · Diaconia"
+        eyebrow="AÇÃO SOCIAL • DIACONIA"
         testid="projeto-modal"
       >
         {ativo && (
@@ -107,8 +145,6 @@ export default function AcoesSociais() {
                 Como participar
               </p>
               <p className="mt-1.5 font-sans text-sm text-inkmid">{ativo.comoParticipar}</p>
-            </div>
-            <div className="mt-7">
             </div>
           </div>
         )}
