@@ -75,7 +75,7 @@ export default function Programacoes() {
                   data-testid={`pg-${grupo.id}`}
                 >
                   <Users size={22} strokeWidth={1.5} className="text-gold" aria-hidden="true" />
-                  <h3 className="mt-4 font-display text-2xl font-semibold text-ink max-md:text-base">{grupo.nome</h3>
+                  <h3 className="mt-4 font-display text-2xl font-semibold text-ink max-md:text-base">{grupo.nome}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-inkmid">Sociedade Interna · {grupo.sociedade}</p>
                   <dl className="mt-6 space-y-3 text-sm text-inkmid max-md:mt-3 max-md:space-y-2 max-md:text-xs">
                     <div className="flex items-center gap-3">
