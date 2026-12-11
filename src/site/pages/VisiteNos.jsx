@@ -82,7 +82,7 @@ export default function VisiteNos() {
               <div className="flex h-full flex-col justify-between border border-line bg-elevated p-5 sm:p-8 lg:p-10 max-md:p-3">
                 <div>
                   <p className="eyebrow mb-3 sm:mb-4">Localização</p>
-                  <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
+                  <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl max-md:text-xl">
                     Vilar dos Teles, São João de Meriti — RJ
                   </h2>
                   <p className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-inkmid sm:mt-4">
@@ -145,7 +145,7 @@ export default function VisiteNos() {
         <div className="container-x grid grid-cols-1 gap-8 md:grid-cols-12 sm:gap-12 lg:gap-16">
           <Reveal className="md:col-span-5">
             <p className="eyebrow mb-3 sm:mb-4">Perguntas frequentes</p>
-            <h2 className="font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl sm:text-4xl">
+            <h2 className="font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl sm:text-4xl max-md:text-xl">
               As dúvidas de quem vem pela primeira vez.
             </h2>
             <span className="mt-4 block h-px w-16 bg-gold sm:mt-6" aria-hidden="true" />

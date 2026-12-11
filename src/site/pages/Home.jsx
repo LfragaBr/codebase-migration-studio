@@ -46,7 +46,7 @@ const Hero = () => {
         <MaskedLines
           as="h1"
           lines={["Igreja Presbiteriana Central", "de Vilar dos Teles"]}
-          className="max-w-4xl font-display text-3xl font-medium leading-[1.08] tracking-tight text-clara sm:text-5xl lg:text-6xl"
+          className="max-w-4xl font-display text-3xl font-medium leading-[1.08] tracking-tight text-clara sm:text-5xl lg:text-6xl max-md:text-2xl"
           delay={0.35}
         />
 
@@ -147,7 +147,7 @@ export default function Home() {
 
             <Reveal className="md:col-span-5" delay={0.15}>
               <div className="h-full border border-line bg-elevated p-5 sm:p-9 max-md:p-3">
-                <h3 className="mb-4 font-display text-xl font-semibold text-ink sm:mb-6 sm:text-2xl">Programação semanal</h3>
+                <h3 className="mb-4 font-display text-xl font-semibold text-ink sm:mb-6 sm:text-2xl max-md:text-base">Programação semanal</h3>
                 <WeeklySchedule compacto />
                 <Link to="/programacoes" data-testid="bento-ver-programacao" className="link-sub mt-5 sm:mt-7">
                   Ver todos os dias <ArrowRight size={15} aria-hidden="true" />

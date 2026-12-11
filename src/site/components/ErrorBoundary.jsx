@@ -12,10 +12,10 @@ export class ErrorBoundary extends Component {
   render() {
     if (this.state.error) {
       return (
-        <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-paper px-6 text-center text-ink">
+        <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-paper px-6 text-center text-ink max-md:gap-4 max-md:px-4">
           <p className="eyebrow">Algo inesperado aconteceu</p>
-          <h1 className="font-display text-4xl">Erro na renderização</h1>
-          <p className="max-w-md text-inkmid">
+          <h1 className="font-display text-4xl max-md:text-2xl">Erro na renderização</h1>
+          <p className="max-w-md text-inkmid max-md:text-xs">
             Recarregue a página. Se o problema persistir, informe a equipe de tecnologia da igreja.
           </p>
           <button
