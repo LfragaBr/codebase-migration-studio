@@ -148,6 +148,29 @@ export const Header = () => {
               <BookOpen size={13} strokeWidth={1.7} aria-hidden="true" /> Quem Somos
             </NavLink>
             <NavLink
+              to="/programacoes"
+              hash="eventos"
+              data-testid="quick-nav-link-agenda-eventos"
+              className={({ isActive }) =>
+                `inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 font-sans text-[12px] font-medium transition-colors duration-300 md:hidden max-md:px-2.5 max-md:py-1 max-md:text-[11px] ${
+                  isActive ? "bg-gold/15 text-gold" : `${tone} hover:text-gold`
+                }`
+              }
+            >
+              <CalendarClock size={13} strokeWidth={1.7} aria-hidden="true" /> Agenda/Eventos
+            </NavLink>
+            <NavLink
+              to="/nossa-fe"
+              data-testid="quick-nav-link-nossa-fe"
+              className={({ isActive }) =>
+                `inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 font-sans text-[12px] font-medium transition-colors duration-300 md:hidden max-md:px-2.5 max-md:py-1 max-md:text-[11px] ${
+                  isActive ? "bg-gold/15 text-gold" : `${tone} hover:text-gold`
+                }`
+              }
+            >
+              <BookOpen size={13} strokeWidth={1.7} aria-hidden="true" /> Nossa Fé
+            </NavLink>
+            <NavLink
               to="/"
               hash="videos"
               data-testid="quick-nav-link-midia"
