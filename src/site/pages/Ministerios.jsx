@@ -5,7 +5,6 @@ import {
 import { usePageTitle } from "@/site/hooks/usePageTitle";
 import { PageHero } from "@/site/components/PageHero";
 import { Reveal } from "@/site/components/Reveal";
-import { ProvisionalBadge } from "@/site/components/ProvisionalBadge";
 import { ContentModal } from "@/site/components/ContentModal";
 import { MinistryPhotoCarousel } from "@/site/components/MinistryPhotoCarousel";
 import { fotosMinisterios } from "@/site/data/fotos-ministerios";
@@ -104,13 +103,6 @@ export default function Ministerios() {
               {ativo.descricaoCompleta}
             </p>
             <MinistryPhotoCarousel key={ativo.slug} nome={ativo.nome} fotos={fotosMinisterios[ativo.slug] || []} />
-            <div className="mt-7 border-l-2 border-gold bg-surface p-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">Reunião</p>
-              <p className="mt-1.5 font-sans text-sm text-inkmid">{ativo.reuniao}</p>
-            </div>
-            <div className="mt-7 flex flex-wrap items-center gap-4">
-              <ProvisionalBadge>horários em confirmação</ProvisionalBadge>
-            </div>
           </div>
         )}
       </ContentModal>
