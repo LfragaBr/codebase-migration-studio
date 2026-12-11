@@ -14,7 +14,6 @@ export type EventoAgenda = {
   hora: string; // "16:00" ou "Dia todo"
   descricao: string;
   local: string;
-  organizacao?: string;
   inicioMs: number;
   fimMs: number;
 };
@@ -118,13 +117,6 @@ export const parseAgenda = (ics: string): EventoAgenda[] => {
     const titulo = desescapar(props["SUMMARY"]?.value ?? "").trim() || "Evento";
     const descricao = limparDescricao(desescapar(props["DESCRIPTION"]?.value ?? ""));
     const local = desescapar(props["LOCATION"]?.value ?? "").trim() || "Templo";
-    const organizacao = [
-      props["ORGANIZER"]?.params?.CN,
-      props["ORGANIZER"]?.value,
-      props["CATEGORIES"]?.value,
-      props["X-ORGANIZATION"]?.value,
-      props["X-ORGANIZACAO"]?.value,
-    ].filter(Boolean).map((valor) => desescapar(valor)).join(" ");
     const fimMs = fim && fim.ms > ini.ms ? fim.ms : ini.ms + (ini.diaTodo ? 864e5 : 36e5);
     const dias: string[] = [];
     if (ini.diaTodo) {
@@ -144,7 +136,6 @@ export const parseAgenda = (ics: string): EventoAgenda[] => {
       hora: ini.diaTodo ? "Dia todo" : ini.horaLocal,
       descricao,
       local,
-      organizacao,
       inicioMs: ini.ms,
       fimMs,
     });

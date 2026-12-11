@@ -32,7 +32,6 @@ const pertenceASociedade = (evento, slug) => {
     evento.titulo,
     evento.descricao,
     evento.categoria,
-    evento.organizacao,
   ].filter(Boolean).join(" "));
 
   return termos.some((termo) =>
