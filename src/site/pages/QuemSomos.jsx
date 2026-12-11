@@ -12,25 +12,33 @@ import { DoutrinaSection } from "@/site/components/DoutrinaSection";
 import { denominacaoInfo } from "@/site/data/fe";
 
 function LiderancaImagem({ src, alt, legenda }) {
-  const [falhou, setFalhou] = useState(false);
+  const [carregada, setCarregada] = useState(false);
 
   return (
-    <div className="my-4 aspect-[4/3] w-full overflow-hidden rounded-lg border border-line bg-noite/80">
-      {src && !falhou ? (
+    <div
+      className={`relative my-4 aspect-[4/3] w-full overflow-hidden rounded-lg bg-noite/80 ${
+        carregada ? "border border-line" : "border border-dashed border-gold/40 bg-pine/50"
+      }`}
+    >
+      {!carregada && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center">
+          <Camera size={25} strokeWidth={1.4} className="text-gold" aria-hidden="true" />
+          <span className="font-mono text-[10px] uppercase tracking-wider text-gold/80">
+            {legenda}
+          </span>
+        </div>
+      )}
+      {src && (
         <img
           src={src}
           alt={alt}
           loading="lazy"
-          onError={() => setFalhou(true)}
-          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          onLoad={() => setCarregada(true)}
+          onError={() => setCarregada(false)}
+          className={`absolute inset-0 h-full w-full object-cover object-top transition-all duration-500 group-hover:scale-105 ${
+            carregada ? "opacity-100" : "opacity-0"
+          }`}
         />
-      ) : (
-        <div className="flex h-full w-full flex-col items-center justify-center gap-2 border border-dashed border-gold/30 bg-pine/40">
-          <Camera size={25} strokeWidth={1.4} className="text-gold/70" aria-hidden="true" />
-          <span className="px-2 text-center font-mono text-[10px] uppercase tracking-wider text-gold/70">
-            {legenda}
-          </span>
-        </div>
       )}
     </div>
   );
